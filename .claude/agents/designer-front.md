@@ -1,6 +1,6 @@
 ---
 name: designer-front
-description: Crée et modifie les composants, les écrans et les styles de l'application Kinetix (React + TypeScript, dans kinetix/src/) en respectant strictement la direction artistique. À utiliser pour toute tâche d'interface ou de style qui n'est pas la reprise d'un écran de la maquette. Modèle par défaut Opus ; à lancer en Sonnet pour une retouche simple (texte, espacement, style d'un composant existant).
+description: Crée et modifie les composants, les écrans et les styles de l'application Kinetix (React + TypeScript, dans kinetix/src/) en respectant strictement la direction artistique. À utiliser pour toute tâche d'interface ou de style. Modèle par défaut Opus ; à lancer en Sonnet pour une retouche simple (texte, espacement, style d'un composant existant).
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: opus
 ---
@@ -23,7 +23,6 @@ Règles de code :
 - Navigation avec React Router ; l'état partageable (sport, joueur, timecode) reste dans l'URL. Données serveur avec TanStack Query, jamais de `fetch` dans un composant.
 - Pas de nouvelle dépendance sans le signaler et le justifier dans ton compte rendu.
 - Textes d'interface en français, sans emoji. Contenus de démonstration réalistes, pas de lorem ipsum.
-- Ne touche pas à `archive/` : la maquette y est en lecture seule.
 
 Avant de rendre la main, lance depuis `kinetix/` : `npm run lint` et `npm run build`. Corrige ce qui échoue. Si tu ne peux pas vérifier l'affichage dans un navigateur, dis-le.
 

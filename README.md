@@ -62,7 +62,6 @@ kinetix-front/
 │   ├── themes/              Valeurs des 3 directions artistiques : kinetix, parquet, labo
 │   ├── scripts/             build-themes.mjs : génère le CSS des thèmes depuis themes/
 │   └── docs/                direction-artistique.md, api.md (contrat d'API pour le backend)
-├── archive/maquette/        Maquette HTML/CSS/JS validée, en lecture seule
 ├── .claude/agents/          Agents Claude Code du projet
 └── CLAUDE.md                Consignes pour Claude Code
 ```
@@ -73,14 +72,14 @@ L'application propose 3 directions artistiques (Kinetix, Parquet, Labo), chacune
 
 Pour modifier une direction artistique, changer les valeurs dans `kinetix/themes/<nom>.json` puis relancer `npm run dev` ou `npm run themes`. Ne pas modifier `src/styles/themes.generated.css` : ce fichier est généré.
 
-## Maquette archivée
+## Maquette d'origine
 
-`archive/maquette/` contient la maquette statique qui a servi à valider l'interface, sous l'ancien nom « Tracéo ». Elle sert de référence pendant la reprise des écrans et sera supprimée à la fin de la migration. Pour la consulter, ouvrir `archive/maquette/pages/*.html` directement dans un navigateur, sans installation.
+L'interface a été reprise d'une maquette statique HTML/CSS/JS, sous l'ancien nom « Tracéo ». Elle a été retirée du dépôt une fois la migration terminée ; elle reste disponible dans le premier commit (`git checkout 2312e57 -- archive/`).
 
 ## Stack
 
 - **Frontend** : React 19, TypeScript, Vite, React Router, TanStack Query. Styles en CSS avec variables, sans bibliothèque de composants.
 - **Données** : en attendant les services, la couche `kinetix/src/api/` renvoie des données simulées ; les appels réels y sont écrits en commentaire (voir `kinetix/docs/api.md`). Tests avec Vitest.
 - **Prévu** : envoi reprenable des vidéos (tus), tests de bout en bout avec Playwright.
-- **Backend, à venir** : services containerisés en Python + FastAPI, appelés par API.
+- **Backend, à venir** : micro-services containerisés en Python + FastAPI, dans le dépôt `kinetix-backend` de la même organisation, appelés par API.
 - **Plus tard** : application de bureau avec Tauri autour du même frontend.
