@@ -1,0 +1,22 @@
+# Réglages personnels de Claude Code (les agents de .claude/agents/ restent versionnés)
+.claude/settings.local.json
+
+# Dépendances et builds (complète kinetix/.gitignore)
+node_modules/
+dist/
+
+# Variables d'environnement locales
+.env
+.env.*
+!.env.example
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Journaux
+*.log

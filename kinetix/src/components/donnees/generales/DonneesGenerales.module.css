@@ -1,0 +1,85 @@
+/* Styles propres à donnees-generales.html (bloc <style> de la maquette),
+   partagés par src/pages/DonneesGenerales.tsx et les composants de ce
+   dossier. Les règles communes aux deux pages Données (.kpi .cu-tags,
+   .map-block, .chart-caption) sont dans base.css.
+   Classes de base.css citées dans un sélecteur : :global(...). */
+
+.match-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.match-team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.match-team.is-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.score-big {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+}
+
+.score-detail {
+  margin-top: var(--space-3);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.live-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.live-note::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+}
+
+/* #map-bounces circle de la maquette */
+.map-bounces circle {
+  opacity: var(--opacity-trail);
+}
+
+.cu-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+:global(.bar-chart).is-compact {
+  height: var(--chart-height);
+}
+
+/* style="margin-top: var(--space-3)" et "var(--space-4)" de la maquette */
+.espace-3 {
+  margin-top: var(--space-3);
+}
+
+.espace-4 {
+  margin-top: var(--space-4);
+}

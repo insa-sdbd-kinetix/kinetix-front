@@ -1,0 +1,515 @@
+/* Styles propres à tracking.html (bloc <style> de la maquette), partagés par
+   src/pages/Tracking.tsx et les composants de src/components/tracking/.
+   Classes de base.css citées dans un sélecteur : :global(...).
+   Ajout : .viewport-status (chargement du tracking, absent de la maquette). */
+
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-12);
+}
+
+.live-score {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Libellé et score dans la région annoncée : même espacement qu'avant. */
+.live-score-annonce {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.live-score strong {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tracking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .tracking-layout {
+    grid-template-columns: minmax(0, 1fr) var(--side-column-width);
+  }
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.viewport > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mode-badge {
+  position: absolute;
+  right: var(--space-2);
+  top: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-overlay);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+}
+
+/* Ajout : EtatChargement posé au centre de l'image tant qu'aucune position
+   n'est chargée (pas de décalage de la mise en page à son retrait). */
+.viewport-status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.mode-hint {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Vidéo factice (perspective) */
+.stand-row {
+  stroke: var(--color-border);
+  stroke-width: var(--stroke-thin);
+  vector-effect: non-scaling-stroke;
+}
+.sil-a {
+  fill: var(--color-text);
+}
+.sil-b {
+  fill: var(--color-text-muted);
+}
+.video-ball {
+  fill: var(--color-text);
+  stroke: var(--color-bg);
+  stroke-width: var(--stroke-base);
+}
+.scoreboard-bg {
+  fill: var(--color-overlay);
+}
+.scoreboard-text {
+  fill: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-20);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+/* Superpositions « tracking réel » */
+.box-a,
+.box-b {
+  fill: none;
+  stroke-width: var(--stroke-base);
+  vector-effect: non-scaling-stroke;
+}
+.box-a {
+  stroke: var(--color-primary);
+}
+.box-b {
+  stroke: var(--color-secondary);
+}
+.is-selected .box-a,
+.is-selected .box-b {
+  stroke-width: var(--stroke-bold);
+}
+.label-bg {
+  fill: var(--color-overlay);
+}
+.label-a,
+.label-b {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.label-a {
+  fill: var(--color-primary);
+}
+.label-b {
+  fill: var(--color-secondary);
+}
+.ball-trail {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--stroke-base);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--space-2) var(--space-1);
+  vector-effect: non-scaling-stroke;
+}
+.ball-ring {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--stroke-base);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Vue de dessus « tracking simplifié » */
+.trail-a,
+.trail-b,
+.trail-ball {
+  fill: none;
+  stroke-width: var(--stroke-base);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--opacity-trail);
+  vector-effect: non-scaling-stroke;
+}
+.trail-a {
+  stroke: var(--color-primary);
+}
+.trail-b {
+  stroke: var(--color-secondary);
+}
+.trail-ball {
+  stroke: var(--color-text);
+  stroke-dasharray: var(--space-1) var(--space-1);
+}
+.top-ball {
+  fill: var(--color-text);
+  stroke: var(--color-bg);
+  stroke-width: var(--stroke-thin);
+  vector-effect: non-scaling-stroke;
+}
+.select-ring {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: var(--stroke-thin);
+  vector-effect: non-scaling-stroke;
+  display: none;
+}
+.is-selected .select-ring {
+  display: inline;
+}
+.is-dimmed {
+  opacity: var(--opacity-faint);
+}
+
+/* Barre de lecture */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.controls .timecode {
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.controls .timecode strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}
+
+.timeline {
+  position: relative;
+  order: -1;
+  flex: 1 0 100%;
+  height: calc(var(--control-height-sm) + var(--marker-height));
+  display: flex;
+  align-items: center;
+  padding-top: var(--marker-height);
+  border-radius: var(--radius-control);
+}
+
+@media (min-width: 900px) {
+  .timeline {
+    order: 0;
+    flex: 1 1 auto;
+  }
+}
+
+.timeline:focus-within {
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-primary-halo);
+}
+
+/* Barre mise à jour à chaque image : sans transition, sinon elle traîne
+   derrière le curseur (corrigé par rapport à la maquette). */
+.timeline :global(.progress-bar) {
+  transition: none;
+}
+
+.timeline-thumb {
+  position: absolute;
+  top: calc(50% + var(--marker-height) / 2);
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.timeline input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.timeline-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 0;
+  width: var(--marker-hit-width);
+  height: var(--marker-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.timeline-marker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--stroke-base);
+  transform: translateX(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.timeline-marker.is-major.is-a::before {
+  background: var(--color-primary);
+}
+.timeline-marker.is-major.is-b::before {
+  background: var(--color-secondary);
+}
+.timeline-marker:hover::before {
+  background: var(--color-text);
+}
+
+.play-icon,
+.pause-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Colonne latérale */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.side-tabs {
+  display: flex;
+  width: 100%;
+}
+
+.side-tabs button {
+  flex: 1;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.feed {
+  position: relative;
+  max-height: var(--feed-max-height);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-right: calc(var(--space-2) * -1);
+  padding-right: var(--space-2);
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-left: var(--active-bar-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.feed-item:hover {
+  background: var(--color-surface-raised);
+}
+
+.feed-item[aria-current="time"] {
+  background: var(--color-surface-raised);
+  border-left-color: var(--color-primary);
+}
+
+.feed-time {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+}
+
+.feed-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.feed-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  line-height: var(--line-height-tight);
+  padding-top: var(--space-1);
+}
+
+.feed-score {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.feed-empty {
+  padding: var(--space-6) var(--space-2);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.legend-list {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:global(.legend-swatch).is-marker {
+  width: var(--stroke-base);
+  height: var(--marker-height);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+:global(.legend-swatch).is-size {
+  background: transparent;
+  border: var(--stroke-base) solid var(--color-text);
+}
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.team-title {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.player-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.player-item:hover {
+  background: var(--color-surface-raised);
+}
+
+.player-item[aria-pressed="true"] {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+
+.player-item .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.player-item .who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--line-height-tight);
+}
+
+.player-item .who span {
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.player-item .conf {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}

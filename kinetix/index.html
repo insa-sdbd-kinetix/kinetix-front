@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kinetix</title>
+    <!-- Applique la DA et le mode avant le premier rendu, pour éviter un clignotement.
+         Même logique que src/theme/theme.ts : garder les deux en accord. -->
+    <script>
+      (function () {
+        var da = null, mode = null;
+        try {
+          da = localStorage.getItem("kinetix.da");
+          mode = localStorage.getItem("kinetix.mode");
+        } catch (e) {}
+        if (mode !== "sombre" && mode !== "clair") {
+          mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "clair" : "sombre";
+        }
+        var root = document.documentElement;
+        root.setAttribute("data-da", da || "kinetix");
+        root.setAttribute("data-mode", mode);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+/* Illustration de progression (bloc <style> de nouvelle-analyse.html, règles .shot). */
+
+.shot {
+  width: 100%;
+  height: auto;
+}
+
+.floor {
+  stroke: var(--color-border-strong);
+  stroke-width: var(--stroke-base);
+}
+
+.figure {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: var(--stroke-bold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hoop {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: var(--stroke-base);
+  stroke-linecap: round;
+}
+
+.rim {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: var(--stroke-bold);
+  stroke-linecap: round;
+  transition: stroke var(--duration-base) var(--easing-standard);
+}
+
+.rim.is-scored {
+  stroke: var(--color-primary);
+}
+
+.arc {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--stroke-thin);
+  stroke-dasharray: var(--space-1) var(--space-2);
+  opacity: var(--opacity-faint);
+}
+
+.ball {
+  fill: var(--color-primary);
+}
+
+.ball-seam {
+  fill: none;
+  stroke: var(--color-on-primary);
+  stroke-width: var(--stroke-thin);
+}

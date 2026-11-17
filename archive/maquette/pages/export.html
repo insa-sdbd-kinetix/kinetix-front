@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exporter les données · Tracéo</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <script src="../scripts/theme.js"></script>
+  <link rel="stylesheet" href="../styles/base.css">
+  <style>
+    .export-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .form-section legend,
+    .form-section > .field-label {
+      margin-bottom: var(--space-3);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .form-section + .form-section {
+      padding-top: var(--space-6);
+      border-top: var(--border-width) solid var(--color-border);
+    }
+
+    .analysis-picker {
+      max-width: var(--narrow-max-width);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+      gap: var(--space-3);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--kpi-min-width), 1fr));
+      gap: var(--space-3);
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      border: var(--border-width) solid var(--color-border-strong);
+      border-radius: var(--radius-control);
+      background: var(--color-surface);
+      cursor: pointer;
+      transition: border-color var(--duration-fast) var(--easing-standard),
+                  background-color var(--duration-fast) var(--easing-standard);
+    }
+
+    .choice:hover {
+      background: var(--color-surface-raised);
+    }
+
+    .choice:has(input:checked) {
+      border-color: var(--color-primary);
+      background: var(--color-surface-raised);
+    }
+
+    .choice:has(input:focus-visible) {
+      box-shadow: 0 0 0 var(--focus-ring-width) var(--color-primary-halo);
+    }
+
+    .choice:has(input:disabled) {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    .choice input {
+      margin: 0;
+      margin-top: var(--space-1);
+      accent-color: var(--color-primary);
+      flex: none;
+    }
+
+    .choice strong {
+      display: block;
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .choice-ext {
+      font-family: var(--font-mono);
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, var(--timecode-input-width)));
+      gap: var(--space-3);
+      padding-left: var(--space-6);
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-top: var(--space-6);
+      border-top: var(--border-width) solid var(--color-border);
+    }
+
+    @media (min-width: 900px) {
+      .submit-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .export-feedback {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .file-cell {
+      font-family: var(--font-mono);
+      font-size: var(--font-size-12);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar">
+    <button class="btn btn-ghost btn-icon" id="menu-toggle" type="button" aria-controls="sidepanel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="visually-hidden">Ouvrir le menu</span>
+    </button>
+    <span class="brand">
+      <svg class="brand-logo" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="24" height="24"/><path class="logo-trace" d="M7 20 Q11 9 15 15 T21 8"/><circle class="logo-dot" cx="21" cy="8" r="2.5"/></svg>
+      Tracéo
+    </span>
+  </header>
+  <div class="sidepanel-backdrop" id="sidepanel-backdrop" hidden></div>
+
+  <aside class="sidepanel" id="sidepanel" aria-label="Menu principal">
+    <a class="brand" href="nouvelle-analyse.html">
+      <svg class="brand-logo" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="24" height="24"/><path class="logo-trace" d="M7 20 Q11 9 15 15 T21 8"/><circle class="logo-dot" cx="21" cy="8" r="2.5"/></svg>
+      Tracéo
+    </a>
+    <nav class="sidepanel-nav" aria-label="Navigation principale">
+      <div>
+        <p class="nav-section-title" id="nav-analyse">Analyse</p>
+        <ul class="nav-list" aria-labelledby="nav-analyse">
+          <li><a class="nav-link" href="nouvelle-analyse.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Nouvelle analyse</a></li>
+          <li><a class="nav-link" href="historique.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Historique des analyses</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="nav-section-title" id="nav-donnees">Données</p>
+        <ul class="nav-list" aria-labelledby="nav-donnees">
+          <li><a class="nav-link" href="tracking.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 7-1 9-6s4-6 7-6"/><circle cx="20" cy="6" r="1.5"/><circle cx="4" cy="18" r="1.5"/></svg>Tracking</a></li>
+          <li><a class="nav-link" href="donnees-generales.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V11M12 19V5M18 19v-6"/></svg>Données générales</a></li>
+          <li><a class="nav-link" href="donnees-specifiques.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>Données spécifiques</a></li>
+          <li><a class="nav-link" href="export.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Exporter les données</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidepanel-footer">
+      <strong>BC Villeurbanne Sud</strong>
+      Espace analystes · Saison 2026-2027
+    </div>
+  </aside>
+
+  <main class="main" id="contenu">
+    <div class="page">
+      <header class="page-header">
+        <div class="page-header-text">
+          <h1>Exporter les données</h1>
+          <p class="page-subtitle">Récupérez les résultats d'une analyse pour vos outils (tableur, logiciel vidéo, scripts).</p>
+        </div>
+      </header>
+
+      <form class="card panel export-form" id="export-form" novalidate>
+        <div class="form-section">
+          <label class="field-label" for="analysis">Analyse</label>
+          <div class="select-wrap analysis-picker">
+            <select class="select" id="analysis">
+              <option value="Finale U17 – Villeurbanne Sud vs Lyon|00:42:18">Finale U17 – Villeurbanne Sud vs Lyon · Basket · 9 nov. 2026</option>
+              <option value="R1 – FC Croix-Rousse vs AS Saint-Priest|01:34:52">R1 – FC Croix-Rousse vs AS Saint-Priest · Football · 8 nov. 2026</option>
+              <option value="Entraînement – opposition 5c5 sur demi-terrain|00:19:40">Entraînement – opposition 5c5 sur demi-terrain · Basket · 5 nov. 2026</option>
+              <option value="N3 féminine – Villeurbanne vs Chambéry|01:48:05">N3 féminine – Villeurbanne vs Chambéry · Volley · 1 nov. 2026</option>
+              <option value="Tournoi interclubs – demi-finale simple messieurs|01:12:40">Tournoi interclubs – demi-finale simple messieurs · Tennis · 26 oct. 2026</option>
+              <option value="U15 – séance finition et jeu sans ballon|00:33:30">U15 – séance finition et jeu sans ballon · Football · 22 oct. 2026</option>
+              <option value="Travail du service – Léa Marchand|00:24:10">Travail du service – Léa Marchand · Tennis · 17 oct. 2026</option>
+              <option value="Réception-attaque – séance du jeudi|00:52:15">Réception-attaque – séance du jeudi · Volley · 15 oct. 2026</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="form-section">
+          <legend>Données à inclure</legend>
+          <div class="check-grid" id="data-choices">
+            <label class="check"><input type="checkbox" name="data" value="positions" checked><span class="check-text">Positions<span class="field-hint">Coordonnées terrain de chaque joueur, 25 fois par seconde</span></span></label>
+            <label class="check"><input type="checkbox" name="data" value="trajectoires" checked><span class="check-text">Trajectoires<span class="field-hint">Déplacements lissés des joueurs et du ballon</span></span></label>
+            <label class="check"><input type="checkbox" name="data" value="stats-generales"><span class="check-text">Statistiques générales<span class="field-hint">Possession, tirs, distances par équipe</span></span></label>
+            <label class="check"><input type="checkbox" name="data" value="stats-joueurs"><span class="check-text">Statistiques par joueur<span class="field-hint">Temps de jeu, distance, vitesses, actions</span></span></label>
+            <label class="check"><input type="checkbox" name="data" value="video" id="data-video" disabled><span class="check-text">Vidéo annotée<span class="field-hint" id="video-hint">Disponible avec le format MP4 annoté</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Format</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="format" value="csv" checked><span><strong class="choice-ext">CSV</strong><span class="field-hint">Un fichier par type de données, séparateur point-virgule</span></span></label>
+            <label class="choice"><input type="radio" name="format" value="json"><span><strong class="choice-ext">JSON</strong><span class="field-hint">Structure complète, pour scripts et intégrations</span></span></label>
+            <label class="choice"><input type="radio" name="format" value="xlsx"><span><strong class="choice-ext">XLSX</strong><span class="field-hint">Classeur Excel, un onglet par type de données</span></span></label>
+            <label class="choice"><input type="radio" name="format" value="mp4"><span><strong class="choice-ext">MP4 annoté</strong><span class="field-hint">Vidéo avec boîtes, numéros et trajectoires</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Plage temporelle</legend>
+          <label class="check"><input type="radio" name="range" value="all" checked><span>Toute l'analyse <span class="mono muted" id="range-all-label">(00:00:00 → 00:42:18)</span></span></label>
+          <label class="check"><input type="radio" name="range" value="custom"><span>Extrait personnalisé</span></label>
+          <div class="range-row" id="range-row">
+            <div class="field">
+              <label class="field-label text-sm" for="range-start">Début</label>
+              <input class="input input-mono" id="range-start" type="text" inputmode="numeric" maxlength="8" placeholder="HH:MM:SS" value="00:00:00" disabled aria-describedby="range-error">
+            </div>
+            <div class="field">
+              <label class="field-label text-sm" for="range-end">Fin</label>
+              <input class="input input-mono" id="range-end" type="text" inputmode="numeric" maxlength="8" placeholder="HH:MM:SS" value="00:42:18" disabled aria-describedby="range-error">
+            </div>
+          </div>
+          <p class="field-error" id="range-error" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="submit-bar">
+          <div class="export-feedback" aria-live="polite">
+            <p class="text-sm muted" id="summary"></p>
+            <div class="progress progress-sm" id="export-progress" hidden><div class="progress-bar" id="export-bar"></div></div>
+            <p class="message message-success" id="export-done" hidden></p>
+            <p class="message message-error" id="export-error" hidden></p>
+          </div>
+          <button class="btn btn-primary" id="export-btn" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+            <span id="export-label">Exporter</span>
+          </button>
+        </div>
+      </form>
+
+      <section class="card panel" aria-labelledby="recent-title">
+        <div class="panel-header">
+          <h2 id="recent-title">Exports récents</h2>
+          <span class="text-sm muted">Conservés 30 jours</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Fichier</th>
+                <th scope="col">Analyse</th>
+                <th scope="col">Format</th>
+                <th scope="col" class="num">Taille</th>
+                <th scope="col">Date</th>
+                <th scope="col">État</th>
+              </tr>
+            </thead>
+            <tbody id="recent">
+              <tr><td class="file-cell">finale-u17_positions-trajectoires.zip</td><td>Finale U17 – Villeurbanne Sud vs Lyon</td><td>CSV</td><td class="num">24,6 Mo</td><td>10 nov. 2026, 09:12</td><td><span class="chip chip-sm chip-success">Prêt</span></td></tr>
+              <tr><td class="file-cell">r1-croix-rousse-saint-priest_annote.mp4</td><td>R1 – FC Croix-Rousse vs AS Saint-Priest</td><td>MP4 annoté</td><td class="num">1,9 Go</td><td>8 nov. 2026, 22:47</td><td><span class="chip chip-sm chip-success">Prêt</span></td></tr>
+              <tr><td class="file-cell">n3-villeurbanne-chambery_stats.xlsx</td><td>N3 féminine – Villeurbanne vs Chambéry</td><td>XLSX</td><td class="num">412 Ko</td><td>2 nov. 2026, 18:05</td><td><span class="chip chip-sm chip-success">Prêt</span></td></tr>
+              <tr><td class="file-cell">interclubs-demi-finale_complet.json</td><td>Tournoi interclubs – demi-finale simple messieurs</td><td>JSON</td><td class="num">8,3 Mo</td><td>27 oct. 2026, 11:30</td><td><span class="chip chip-sm chip-warning">Expire bientôt</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../scripts/app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $("export-form");
+      var FORMAT_LABEL = { csv: "CSV", json: "JSON", xlsx: "XLSX", mp4: "MP4 annoté" };
+      var DATA_LABEL = {
+        positions: "positions", trajectoires: "trajectoires", "stats-generales": "statistiques générales",
+        "stats-joueurs": "statistiques par joueur", video: "vidéo annotée"
+      };
+      var busy = false;
+
+      function analysis() {
+        var parts = $("analysis").value.split("|");
+        return { title: parts[0], duration: App.parseTimecode(parts[1]) };
+      }
+      function format() { return form.querySelector('input[name="format"]:checked').value; }
+      function rangeMode() { return form.querySelector('input[name="range"]:checked').value; }
+      function selectedData() {
+        return Array.prototype.slice.call(form.querySelectorAll('input[name="data"]:checked:not(:disabled)'))
+          .map(function (i) { return i.value; });
+      }
+      function slug(s) {
+        return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+      }
+
+      /* Le format MP4 n'exporte que la vidéo ; les autres formats n'exportent que des données */
+      function syncFormat() {
+        var isVideo = format() === "mp4";
+        form.querySelectorAll('input[name="data"]').forEach(function (input) {
+          input.disabled = input.value === "video" ? !isVideo : isVideo;
+        });
+        if (isVideo) $("data-video").checked = true;
+        $("video-hint").textContent = isVideo ? "Incluse : boîtes, numéros et trajectoires" : "Disponible avec le format MP4 annoté";
+      }
+
+      function syncRange() {
+        var a = analysis();
+        var full = App.formatTimecode(a.duration);
+        $("range-all-label").textContent = "(00:00:00 → " + full + ")";
+        var custom = rangeMode() === "custom";
+        $("range-start").disabled = !custom;
+        $("range-end").disabled = !custom;
+        if (!custom) {
+          $("range-start").value = "00:00:00";
+          $("range-end").value = full;
+        }
+      }
+
+      function rangeError() {
+        if (rangeMode() !== "custom") return "";
+        var a = analysis();
+        var s = App.parseTimecode($("range-start").value);
+        var e = App.parseTimecode($("range-end").value);
+        if (s === null || e === null) return "Format attendu : HH:MM:SS.";
+        if (s >= e) return "Le début doit être antérieur à la fin.";
+        if (e > a.duration) return "La fin dépasse la durée de l'analyse (" + App.formatTimecode(a.duration) + ").";
+        return "";
+      }
+
+      function update() {
+        syncFormat();
+        syncRange();
+        var err = rangeError();
+        $("range-error").textContent = err;
+        $("range-error").hidden = !err;
+        $("range-start").setAttribute("aria-invalid", String(!!err));
+        $("range-end").setAttribute("aria-invalid", String(!!err));
+
+        var data = selectedData();
+        var s = $("range-start").value, e = $("range-end").value;
+        $("summary").textContent = data.length
+          ? data.length + (data.length > 1 ? " éléments" : " élément") + " · " + FORMAT_LABEL[format()] + " · " + s + " → " + e
+          : "Sélectionnez au moins un type de données.";
+        $("export-btn").disabled = busy || !data.length || !!err;
+      }
+
+      function fileName(a, data, fmt) {
+        var base = slug(a.title);
+        if (fmt === "mp4") return base + "_annote.mp4";
+        var suffix = data.length > 2 ? "complet" : data.join("-");
+        if (fmt === "csv" && data.length > 1) return base + "_" + suffix + ".zip";
+        return base + "_" + suffix + "." + fmt;
+      }
+
+      function fileSize(data, fmt, seconds) {
+        if (fmt === "mp4") return (seconds * 0.75 / 1000).toFixed(1).replace(".", ",") + " Go";
+        var mo = data.reduce(function (sum, d) {
+          return sum + ({ positions: 6, trajectoires: 3, "stats-generales": 0.05, "stats-joueurs": 0.3 }[d] || 0);
+        }, 0) * seconds / 600 * (fmt === "json" ? 1.6 : fmt === "xlsx" ? 0.7 : 1);
+        return mo < 1 ? Math.max(12, Math.round(mo * 1000)) + " Ko" : mo.toFixed(1).replace(".", ",") + " Mo";
+      }
+
+      form.addEventListener("change", update);
+      form.addEventListener("input", update);
+
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        update();
+        if ($("export-btn").disabled) return;
+
+        var a = analysis();
+        var data = selectedData();
+        var fmt = format();
+        var seconds = App.parseTimecode($("range-end").value) - App.parseTimecode($("range-start").value);
+        var name = fileName(a, data, fmt);
+        var size = fileSize(data, fmt, seconds);
+        var total = App.cssDurationMs("--duration-export-sim", 2400);
+        var started = performance.now();
+
+        busy = true;
+        $("export-done").hidden = true;
+        $("export-progress").hidden = false;
+        $("export-bar").style.width = "0%";
+        $("export-label").textContent = "Préparation…";
+        update();
+
+        var timer = setInterval(function () {
+          var k = Math.min(1, (performance.now() - started) / total);
+          $("export-bar").style.width = Math.round(k * 100) + "%";
+          if (k < 1) return;
+          clearInterval(timer);
+          busy = false;
+          $("export-progress").hidden = true;
+          $("export-label").textContent = "Exporter";
+          $("export-done").textContent = "Export prêt : " + name + " (" + size + "). Le téléchargement démarrerait ici dans l'application finale.";
+          $("export-done").hidden = false;
+
+          var now = new Date();
+          var date = now.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + ", " +
+            now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          var tr = document.createElement("tr");
+          tr.innerHTML = '<td class="file-cell"></td><td></td><td></td><td class="num"></td><td></td>' +
+            '<td><span class="chip chip-sm chip-success">Prêt</span></td>';
+          var cells = tr.querySelectorAll("td");
+          cells[0].textContent = name;
+          cells[1].textContent = a.title;
+          cells[2].textContent = FORMAT_LABEL[fmt];
+          cells[3].textContent = size;
+          cells[4].textContent = date;
+          $("recent").insertBefore(tr, $("recent").firstChild);
+          update();
+        }, 50);
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

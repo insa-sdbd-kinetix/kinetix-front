@@ -1,0 +1,132 @@
+/* Exporter les données : styles propres à la page (bloc <style> de
+   archive/maquette/pages/export.html, repris à l'identique). */
+
+.export-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.form-section legend,
+.form-section > :global(.field-label) {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Légende flottante : ce n'est plus la légende « rendue » dans la bordure du
+   fieldset, mais un élément du contenu. Le trait de séparation passe ainsi
+   au-dessus d'elle, comme pour la section « Analyse » (corrigé par rapport à
+   la maquette : trait à hauteur de la légende). */
+.form-section > legend {
+  float: left;
+  width: 100%;
+}
+
+.form-section + .form-section {
+  padding-top: var(--space-6);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.analysis-picker {
+  max-width: var(--narrow-max-width);
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-3);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--kpi-min-width), 1fr));
+  gap: var(--space-3);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+}
+
+.choice:hover {
+  background: var(--color-surface-raised);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-raised);
+}
+
+.choice:has(input:focus-visible) {
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-primary-halo);
+}
+
+.choice:has(input:disabled) {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.choice input {
+  margin: 0;
+  margin-top: var(--space-1);
+  accent-color: var(--color-primary);
+  flex: none;
+}
+
+.choice strong {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.choice-ext {
+  font-family: var(--font-mono);
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--timecode-input-width)));
+  gap: var(--space-3);
+  padding-left: var(--space-6);
+}
+
+.submit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+@media (min-width: 900px) {
+  .submit-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.export-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.file-cell {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+}

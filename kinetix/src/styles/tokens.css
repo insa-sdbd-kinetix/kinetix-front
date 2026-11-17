@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Kinetix - Variables de design (source : docs/direction-artistique.md)
+   Toute valeur visuelle de l'application doit venir d'ici.
+   Les points marqués [hors DA] ne sont pas fixés par la DA : choix d'intégration.
+
+   THÈMES : 3 DA x 2 modes. Les fichiers themes/*.json sont la source des
+   valeurs thématiques ; scripts/build-themes.mjs en tire
+   src/styles/themes.generated.css (lancé avant dev et build).
+
+   Sélection : attributs data-da et data-mode ("sombre" | "clair") posés sur
+   <html>. Sans attribut ou avec une valeur inconnue : Kinetix sombre (:root).
+   ========================================================================== */
+
+/* ---- Tokens non thématiques + thème par défaut (Kinetix sombre) ----------- */
+:root {
+  color-scheme: dark;
+
+  /* ---- Couleurs (Kinetix sombre) ----------------------------------------- */
+  --color-bg: #0E1116;
+  --color-surface: #161B22;
+  --color-surface-raised: #1F2630;
+  --color-border: #2A3340;
+  --color-border-strong: #3A4656;
+  --color-text: #E6EDF3;
+  --color-text-muted: #8B98A8;
+  --color-primary: #C6F432;
+  --color-on-primary: #0E1116;
+  --color-primary-hover: #D3F75E;
+  --color-primary-halo: rgba(198, 244, 50, 0.35);
+  --color-primary-soft: rgba(198, 244, 50, 0.08);
+  --color-secondary: #38BDF8;
+  --color-secondary-soft: rgba(56, 189, 248, 0.10);
+  --color-success: #22C55E;
+  --color-success-soft: rgba(34, 197, 94, 0.10);
+  --color-danger: #F43F5E;
+  --color-danger-soft: rgba(244, 63, 94, 0.10);
+  --color-warning: #F59E0B;
+  --color-warning-soft: rgba(245, 158, 11, 0.10);
+  /* Voile : fond du menu mobile ouvert, étiquettes posées sur la vidéo.
+     Sombre en mode sombre, clair en mode clair : le texte posé dessus
+     (color-text / color-text-muted / primaire / secondaire) suit le mode. */
+  --color-overlay: rgba(14, 17, 22, 0.72);
+
+  /* ---- Typographie, arrondis (Kinetix) ----------------------------------- */
+  --font-sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --radius-control: 6px;  /* boutons, champs, miniatures */
+  --radius-card: 10px;    /* cartes, panneaux */
+  --radius-pill: 999px;   /* pastilles */
+
+  /* ---- Tailles de texte (communes aux 3 DA) ----------------------------- */
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+  --font-size-base: var(--font-size-14);
+
+  --letter-spacing-section: 0.08em;
+
+  /* Hauteurs de ligne [hors DA] */
+  --line-height-tight: 1.25;  /* titres, chiffres clés */
+  --line-height-base: 1.5;    /* texte courant */
+
+  /* ---- Espacements (DA, base 4 px) ------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---- Traits et bordures ---------------------------------------------- */
+  --border-width: 1px;
+  --active-bar-width: 3px;
+  --focus-ring-width: 3px;      /* [hors DA] */
+  --stroke-thin: 1px;           /* [hors DA] tracés SVG */
+  --stroke-base: 2px;
+  --stroke-bold: 3px;
+
+  /* ---- Dimensions de composants ---------------------------------------- */
+  --sidepanel-width: 240px;     /* DA */
+  --control-height: 36px;       /* DA : boutons */
+  --control-height-sm: 28px;    /* [hors DA] petits contrôles (lecteur, segmenté) */
+  --topbar-height: 56px;        /* [hors DA] barre mobile */
+  --icon-size: 16px;            /* [hors DA] */
+  --logo-size: 28px;            /* [hors DA] */
+  --progress-height: 8px;       /* [hors DA] */
+  --progress-height-sm: 4px;    /* [hors DA] timeline, barres de tableau */
+  --legend-dot-size: 10px;      /* [hors DA] */
+  --content-max-width: 1200px;  /* [hors DA] */
+  --narrow-max-width: 880px;    /* [hors DA] encarts centrés */
+  --card-min-width: 240px;      /* [hors DA] grille de cartes */
+  --kpi-min-width: 180px;       /* [hors DA] */
+  --dropzone-min-height: 280px; /* [hors DA] */
+  --chart-height: 200px;        /* [hors DA] */
+  --illustration-max-width: 420px; /* [hors DA] animation de progression */
+  --side-column-width: 300px;   /* [hors DA] colonne légende / joueurs */
+  --timecode-input-width: 120px;/* [hors DA] */
+  --switch-width: 32px;         /* [hors DA] interrupteur */
+  --switch-height: 18px;
+  --switch-knob: 12px;
+  --feed-max-height: 460px;     /* [hors DA] fil rouge des événements */
+  --event-code-width: 44px;     /* [hors DA] pastille de type d'événement */
+  --marker-hit-width: 8px;      /* [hors DA] repères sur la timeline */
+  --marker-height: 10px;
+  --map-max-width: 520px;       /* [hors DA] cartes de terrain (zones, chaleur) */
+
+  /* ---- Opacités [hors DA] ---------------------------------------------- */
+  --opacity-disabled: 0.45;
+  --opacity-trail: 0.45;
+  --opacity-faint: 0.2;
+
+  /* ---- Animations (DA : 150 à 200 ms, sobres) -------------------------- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* [hors DA] Durée d'un cycle « tir + panier » de l'illustration de progression. */
+  --duration-shot-loop: 2200ms;
+  /* [hors DA] Durée de la préparation factice d'un export. */
+  --duration-export-sim: 2400ms;
+
+  /* ---- Empilement [hors DA] -------------------------------------------- */
+  --z-topbar: 10;
+  --z-backdrop: 20;
+  --z-sidepanel: 30;
+
+  /* Point de rupture [hors DA] : 900px. Les media queries CSS ne peuvent pas
+     lire de variable ; la valeur est reprise telle quelle dans base.css. */
+}

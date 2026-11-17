@@ -1,0 +1,122 @@
+/* Identité du joueur et indicateurs physiques (début de render() dans
+   donnees-specifiques.html). */
+
+import type {
+  Analyse,
+  InfosEquipe,
+  Joueur,
+  StatistiquesJoueur,
+} from "../../../api/types";
+import { CuTags } from "../../CuTags";
+import { fr } from "../../../lib/format";
+import { formatTimecode } from "../../../lib/timecode";
+import { Kpi } from "../Kpi";
+import { LienTracking } from "../LienTracking";
+import styles from "./DonneesSpecifiques.module.css";
+
+export function Identite({
+  joueur,
+  equipe,
+}: {
+  joueur: Joueur;
+  equipe: InfosEquipe;
+}) {
+  return (
+    <section className={`card ${styles.identity}`}>
+      <span
+        className={
+          joueur.equipe === "b"
+            ? `${styles["identity-num"]} ${styles["is-b"]}`
+            : styles["identity-num"]
+        }
+      >
+        {joueur.id}
+      </span>
+      <div className="stack-sm">
+        <h2>{joueur.nom}</h2>
+        <p className="row text-sm muted">
+          <span className="chip chip-sm">{equipe.nom}</span>
+          <span>
+            {joueur.poste} · n°{joueur.numero}
+          </span>
+          <span>Suivi {joueur.confiance} % du temps</span>
+        </p>
+      </div>
+      <CuTags ids={["CU-C04 P1"]} />
+    </section>
+  );
+}
+
+export function IndicateursJoueur({
+  analyse,
+  stats,
+}: {
+  analyse: Analyse;
+  stats: StatistiquesJoueur;
+}) {
+  const ph = stats.physique;
+  return (
+    <ul className="kpi-grid">
+      <Kpi
+        libelle="Distance parcourue"
+        valeur={
+          <>
+            {fr(ph.distanceKm, 1)} <small>km</small>
+          </>
+        }
+        sousTitre={"sur " + formatTimecode(analyse.duree)}
+        cu={["CU-C14 P2"]}
+      />
+      <Kpi
+        libelle="Vitesse moyenne"
+        valeur={
+          <>
+            {fr(ph.vitesseMoyenneKmh, 1)} <small>km/h</small>
+          </>
+        }
+        sousTitre="en mouvement"
+        cu={["CU-C15 P2"]}
+      />
+      <Kpi
+        libelle="Vitesse maximale"
+        valeur={
+          <>
+            {fr(ph.vitesseMaxKmh, 1)} <small>km/h</small>
+          </>
+        }
+        sousTitre={
+          <>
+            {"atteinte à "}
+            <LienTracking
+              analyseId={analyse.id}
+              t={ph.vitesseMaxT}
+              className="link mono"
+            >
+              {formatTimecode(ph.vitesseMaxT)}
+            </LienTracking>
+          </>
+        }
+        cu={["CU-C15 P2"]}
+      />
+      <Kpi
+        libelle={
+          analyse.sport === "tennis" ? "Frappes de balle" : "Touches de balle"
+        }
+        valeur={String(stats.touches)}
+        sousTitre={
+          /* Corrigé par rapport à la maquette (« ballon » au tennis). */
+          analyse.sport === "tennis"
+            ? "interactions avec la balle"
+            : "interactions avec le ballon"
+        }
+        cu={["CU-C17 P1"]}
+      />
+      <Kpi
+        libelle="Changements de direction brusques"
+        valeur={String(ph.changementsDirection)}
+        sousTitre={ph.changementsDirectionRapides + " à plus de 15 km/h"}
+        cu={["CU-C16 P3"]}
+      />
+    </ul>
+  );
+}

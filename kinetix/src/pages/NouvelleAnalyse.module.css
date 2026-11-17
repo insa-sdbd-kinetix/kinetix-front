@@ -1,0 +1,247 @@
+/* Styles propres à nouvelle-analyse.html (bloc <style> de la maquette).
+   Les règles .shot (illustration) sont dans components/IllustrationTir.module.css. */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  min-height: calc(100vh - var(--topbar-height) - var(--space-6) - var(--space-12));
+}
+
+@media (min-width: 900px) {
+  .stage {
+    min-height: calc(100vh - var(--space-8) - var(--space-12));
+  }
+}
+
+.stage-step {
+  width: 100%;
+  max-width: var(--narrow-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Indicateur d'étapes */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.steps .step-num {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li[aria-current="step"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.steps li[aria-current="step"] .step-num {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.steps li.is-done .step-num {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Étape 1 : zone de dépôt */
+.dropzone {
+  width: 100%;
+  min-height: var(--dropzone-min-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background: var(--color-surface);
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  transition: border-color var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+}
+
+.dropzone:hover {
+  border-color: var(--color-text-muted);
+}
+
+.dropzone.is-dragover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.dropzone-icon {
+  width: var(--space-12);
+  height: var(--space-12);
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--stroke-base);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropzone .formats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* Étape 2 : configuration */
+.config {
+  width: 100%;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .config-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.file-name {
+  font-size: var(--font-size-14);
+  word-break: break-all;
+}
+
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.auto-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+}
+
+.auto-hint::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.auto-hint.is-manual::before {
+  background: var(--color-text-muted);
+}
+
+.duration-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-raised);
+}
+
+.duration-box dd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.extract legend {
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-medium);
+}
+
+.timecode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.extract-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.extract-summary strong {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.config-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Étape 3 : progression */
+.progress-stage {
+  width: 100%;
+  max-width: var(--illustration-max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.progress-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.progress-done {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Ajouts Kinetix (absents de la maquette) : erreurs de lancement et de suivi. */
+.launch-error {
+  margin-top: var(--space-6);
+}
+
+.progress-error {
+  width: 100%;
+}

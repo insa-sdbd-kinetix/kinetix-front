@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Données générales · Tracéo</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <script src="../scripts/theme.js"></script>
+  <link rel="stylesheet" href="../styles/base.css">
+  <style>
+    .match-score {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .match-team {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--font-size-16);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-tight);
+    }
+
+    .match-team.is-right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .score-big {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--font-size-32);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-tight);
+      text-align: center;
+    }
+
+    .score-detail {
+      margin-top: var(--space-3);
+      text-align: center;
+      color: var(--color-text-muted);
+    }
+
+    .live-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      font-size: var(--font-size-12);
+      color: var(--color-text-muted);
+    }
+
+    .live-note::before {
+      content: "";
+      width: var(--space-2);
+      height: var(--space-2);
+      border-radius: var(--radius-pill);
+      background: var(--color-success);
+    }
+
+    .kpi .cu-tags {
+      margin-top: var(--space-1);
+    }
+
+    #map-bounces circle {
+      opacity: var(--opacity-trail);
+    }
+
+    .map-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .cu-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .chart-caption {
+      font-size: var(--font-size-12);
+      color: var(--color-text-muted);
+    }
+
+    .bar-chart.is-compact {
+      height: var(--chart-height);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-topbar">
+    <button class="btn btn-ghost btn-icon" id="menu-toggle" type="button" aria-controls="sidepanel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="visually-hidden">Ouvrir le menu</span>
+    </button>
+    <span class="brand">
+      <svg class="brand-logo" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="24" height="24"/><path class="logo-trace" d="M7 20 Q11 9 15 15 T21 8"/><circle class="logo-dot" cx="21" cy="8" r="2.5"/></svg>
+      Tracéo
+    </span>
+  </header>
+  <div class="sidepanel-backdrop" id="sidepanel-backdrop" hidden></div>
+
+  <aside class="sidepanel" id="sidepanel" aria-label="Menu principal">
+    <a class="brand" href="nouvelle-analyse.html">
+      <svg class="brand-logo" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-frame" x="2" y="2" width="24" height="24"/><path class="logo-trace" d="M7 20 Q11 9 15 15 T21 8"/><circle class="logo-dot" cx="21" cy="8" r="2.5"/></svg>
+      Tracéo
+    </a>
+    <nav class="sidepanel-nav" aria-label="Navigation principale">
+      <div>
+        <p class="nav-section-title" id="nav-analyse">Analyse</p>
+        <ul class="nav-list" aria-labelledby="nav-analyse">
+          <li><a class="nav-link" href="nouvelle-analyse.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Nouvelle analyse</a></li>
+          <li><a class="nav-link" href="historique.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Historique des analyses</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="nav-section-title" id="nav-donnees">Données</p>
+        <ul class="nav-list" aria-labelledby="nav-donnees">
+          <li><a class="nav-link" href="tracking.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 7-1 9-6s4-6 7-6"/><circle cx="20" cy="6" r="1.5"/><circle cx="4" cy="18" r="1.5"/></svg>Tracking</a></li>
+          <li><a class="nav-link" href="donnees-generales.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V11M12 19V5M18 19v-6"/></svg>Données générales</a></li>
+          <li><a class="nav-link" href="donnees-specifiques.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>Données spécifiques</a></li>
+          <li><a class="nav-link" href="export.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Exporter les données</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidepanel-footer">
+      <strong>BC Villeurbanne Sud</strong>
+      Espace analystes · Saison 2026-2027
+    </div>
+  </aside>
+
+  <main class="main" id="contenu">
+    <div class="page">
+      <header class="page-header">
+        <div class="page-header-text">
+          <h1>Données générales</h1>
+          <p class="page-subtitle" id="subtitle"></p>
+        </div>
+        <div class="page-tools">
+          <div class="field">
+            <label class="field-label text-sm" for="sport">Sport (démo)</label>
+            <div class="select-wrap">
+              <select class="select" id="sport">
+                <option value="basket">Basket</option>
+                <option value="foot">Football</option>
+                <option value="volley">Volley</option>
+                <option value="tennis">Tennis</option>
+              </select>
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" role="switch" id="cu-toggle" checked>Afficher les cas d'utilisation</label>
+          <a class="btn btn-secondary" id="link-tracking" href="tracking.html">Voir le tracking</a>
+        </div>
+      </header>
+
+      <div class="notice cu-only" role="note">
+        <div class="stack-sm">
+          <span><strong>Repérage des cas d'utilisation.</strong> Chaque bloc indique le cas d'utilisation qu'il couvre et sa priorité. Les valeurs sont fictives.</span>
+          <span class="cu-legend text-sm">
+            <span class="cu-tag" data-prio="P1">P1</span> MVP obligatoire
+            <span class="cu-tag" data-prio="P2">P2</span> MVP amélioré
+            <span class="cu-tag" data-prio="P3">P3</span> évolution future
+          </span>
+        </div>
+      </div>
+
+      <div class="stack" id="content"></div>
+    </div>
+  </main>
+
+  <script src="../scripts/app.js"></script>
+  <script src="../scripts/demo-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var cu = App.cu, fr = App.fr, esc = App.esc, tc = App.formatTimecode;
+      var ds;
+      var maps = {};
+
+      /* ---- Petits gabarits ------------------------------------------- */
+      function panel(title, tags, body) {
+        return '<section class="card panel"><div class="panel-header"><h2>' + title + "</h2>" +
+          (tags ? cu.apply(null, tags) : "") + "</div>" + body + "</section>";
+      }
+      function kpi(label, value, sub, tags) {
+        return '<li class="card kpi"><span class="kpi-label">' + label + '</span><span class="kpi-value">' + value +
+          '</span><span class="kpi-delta">' + (sub || "") + "</span>" + (tags ? cu.apply(null, tags) : "") + "</li>";
+      }
+      function pct(a, b) { return b ? Math.round((a / b) * 100) + " %" : "–"; }
+      function teamName(tm) { return '<span class="text-' + tm + '">' + esc(ds.teams[tm].name) + "</span>"; }
+      function table(head, rows) {
+        return '<div class="table-wrap"><table class="table"><thead><tr>' + head.map(function (h, i) {
+          return '<th scope="col"' + (i ? ' class="num"' : "") + ">" + h + "</th>";
+        }).join("") + "</tr></thead><tbody>" + rows.map(function (r) {
+          return "<tr>" + r.map(function (c, i) {
+            return i ? '<td class="num">' + c + "</td>" : '<th scope="row">' + c + "</th>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>";
+      }
+      function statList(items) {
+        return '<dl class="stat-list">' + items.map(function (it) {
+          return "<dt>" + it[0] + "</dt><dd>" + it[1] + "</dd>";
+        }).join("") + "</dl>";
+      }
+      function hbars(items, max) {
+        return '<div class="hbar-list">' + items.map(function (it) {
+          var w = max ? Math.min(100, (it.value / max) * 100) : 0;
+          return '<div class="hbar-row"><div class="row-between"><span>' + it.label + "</span><strong>" + it.text + "</strong></div>" +
+            '<div class="progress progress-sm"><div class="progress-bar' + (it.team === "b" ? " is-secondary" : "") +
+            '" style="width: ' + w.toFixed(1) + '%"></div></div></div>';
+        }).join("") + "</div>";
+      }
+      function link(t, text) {
+        return '<a class="link" href="tracking.html?sport=' + ds.sport + "&t=" + Math.round(t) + '">' + text + "</a>";
+      }
+      function teamFilter(id) {
+        return '<div class="segmented" role="group" aria-label="Équipe affichée" data-map="' + id + '">' +
+          '<button type="button" value="all" aria-pressed="true">Les deux</button>' +
+          '<button type="button" value="a" aria-pressed="false">' + esc(ds.teams.a.short) + "</button>" +
+          '<button type="button" value="b" aria-pressed="false">' + esc(ds.teams.b.short) + "</button></div>";
+      }
+      function courtSvg(inner, viewBox) {
+        var svg = App.courtSVG(ds.sport, { players: false }).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
+        if (viewBox) svg = svg.replace('viewBox="0 0 160 90"', 'viewBox="' + viewBox + '"');
+        return svg.replace("</svg>", inner + "</svg>");
+      }
+      function sum(list, fn) { return list.reduce(function (a, x) { return a + fn(x); }, 0); }
+
+      /* ---- Blocs communs ------------------------------------------------ */
+      function common() {
+        var lastScore = ds.scoreEvents[ds.scoreEvents.length - 1];
+        var html = '<section class="card panel"><div class="panel-header"><h2>Score</h2>' + cu("CU-C24 P1", "CU-C25 P1") + "</div>" +
+          '<div class="match-score"><div class="match-team"><span class="team-dot is-a"></span>' + esc(ds.teams.a.name) + "</div>" +
+          '<div class="score-big">' + esc(ds.score.text) + "</div>" +
+          '<div class="match-team is-right">' + esc(ds.teams.b.name) + '<span class="team-dot is-b"></span></div></div>' +
+          '<p class="score-detail">' + esc(ds.score.detail) + "</p>" +
+          '<p class="live-note">Mis à jour automatiquement à partir des événements détectés · dernière mise à jour à ' +
+          '<span class="mono">' + tc(lastScore.t) + "</span> (" + esc(lastScore.label) + ")</p></section>";
+
+        var distA = sum(ds.players.filter(function (p) { return p.team === "a"; }), function (p) { return p.phys.distance; });
+        var distB = sum(ds.players.filter(function (p) { return p.team === "b"; }), function (p) { return p.phys.distance; });
+        var fastest = ds.players.reduce(function (m, p) { return p.phys.vmax > m.phys.vmax ? p : m; }, ds.players[0]);
+        var nA = ds.players.filter(function (p) { return p.team === "a"; }).length;
+        html += '<ul class="kpi-grid">' +
+          kpi("Durée analysée", tc(ds.duration), "Extrait 00:00:00 → " + tc(ds.duration)) +
+          kpi("Joueurs détectés", String(ds.players.length), (ds.sport === "tennis" ? "2 joueurs" : "2 équipes de " + nA) + " + ballon, identifiés J1, J2…", ["CU-C04 P1"]) +
+          kpi("Événements détectés", String(ds.events.length), ds.eventTypes.length + " types", ["CU-C18 P1"]) +
+          kpi("Distance totale", fr(distA + distB, 1) + " <small>km</small>", "Tous les joueurs suivis", ["CU-C14 P2"]) +
+          kpi("Vitesse maximale", fr(fastest.phys.vmax, 1) + " <small>km/h</small>", fastest.id + " " + esc(fastest.name), ["CU-C15 P2"]) +
+          "</ul>";
+
+        var maxCount = Math.max.apply(null, ds.eventTypes.map(function (t) { return t.count; }));
+        var events = hbars(ds.eventTypes.map(function (t) {
+          return { label: esc(t.label), text: String(t.count), value: t.count };
+        }), maxCount) + '<p class="chart-caption" style="margin-top: var(--space-3)">' + link(0, "Parcourir les événements dans le fil rouge du tracking") + "</p>";
+
+        var phys = table(["Équipe", "Distance totale", "Vitesse moyenne", "Vitesse max"], ["a", "b"].map(function (tm) {
+          var list = ds.players.filter(function (p) { return p.team === tm; });
+          var top = list.reduce(function (m, p) { return p.phys.vmax > m.phys.vmax ? p : m; }, list[0]);
+          return [teamName(tm), fr(sum(list, function (p) { return p.phys.distance; }), 1) + " km",
+            fr(sum(list, function (p) { return p.phys.vavg; }) / list.length, 1) + " km/h",
+            fr(top.phys.vmax, 1) + " km/h (" + top.id + ")"];
+        }));
+
+        html += '<div class="grid-2">' +
+          panel("Événements détectés par type", ["CU-C18 P1"], events) +
+          panel("Distance et vitesses par " + (ds.sport === "tennis" ? "joueur" : "équipe"), ["CU-C14 P2", "CU-C15 P2"], phys) +
+          "</div>";
+        return html;
+      }
+
+      /* ---- Basket -------------------------------------------------------- */
+      function basket() {
+        var S = ds.stats;
+        var rows = [];
+        ["a", "b"].forEach(function (tm) {
+          var s = S[tm];
+          [["2 pts", s.att2, s.made2], ["3 pts", s.att3, s.made3], ["Total tirs en jeu", s.att2 + s.att3, s.made2 + s.made3],
+            ["Lancers francs", s.attFt, s.madeFt]].forEach(function (r) {
+            rows.push([teamName(tm) + " · " + r[0], r[1], r[2], r[1] - r[2], pct(r[2], r[1]), pct(r[1] - r[2], r[1])]);
+          });
+        });
+        var html = panel("Statistiques de tirs", ["CU-B02 P1", "CU-B08 P1"],
+          table(["Équipe · type", "Tentés", "Réussis", "Manqués", "Réussite", "Échec"], rows) +
+          '<p class="chart-caption" style="margin-top: var(--space-3)">' + ["a", "b"].map(function (tm) {
+            var s = S[tm];
+            return esc(ds.teams[tm].short) + " : " + s.points + " pts = " + s.made2 * 2 + " (2 pts) + " + s.made3 * 3 + " (3 pts) + " + s.madeFt + " (lancers francs)";
+          }).join(" · ") + ". Le total des tirs en jeu n’inclut pas les lancers francs.</p>");
+
+        maps.shots = function (filter) {
+          var inner = "";
+          ds.events.forEach(function (e) {
+            if ((e.type !== "panier" && e.type !== "tir") || (filter !== "all" && e.team !== filter)) return;
+            inner += e.made
+              ? '<circle class="map-made-' + e.team + '" cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="1.5"/>'
+              : '<circle class="map-miss-' + e.team + '" cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="1.3"/>';
+          });
+          return courtSvg(inner, "0 0 84 90");
+        };
+        var shotMap = '<div class="map-block">' + teamFilter("shots") +
+          '<div class="court-map" id="map-shots" role="img" aria-label="Carte des tirs sur demi-terrain">' + maps.shots("all") + "</div>" +
+          '<ul class="legend"><li class="legend-item"><span class="legend-swatch is-a"></span>Réussi (point plein)</li>' +
+          '<li class="legend-item"><span class="legend-swatch is-box"></span>Manqué (cercle)</li></ul>' +
+          '<p class="chart-caption">Tirs en jeu uniquement : les lancers francs partent tous de la même ligne et ne sont pas représentés sur la carte (voir le tableau).</p></div>';
+
+        var passes = statList([
+          ["Passes " + esc(ds.teams.a.short), S.a.passes + " · " + Math.round(S.a.passesOk * 100) + " % réussies"],
+          ["Passes " + esc(ds.teams.b.short), S.b.passes + " · " + Math.round(S.b.passesOk * 100) + " % réussies"],
+          ["Passes décisives " + esc(ds.teams.a.short), String(S.a.assists)],
+          ["Passes décisives " + esc(ds.teams.b.short), String(S.b.assists)]
+        ]);
+        var maxReb = Math.max(S.a.rebOff + S.a.rebDef, S.b.rebOff + S.b.rebDef);
+        var rebounds = hbars([
+          { label: esc(ds.teams.a.short) + " · défensifs", text: String(S.a.rebDef), value: S.a.rebDef, team: "a" },
+          { label: esc(ds.teams.a.short) + " · offensifs", text: String(S.a.rebOff), value: S.a.rebOff, team: "a" },
+          { label: esc(ds.teams.b.short) + " · défensifs", text: String(S.b.rebDef), value: S.b.rebDef, team: "b" },
+          { label: esc(ds.teams.b.short) + " · offensifs", text: String(S.b.rebOff), value: S.b.rebOff, team: "b" }
+        ], maxReb);
+        var poss = statList([
+          ["Possessions " + esc(ds.teams.a.short), String(S.a.possessions)],
+          ["Possessions " + esc(ds.teams.b.short), String(S.b.possessions)],
+          ["Durée moyenne " + esc(ds.teams.a.short), fr(S.a.possAvg, 0) + " s"],
+          ["Durée moyenne " + esc(ds.teams.b.short), fr(S.b.possAvg, 0) + " s"],
+          ["Plus longue", fr(Math.max(S.a.possLongest.dur, S.b.possLongest.dur), 0) + " s"]
+        ]);
+
+        html += '<div class="grid-2">' + panel("Zones de tir", ["CU-B06 P1"], shotMap) +
+          '<div class="stack">' + panel("Passes", ["CU-B01 P1"], passes) + panel("Rebonds", ["CU-B04 P2"], rebounds) + "</div></div>" +
+          panel("Possessions", ["CU-B05 P2"], poss);
+        return html;
+      }
+
+      /* ---- Football ------------------------------------------------------ */
+      function foot() {
+        var S = ds.stats;
+        var passes = table(["Équipe", "Passes", "Réussies", "Passes clés"], ["a", "b"].map(function (tm) {
+          return [teamName(tm), S[tm].passes, Math.round(S[tm].passesOk * 100) + " %", S[tm].keyPasses];
+        }));
+        var shots = table(["Équipe", "Tirs", "Cadrés", "Contrés", "Buts"], ["a", "b"].map(function (tm) {
+          return [teamName(tm), S[tm].shots, S[tm].onTarget, S[tm].blocked, S[tm].goals];
+        }));
+        var possession = '<div class="stack-sm"><div class="row-between"><strong class="text-a mono">' + S.a.possession + ' %</strong>' +
+          '<strong class="text-b mono">' + S.b.possession + ' %</strong></div>' +
+          '<div class="split-bar" role="img" aria-label="Possession ' + S.a.possession + ' % contre ' + S.b.possession + ' %">' +
+          '<span style="width: ' + S.a.possession + '%"></span><span style="width: ' + S.b.possession + '%"></span></div>' +
+          '<div class="row-between text-sm muted"><span>' + esc(ds.teams.a.name) + "</span><span>" + esc(ds.teams.b.name) + "</span></div></div>";
+
+        maps.zones = function (filter) {
+          var tm = filter === "b" ? "b" : "a";
+          var z = S[tm].zones;
+          var thirds = tm === "a" ? z : z.slice().reverse();
+          var inner = "";
+          thirds.forEach(function (v, i) {
+            inner += '<rect class="map-cell-' + tm + '" x="' + (8 + i * 48) + '" y="6" width="48" height="78" fill-opacity="' + (v / 100 * 1.4).toFixed(2) + '"/>';
+          });
+          return courtSvg(inner) + '<div class="map-overlay" style="grid-template-columns: repeat(3, 1fr)">' +
+            thirds.map(function (v) { return "<span>" + v + " %</span>"; }).join("") + "</div>";
+        };
+        var zones = '<div class="map-block"><div class="segmented" role="group" aria-label="Équipe affichée" data-map="zones">' +
+          '<button type="button" value="a" aria-pressed="true">' + esc(ds.teams.a.short) + "</button>" +
+          '<button type="button" value="b" aria-pressed="false">' + esc(ds.teams.b.short) + "</button></div>" +
+          '<div class="court-map" id="map-zones" role="img" aria-label="Répartition de la possession par tiers du terrain">' + maps.zones("a") + "</div>" +
+          '<p class="chart-caption">Part du temps de possession passée dans chaque tiers. ' + esc(ds.teams.a.short) + " attaque vers la droite.</p></div>";
+
+        var rec = hbars([].concat.apply([], ["a", "b"].map(function (tm) {
+          var th = S[tm].recThirds;
+          return [
+            { label: esc(ds.teams[tm].short) + " · tiers défensif", text: String(th[0]), value: th[0], team: tm },
+            { label: esc(ds.teams[tm].short) + " · milieu", text: String(th[1]), value: th[1], team: tm },
+            { label: esc(ds.teams[tm].short) + " · tiers offensif", text: String(th[2]), value: th[2], team: tm }
+          ];
+        })), Math.max.apply(null, S.a.recThirds.concat(S.b.recThirds)));
+        var box = statList([
+          ["Entrées dans la surface " + esc(ds.teams.a.short), String(S.a.boxEntries)],
+          ["Entrées dans la surface " + esc(ds.teams.b.short), String(S.b.boxEntries)]
+        ]);
+
+        return '<div class="grid-3">' + panel("Passes", ["CU-F01 P1"], passes) + panel("Tirs", ["CU-F02 P1"], shots) +
+          panel("Possession", ["CU-F03 P2"], possession) + "</div>" +
+          '<div class="grid-2">' + panel("Zones de possession", ["CU-F04 P2"], zones) +
+          '<div class="stack">' + panel("Récupérations de balle", ["CU-F09 P2"], rec) +
+          panel("Entrées dans la surface", ["CU-F10 P3"], box) + "</div></div>";
+      }
+
+      /* ---- Volley -------------------------------------------------------- */
+      function volley() {
+        var S = ds.stats, a = S.a, b = S.b;
+        function eff(s) { return s.attacks ? Math.round(((s.kills - s.attackErrors) / s.attacks) * 100) + " %" : "–"; }
+        var actions = table(["Action", ds.teams.a.short, ds.teams.b.short], [
+          ["Services", a.serves, b.serves],
+          ["· dont aces", a.aces, b.aces],
+          ["· dont fautes de service", a.serveErrors, b.serveErrors],
+          ["Réceptions", a.receptions, b.receptions],
+          ["· positives", Math.round(a.recPositive * 100) + " %", Math.round(b.recPositive * 100) + " %"],
+          ["Passes (2e touche)", a.passes, b.passes],
+          ["Attaques", a.attacks, b.attacks],
+          ["· gagnantes", a.kills, b.kills],
+          ["· fautes", a.attackErrors, b.attackErrors],
+          ["· efficacité", eff(a), eff(b)]
+        ]);
+        var sets = table(["Set", ds.teams.a.short, ds.teams.b.short], ds.score.sets.map(function (s, i) {
+          return ["Set " + (i + 1) + (i === 3 ? " (en cours)" : ""), s[0], s[1]];
+        }));
+
+        var R = ds.rallyStats;
+        var bins = [0, 0, 0, 0, 0];
+        ds.rallies.forEach(function (x) { bins[Math.min(4, Math.floor(x.dur / 5))]++; });
+        var maxBin = Math.max.apply(null, bins);
+        var labels = ["0-5 s", "5-10 s", "10-15 s", "15-20 s", "20 s +"];
+        var rallies = statList([
+          ["Échanges", String(R.count)],
+          ["Durée moyenne", fr(R.avg, 0) + " s"],
+          ["Plus long", fr(R.longest.dur, 0) + " s · " + link(R.longest.t, tc(R.longest.t))]
+        ]) + '<div class="bar-chart is-compact" style="margin-top: var(--space-4)" role="img" aria-label="Répartition des échanges par durée">' +
+          bins.map(function (n, i) {
+            return '<div class="bar-group"><span class="bar" style="--value: ' + (n / maxBin * 100).toFixed(1) + '%"></span><span class="bar-label">' + labels[i] + " · " + n + "</span></div>";
+          }).join("") + "</div>";
+
+        var postes = ["Poste 4", "Poste 3", "Poste 2", "Arrière", "2e main"];
+        var zones = table(["Zone d'attaque", ds.teams.a.short + " (gagnantes)", ds.teams.b.short + " (gagnantes)"], postes.map(function (po) {
+          return [po, a.byPoste[po].n + " (" + a.byPoste[po].kills + ")", b.byPoste[po].n + " (" + b.byPoste[po].kills + ")"];
+        }));
+
+        return '<div class="grid-2">' + panel("Services, réceptions, passes, attaques", ["CU-V01 P1", "CU-V02 P1", "CU-V03 P1", "CU-V04 P1"], actions) +
+          '<div class="stack">' + panel("Score par set", ["CU-C24 P1"], sets) + panel("Zones d'attaque par poste", ["CU-V07 P3"], zones) + "</div></div>" +
+          panel("Durée des échanges", ["CU-V10 P2"], rallies);
+      }
+
+      /* ---- Tennis -------------------------------------------------------- */
+      function tennis() {
+        var S = ds.stats;
+        var serves = table(["Joueur", "Services", "1re balle", "Aces", "Doubles fautes"], ["a", "b"].map(function (tm) {
+          var s = S[tm];
+          return [teamName(tm), s.serves, Math.round(s.firstPct * 100) + " %", s.aces, s.doubleFaults];
+        }));
+        var maxStroke = Math.max(S.a.forehands, S.a.backhands, S.b.forehands, S.b.backhands);
+        var strokes = hbars([].concat.apply([], ["a", "b"].map(function (tm) {
+          return [
+            { label: esc(ds.teams[tm].name) + " · coups droits", text: String(S[tm].forehands), value: S[tm].forehands, team: tm },
+            { label: esc(ds.teams[tm].name) + " · revers", text: String(S[tm].backhands), value: S[tm].backhands, team: tm }
+          ];
+        })), maxStroke);
+        var R = ds.rallyStats;
+        var rallies = statList([
+          ["Échanges (points joués)", String(R.count)],
+          ["Durée moyenne", fr(R.avg, 0) + " s"],
+          ["Frappes par échange", fr(R.avgShots, 1)],
+          ["Plus long", fr(R.longest.dur, 0) + " s / " + R.longest.shots + " frappes · " + link(R.longest.t, tc(R.longest.t))]
+        ]);
+        maps.bounces = function (filter) {
+          var inner = "";
+          ds.bounces.forEach(function (bn) {
+            if (filter !== "all" && bn.team !== filter) return;
+            inner += '<circle class="map-made-' + bn.team + '" cx="' + bn.p[0].toFixed(1) + '" cy="' + bn.p[1].toFixed(1) + '" r="0.9"/>';
+          });
+          return courtSvg(inner);
+        };
+        var bounces = '<div class="map-block">' + teamFilter("bounces") +
+          '<div class="court-map" id="map-bounces" role="img" aria-label="Zones de rebond de la balle">' + maps.bounces("all") + "</div>" +
+          '<p class="chart-caption">Chaque point est un rebond de balle frappée par le joueur (services compris).</p></div>';
+        var wf = table(["Joueur", "Coups gagnants", "dont aces", "Fautes directes", "Doubles fautes"], ["a", "b"].map(function (tm) {
+          var s = S[tm];
+          return [teamName(tm), s.winners, s.aces, s.unforced, s.doubleFaults];
+        }));
+        var dirs = hbars([].concat.apply([], ["a", "b"].map(function (tm) {
+          var d = S[tm].dirs, tot = d[0] + d[1] + d[2];
+          return ["Large", "Au corps", "Dans le T"].map(function (lab, i) {
+            return { label: esc(ds.teams[tm].short) + " · " + lab, text: pct(d[i], tot), value: d[i] / tot * 100, team: tm };
+          });
+        })), 100);
+
+        return '<div class="grid-2">' + panel("Services", ["CU-T01 P1"], serves) + panel("Frappes : coup droit et revers", ["CU-T02 P1"], strokes) + "</div>" +
+          '<div class="grid-2">' + panel("Zones de rebond", ["CU-T04 P2"], bounces) +
+          '<div class="stack">' + panel("Échanges", ["CU-T03 P2"], rallies) +
+          panel("Coups gagnants et fautes directes", ["CU-T07 P2", "CU-T08 P2"], wf) + "</div></div>" +
+          panel("Directions de service", ["CU-T09 P3"], dirs);
+      }
+
+      var SPECIFIC = { basket: basket, foot: foot, volley: volley, tennis: tennis };
+
+      function render(sport) {
+        ds = Demo.get(sport);
+        maps = {};
+        $("subtitle").innerHTML = esc(ds.title) + " · " + esc(ds.date) + ' · <span class="mono">00:00:00 → ' + tc(ds.duration) + "</span>";
+        $("link-tracking").href = "tracking.html?sport=" + sport;
+        $("content").innerHTML = common() + SPECIFIC[sport]();
+        $("content").querySelectorAll("[data-map]").forEach(function (group) {
+          group.addEventListener("click", function (e) {
+            var btn = e.target.closest("button");
+            if (!btn) return;
+            group.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+            var id = group.getAttribute("data-map");
+            $("map-" + id).innerHTML = maps[id](btn.value);
+          });
+        });
+      }
+
+      var initial = App.param("sport");
+      if (Demo.ORDER.indexOf(initial) === -1) initial = "basket";
+      $("sport").value = initial;
+      $("sport").addEventListener("change", function () {
+        var s = $("sport").value;
+        try { history.replaceState(null, "", "?sport=" + s); } catch (e) { /* file:// : URL non modifiable */ }
+        render(s);
+      });
+      render(initial);
+    })();
+  </script>
+</body>
+</html>

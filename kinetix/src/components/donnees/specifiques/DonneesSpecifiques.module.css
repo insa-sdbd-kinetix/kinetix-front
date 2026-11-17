@@ -1,0 +1,78 @@
+/* Styles propres à donnees-specifiques.html (bloc <style> de la maquette),
+   partagés par src/pages/DonneesSpecifiques.tsx et les composants de ce
+   dossier. Les règles communes aux deux pages Données (.kpi .cu-tags,
+   .map-block, .chart-caption) sont dans base.css.
+   Classes de base.css citées dans un sélecteur : :global(...). */
+
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+}
+
+.identity-num {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-pill);
+  border: var(--stroke-base) solid var(--color-primary);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.identity-num.is-b {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.identity h2 {
+  font-size: var(--font-size-20);
+}
+
+.identity :global(.cu-tags) {
+  margin-left: auto;
+}
+
+.interval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.interval :global(.field) {
+  width: var(--timecode-input-width);
+}
+
+.events-wrap {
+  max-height: var(--feed-max-height);
+  overflow-y: auto;
+}
+
+.events-wrap :global(.table) td {
+  white-space: normal;
+}
+
+/* #map-hits circle de la maquette */
+.map-hits circle {
+  opacity: var(--opacity-trail);
+}
+
+/* style="margin-top: var(--space-2)", "var(--space-3)" et "var(--space-4)" de la maquette */
+.espace-2 {
+  margin-top: var(--space-2);
+}
+
+.espace-3 {
+  margin-top: var(--space-3);
+}
+
+.espace-4 {
+  margin-top: var(--space-4);
+}

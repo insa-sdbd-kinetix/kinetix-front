@@ -1,0 +1,69 @@
+{
+  "id": "parquet",
+  "nom": "Parquet",
+  "description": "Habillage de retransmission sportive : brun-noir chaud, orange ballon, formes anguleuses et chiffres façon tableau d'affichage. Adjectifs : nerveux, chaleureux, lisible.",
+  "commun": {
+    "font-sans": "Bahnschrift, \"DIN Alternate\", \"Segoe UI\", system-ui, Roboto, Arial, sans-serif",
+    "font-mono": "\"Cascadia Mono\", \"SF Mono\", Menlo, Consolas, monospace",
+    "radius-control": "2px",
+    "radius-card": "4px",
+    "radius-pill": "4px",
+    "font-weight-regular": 400,
+    "font-weight-medium": 500,
+    "font-weight-semibold": 700
+  },
+  "modes": {
+    "sombre": {
+      "color-scheme": "dark",
+      "couleurs": {
+        "color-bg": "#15120F",
+        "color-surface": "#1E1A16",
+        "color-surface-raised": "#29241F",
+        "color-border": "#3A332C",
+        "color-border-strong": "#574D42",
+        "color-text": "#F2EDE6",
+        "color-text-muted": "#A89E92",
+        "color-primary": "#FF8A3D",
+        "color-on-primary": "#15120F",
+        "color-primary-hover": "#FFA066",
+        "color-primary-halo": "rgba(255, 138, 61, 0.35)",
+        "color-primary-soft": "rgba(255, 138, 61, 0.10)",
+        "color-secondary": "#8B9CFF",
+        "color-secondary-soft": "rgba(139, 156, 255, 0.12)",
+        "color-success": "#4ADE80",
+        "color-success-soft": "rgba(74, 222, 128, 0.10)",
+        "color-danger": "#F43F5E",
+        "color-danger-soft": "rgba(244, 63, 94, 0.10)",
+        "color-warning": "#FACC15",
+        "color-warning-soft": "rgba(250, 204, 21, 0.10)",
+        "color-overlay": "rgba(21, 18, 15, 0.72)"
+      }
+    },
+    "clair": {
+      "color-scheme": "light",
+      "couleurs": {
+        "color-bg": "#F7F4EF",
+        "color-surface": "#FFFFFF",
+        "color-surface-raised": "#EFEAE3",
+        "color-border": "#DDD5CA",
+        "color-border-strong": "#B5AA9C",
+        "color-text": "#1C1712",
+        "color-text-muted": "#6B6157",
+        "color-primary": "#C2410C",
+        "color-on-primary": "#FFFFFF",
+        "color-primary-hover": "#9A3412",
+        "color-primary-halo": "rgba(194, 65, 12, 0.30)",
+        "color-primary-soft": "rgba(194, 65, 12, 0.10)",
+        "color-secondary": "#4F5BD5",
+        "color-secondary-soft": "rgba(79, 91, 213, 0.10)",
+        "color-success": "#15803D",
+        "color-success-soft": "rgba(21, 128, 61, 0.10)",
+        "color-danger": "#BE123C",
+        "color-danger-soft": "rgba(190, 18, 60, 0.10)",
+        "color-warning": "#A16207",
+        "color-warning-soft": "rgba(161, 98, 7, 0.10)",
+        "color-overlay": "rgba(247, 244, 239, 0.85)"
+      }
+    }
+  }
+}

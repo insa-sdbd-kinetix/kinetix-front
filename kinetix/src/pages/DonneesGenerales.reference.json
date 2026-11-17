@@ -1,0 +1,2558 @@
+{
+ "source": "archive/maquette/pages/donnees-generales.html exécutée dans jsdom (?sport=<sport>), structure affichée relevée après rendu et après clic sur chaque filtre d'équipe. Liens : texte et paramètre t.",
+ "sports": {
+  "basket": {
+   "sousTitre": "Finale U17 – Villeurbanne Sud vs Lyon · 9 nov. 2026 · 00:00:00 → 00:42:18",
+   "kpis": [
+    [
+     "Durée analysée",
+     "00:42:18",
+     "Extrait 00:00:00 → 00:42:18",
+     []
+    ],
+    [
+     "Joueurs détectés",
+     "10",
+     "2 équipes de 5 + ballon, identifiés J1, J2…",
+     [
+      "CU-C04 · P1"
+     ]
+    ],
+    [
+     "Événements détectés",
+     "261",
+     "7 types",
+     [
+      "CU-C18 · P1"
+     ]
+    ],
+    [
+     "Distance totale",
+     "30,5 km",
+     "Tous les joueurs suivis",
+     [
+      "CU-C14 · P2"
+     ]
+    ],
+    [
+     "Vitesse maximale",
+     "26,1 km/h",
+     "J4 Hugo Martin",
+     [
+      "CU-C15 · P2"
+     ]
+    ]
+   ],
+   "panneaux": [
+    {
+     "titre": "Score",
+     "cu": [
+      "CU-C24 · P1",
+      "CU-C25 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Fin du 4e quart-temps",
+      "Mis à jour automatiquement à partir des événements détectés · dernière mise à jour à 00:40:04 (Tir à 3 pts réussi — J7)"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [],
+     "score": [
+      "Villeurbanne Sud",
+      "52 – 48",
+      "Lyon"
+     ]
+    },
+    {
+     "titre": "Événements détectés par type",
+     "cu": [
+      "CU-C18 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "Paniers",
+       "35",
+       "progress-bar",
+       "52.2%"
+      ],
+      [
+       "Tirs manqués",
+       "61",
+       "progress-bar",
+       "91%"
+      ],
+      [
+       "Lancers francs",
+       "29",
+       "progress-bar",
+       "43.3%"
+      ],
+      [
+       "Fautes",
+       "17",
+       "progress-bar",
+       "25.4%"
+      ],
+      [
+       "Rebonds",
+       "67",
+       "progress-bar",
+       "100%"
+      ],
+      [
+       "Passes clés",
+       "23",
+       "progress-bar",
+       "34.3%"
+      ],
+      [
+       "Changements de possession",
+       "29",
+       "progress-bar",
+       "43.3%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [
+      "Parcourir les événements dans le fil rouge du tracking"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "Parcourir les événements dans le fil rouge du tracking",
+       0
+      ]
+     ]
+    },
+    {
+     "titre": "Distance et vitesses par équipe",
+     "cu": [
+      "CU-C14 · P2",
+      "CU-C15 · P2"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Distance totale",
+        "th.num:Vitesse moyenne",
+        "th.num:Vitesse max"
+       ],
+       [
+        "th:Villeurbanne Sud",
+        "td.num:14,4 km",
+        "td.num:6,8 km/h",
+        "td.num:26,1 km/h (J4)"
+       ],
+       [
+        "th:Lyon",
+        "td.num:16,1 km",
+        "td.num:7,2 km/h",
+        "td.num:25,9 km/h (J5)"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Statistiques de tirs",
+     "cu": [
+      "CU-B02 · P1",
+      "CU-B08 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe · type",
+        "th.num:Tentés",
+        "th.num:Réussis",
+        "th.num:Manqués",
+        "th.num:Réussite",
+        "th.num:Échec"
+       ],
+       [
+        "th:Villeurbanne Sud · 2 pts",
+        "td.num:31",
+        "td.num:13",
+        "td.num:18",
+        "td.num:42 %",
+        "td.num:58 %"
+       ],
+       [
+        "th:Villeurbanne Sud · 3 pts",
+        "td.num:17",
+        "td.num:5",
+        "td.num:12",
+        "td.num:29 %",
+        "td.num:71 %"
+       ],
+       [
+        "th:Villeurbanne Sud · Total tirs en jeu",
+        "td.num:48",
+        "td.num:18",
+        "td.num:30",
+        "td.num:38 %",
+        "td.num:63 %"
+       ],
+       [
+        "th:Villeurbanne Sud · Lancers francs",
+        "td.num:16",
+        "td.num:11",
+        "td.num:5",
+        "td.num:69 %",
+        "td.num:31 %"
+       ],
+       [
+        "th:Lyon · 2 pts",
+        "td.num:30",
+        "td.num:12",
+        "td.num:18",
+        "td.num:40 %",
+        "td.num:60 %"
+       ],
+       [
+        "th:Lyon · 3 pts",
+        "td.num:18",
+        "td.num:5",
+        "td.num:13",
+        "td.num:28 %",
+        "td.num:72 %"
+       ],
+       [
+        "th:Lyon · Total tirs en jeu",
+        "td.num:48",
+        "td.num:17",
+        "td.num:31",
+        "td.num:35 %",
+        "td.num:65 %"
+       ],
+       [
+        "th:Lyon · Lancers francs",
+        "td.num:13",
+        "td.num:9",
+        "td.num:4",
+        "td.num:69 %",
+        "td.num:31 %"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "VBS : 52 pts = 26 (2 pts) + 15 (3 pts) + 11 (lancers francs) · LYO : 48 pts = 24 (2 pts) + 15 (3 pts) + 9 (lancers francs). Le total des tirs en jeu n’inclut pas les lancers francs."
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Zones de tir",
+     "cu": [
+      "CU-B06 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Réussi (point plein)",
+      "Manqué (cercle)",
+      "Tirs en jeu uniquement : les lancers francs partent tous de la même ligne et ne sont pas représentés sur la carte (voir le tableau)."
+     ],
+     "filtres": [
+      [
+       "Les deux",
+       "true"
+      ],
+      [
+       "VBS",
+       "false"
+      ],
+      [
+       "LYO",
+       "false"
+      ]
+     ],
+     "cartes": [
+      {
+       "label": "Carte des tirs sur demi-terrain",
+       "viewBox": "0 0 84 90",
+       "ajustement": "xMidYMid meet",
+       "points": [
+        "map-miss-a 23.3 50.5 1.3",
+        "map-miss-b 17.3 69.9 1.3",
+        "map-miss-a 23.0 46.1 1.3",
+        "map-miss-a 37.3 50.1 1.3",
+        "map-miss-b 25.7 37.4 1.3",
+        "map-made-a 17.9 45.0 1.5",
+        "map-made-b 49.8 51.5 1.5",
+        "map-miss-b 38.6 46.8 1.3",
+        "map-miss-b 16.4 39.9 1.3",
+        "map-miss-a 42.2 25.3 1.3",
+        "map-made-b 30.7 47.7 1.5",
+        "map-made-a 16.7 53.3 1.5",
+        "map-miss-b 33.3 41.3 1.3",
+        "map-made-a 43.3 24.9 1.5",
+        "map-miss-b 14.9 37.6 1.3",
+        "map-made-b 29.0 75.7 1.5",
+        "map-made-a 17.1 43.3 1.5",
+        "map-miss-b 42.5 64.2 1.3",
+        "map-made-a 24.7 11.0 1.5",
+        "map-made-b 34.2 45.6 1.5",
+        "map-miss-a 42.3 69.1 1.3",
+        "map-made-a 22.7 35.5 1.5",
+        "map-made-b 20.9 55.6 1.5",
+        "map-miss-a 46.5 38.9 1.3",
+        "map-miss-b 20.8 58.7 1.3",
+        "map-miss-b 14.6 58.2 1.3",
+        "map-miss-a 15.9 39.3 1.3",
+        "map-miss-b 48.2 55.5 1.3",
+        "map-miss-b 32.1 31.5 1.3",
+        "map-made-a 29.7 64.1 1.5",
+        "map-miss-a 16.5 37.3 1.3",
+        "map-made-b 27.5 59.7 1.5",
+        "map-miss-b 35.2 45.0 1.3",
+        "map-miss-a 15.7 37.3 1.3",
+        "map-miss-b 29.3 77.6 1.3",
+        "map-miss-b 49.9 46.4 1.3",
+        "map-miss-a 23.5 64.4 1.3",
+        "map-miss-a 47.5 29.9 1.3",
+        "map-made-b 14.4 38.0 1.5",
+        "map-made-a 23.6 45.5 1.5",
+        "map-made-b 32.3 77.5 1.5",
+        "map-made-a 25.4 47.1 1.5",
+        "map-made-b 44.9 59.2 1.5",
+        "map-miss-a 25.3 44.5 1.3",
+        "map-miss-b 29.4 30.7 1.3",
+        "map-made-b 47.3 38.5 1.5",
+        "map-made-b 21.0 23.8 1.5",
+        "map-made-a 22.6 35.1 1.5",
+        "map-miss-b 23.1 24.1 1.3",
+        "map-miss-a 22.6 55.8 1.3",
+        "map-miss-b 46.7 58.0 1.3",
+        "map-miss-a 32.4 49.2 1.3",
+        "map-made-a 22.6 46.8 1.5",
+        "map-miss-b 45.6 33.0 1.3",
+        "map-miss-a 41.3 67.9 1.3",
+        "map-miss-b 20.2 45.2 1.3",
+        "map-miss-b 50.0 36.7 1.3",
+        "map-miss-b 24.0 9.1 1.3",
+        "map-miss-b 37.6 42.4 1.3",
+        "map-miss-b 15.8 53.0 1.3",
+        "map-miss-a 41.6 69.7 1.3",
+        "map-miss-b 43.8 23.0 1.3",
+        "map-miss-b 48.4 35.2 1.3",
+        "map-miss-a 20.7 21.3 1.3",
+        "map-miss-a 19.3 40.3 1.3",
+        "map-made-b 22.1 42.1 1.5",
+        "map-made-b 24.3 27.9 1.5",
+        "map-made-a 29.4 56.0 1.5",
+        "map-made-b 37.6 47.9 1.5",
+        "map-made-a 42.4 22.9 1.5",
+        "map-miss-b 39.4 18.3 1.3",
+        "map-made-a 25.9 42.5 1.5",
+        "map-made-a 19.7 44.3 1.5",
+        "map-made-a 40.5 20.5 1.5",
+        "map-miss-b 46.7 53.5 1.3",
+        "map-miss-a 23.2 43.4 1.3",
+        "map-made-b 22.0 52.5 1.5",
+        "map-miss-a 44.2 30.9 1.3",
+        "map-miss-a 40.9 23.2 1.3",
+        "map-miss-b 20.5 64.8 1.3",
+        "map-miss-b 18.1 44.1 1.3",
+        "map-miss-a 18.2 80.0 1.3",
+        "map-miss-b 42.1 27.1 1.3",
+        "map-miss-a 47.0 41.8 1.3",
+        "map-made-b 32.5 34.0 1.5",
+        "map-miss-b 24.5 50.4 1.3",
+        "map-made-b 27.4 39.2 1.5",
+        "map-made-a 27.3 61.7 1.5",
+        "map-miss-a 17.5 33.7 1.3",
+        "map-miss-a 26.4 52.3 1.3",
+        "map-miss-a 32.4 42.7 1.3",
+        "map-miss-a 28.4 12.4 1.3",
+        "map-made-a 38.9 68.8 1.5",
+        "map-miss-a 25.6 47.0 1.3",
+        "map-miss-a 42.8 25.1 1.3",
+        "map-miss-a 30.5 55.8 1.3"
+       ],
+       "zones": [],
+       "superposition": []
+      }
+     ],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Passes",
+     "cu": [
+      "CU-B01 · P1"
+     ],
+     "tableaux": [],
+     "stats": [
+      [
+       "Passes VBS",
+       "238 · 91 % réussies",
+       "Passes LYO",
+       "221 · 88 % réussies",
+       "Passes décisives VBS",
+       "9",
+       "Passes décisives LYO",
+       "14"
+      ]
+     ],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Rebonds",
+     "cu": [
+      "CU-B04 · P2"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "VBS · défensifs",
+       "24",
+       "progress-bar",
+       "68.6%"
+      ],
+      [
+       "VBS · offensifs",
+       "8",
+       "progress-bar",
+       "22.9%"
+      ],
+      [
+       "LYO · défensifs",
+       "26",
+       "progress-bar is-secondary",
+       "74.3%"
+      ],
+      [
+       "LYO · offensifs",
+       "9",
+       "progress-bar is-secondary",
+       "25.7%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Possessions",
+     "cu": [
+      "CU-B05 · P2"
+     ],
+     "tableaux": [],
+     "stats": [
+      [
+       "Possessions VBS",
+       "71",
+       "Possessions LYO",
+       "71",
+       "Durée moyenne VBS",
+       "11 s",
+       "Durée moyenne LYO",
+       "12 s",
+       "Plus longue",
+       "20 s"
+      ]
+     ],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    }
+   ],
+   "filtres": {
+    "a": {
+     "points": [
+      "map-miss-a 23.3 50.5 1.3",
+      "map-miss-a 23.0 46.1 1.3",
+      "map-miss-a 37.3 50.1 1.3",
+      "map-made-a 17.9 45.0 1.5",
+      "map-miss-a 42.2 25.3 1.3",
+      "map-made-a 16.7 53.3 1.5",
+      "map-made-a 43.3 24.9 1.5",
+      "map-made-a 17.1 43.3 1.5",
+      "map-made-a 24.7 11.0 1.5",
+      "map-miss-a 42.3 69.1 1.3",
+      "map-made-a 22.7 35.5 1.5",
+      "map-miss-a 46.5 38.9 1.3",
+      "map-miss-a 15.9 39.3 1.3",
+      "map-made-a 29.7 64.1 1.5",
+      "map-miss-a 16.5 37.3 1.3",
+      "map-miss-a 15.7 37.3 1.3",
+      "map-miss-a 23.5 64.4 1.3",
+      "map-miss-a 47.5 29.9 1.3",
+      "map-made-a 23.6 45.5 1.5",
+      "map-made-a 25.4 47.1 1.5",
+      "map-miss-a 25.3 44.5 1.3",
+      "map-made-a 22.6 35.1 1.5",
+      "map-miss-a 22.6 55.8 1.3",
+      "map-miss-a 32.4 49.2 1.3",
+      "map-made-a 22.6 46.8 1.5",
+      "map-miss-a 41.3 67.9 1.3",
+      "map-miss-a 41.6 69.7 1.3",
+      "map-miss-a 20.7 21.3 1.3",
+      "map-miss-a 19.3 40.3 1.3",
+      "map-made-a 29.4 56.0 1.5",
+      "map-made-a 42.4 22.9 1.5",
+      "map-made-a 25.9 42.5 1.5",
+      "map-made-a 19.7 44.3 1.5",
+      "map-made-a 40.5 20.5 1.5",
+      "map-miss-a 23.2 43.4 1.3",
+      "map-miss-a 44.2 30.9 1.3",
+      "map-miss-a 40.9 23.2 1.3",
+      "map-miss-a 18.2 80.0 1.3",
+      "map-miss-a 47.0 41.8 1.3",
+      "map-made-a 27.3 61.7 1.5",
+      "map-miss-a 17.5 33.7 1.3",
+      "map-miss-a 26.4 52.3 1.3",
+      "map-miss-a 32.4 42.7 1.3",
+      "map-miss-a 28.4 12.4 1.3",
+      "map-made-a 38.9 68.8 1.5",
+      "map-miss-a 25.6 47.0 1.3",
+      "map-miss-a 42.8 25.1 1.3",
+      "map-miss-a 30.5 55.8 1.3"
+     ],
+     "zones": [],
+     "superposition": []
+    },
+    "b": {
+     "points": [
+      "map-miss-b 17.3 69.9 1.3",
+      "map-miss-b 25.7 37.4 1.3",
+      "map-made-b 49.8 51.5 1.5",
+      "map-miss-b 38.6 46.8 1.3",
+      "map-miss-b 16.4 39.9 1.3",
+      "map-made-b 30.7 47.7 1.5",
+      "map-miss-b 33.3 41.3 1.3",
+      "map-miss-b 14.9 37.6 1.3",
+      "map-made-b 29.0 75.7 1.5",
+      "map-miss-b 42.5 64.2 1.3",
+      "map-made-b 34.2 45.6 1.5",
+      "map-made-b 20.9 55.6 1.5",
+      "map-miss-b 20.8 58.7 1.3",
+      "map-miss-b 14.6 58.2 1.3",
+      "map-miss-b 48.2 55.5 1.3",
+      "map-miss-b 32.1 31.5 1.3",
+      "map-made-b 27.5 59.7 1.5",
+      "map-miss-b 35.2 45.0 1.3",
+      "map-miss-b 29.3 77.6 1.3",
+      "map-miss-b 49.9 46.4 1.3",
+      "map-made-b 14.4 38.0 1.5",
+      "map-made-b 32.3 77.5 1.5",
+      "map-made-b 44.9 59.2 1.5",
+      "map-miss-b 29.4 30.7 1.3",
+      "map-made-b 47.3 38.5 1.5",
+      "map-made-b 21.0 23.8 1.5",
+      "map-miss-b 23.1 24.1 1.3",
+      "map-miss-b 46.7 58.0 1.3",
+      "map-miss-b 45.6 33.0 1.3",
+      "map-miss-b 20.2 45.2 1.3",
+      "map-miss-b 50.0 36.7 1.3",
+      "map-miss-b 24.0 9.1 1.3",
+      "map-miss-b 37.6 42.4 1.3",
+      "map-miss-b 15.8 53.0 1.3",
+      "map-miss-b 43.8 23.0 1.3",
+      "map-miss-b 48.4 35.2 1.3",
+      "map-made-b 22.1 42.1 1.5",
+      "map-made-b 24.3 27.9 1.5",
+      "map-made-b 37.6 47.9 1.5",
+      "map-miss-b 39.4 18.3 1.3",
+      "map-miss-b 46.7 53.5 1.3",
+      "map-made-b 22.0 52.5 1.5",
+      "map-miss-b 20.5 64.8 1.3",
+      "map-miss-b 18.1 44.1 1.3",
+      "map-miss-b 42.1 27.1 1.3",
+      "map-made-b 32.5 34.0 1.5",
+      "map-miss-b 24.5 50.4 1.3",
+      "map-made-b 27.4 39.2 1.5"
+     ],
+     "zones": [],
+     "superposition": []
+    }
+   }
+  },
+  "foot": {
+   "sousTitre": "R1 – FC Croix-Rousse vs AS Saint-Priest · 8 nov. 2026 · 00:00:00 → 01:34:52",
+   "kpis": [
+    [
+     "Durée analysée",
+     "01:34:52",
+     "Extrait 00:00:00 → 01:34:52",
+     []
+    ],
+    [
+     "Joueurs détectés",
+     "22",
+     "2 équipes de 11 + ballon, identifiés J1, J2…",
+     [
+      "CU-C04 · P1"
+     ]
+    ],
+    [
+     "Événements détectés",
+     "143",
+     "5 types",
+     [
+      "CU-C18 · P1"
+     ]
+    ],
+    [
+     "Distance totale",
+     "202,7 km",
+     "Tous les joueurs suivis",
+     [
+      "CU-C14 · P2"
+     ]
+    ],
+    [
+     "Vitesse maximale",
+     "32,3 km/h",
+     "J11 Ismaël Bouzid",
+     [
+      "CU-C15 · P2"
+     ]
+    ]
+   ],
+   "panneaux": [
+    {
+     "titre": "Score",
+     "cu": [
+      "CU-C24 · P1",
+      "CU-C25 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Fin du match",
+      "Mis à jour automatiquement à partir des événements détectés · dernière mise à jour à 01:15:01 (But — J10 (passe de J7))"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [],
+     "score": [
+      "FC Croix-Rousse",
+      "2 – 1",
+      "AS Saint-Priest"
+     ]
+    },
+    {
+     "titre": "Événements détectés par type",
+     "cu": [
+      "CU-C18 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "Buts",
+       "3",
+       "progress-bar",
+       "6.3%"
+      ],
+      [
+       "Tirs",
+       "22",
+       "progress-bar",
+       "45.8%"
+      ],
+      [
+       "Passes clés",
+       "42",
+       "progress-bar",
+       "87.5%"
+      ],
+      [
+       "Récupérations",
+       "48",
+       "progress-bar",
+       "100%"
+      ],
+      [
+       "Entrées dans la surface",
+       "28",
+       "progress-bar",
+       "58.3%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [
+      "Parcourir les événements dans le fil rouge du tracking"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "Parcourir les événements dans le fil rouge du tracking",
+       0
+      ]
+     ]
+    },
+    {
+     "titre": "Distance et vitesses par équipe",
+     "cu": [
+      "CU-C14 · P2",
+      "CU-C15 · P2"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Distance totale",
+        "th.num:Vitesse moyenne",
+        "th.num:Vitesse max"
+       ],
+       [
+        "th:FC Croix-Rousse",
+        "td.num:102,5 km",
+        "td.num:6,1 km/h",
+        "td.num:32,3 km/h (J11)"
+       ],
+       [
+        "th:AS Saint-Priest",
+        "td.num:100,2 km",
+        "td.num:6,3 km/h",
+        "td.num:30,1 km/h (J20)"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Passes",
+     "cu": [
+      "CU-F01 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Passes",
+        "th.num:Réussies",
+        "th.num:Passes clés"
+       ],
+       [
+        "th:FC Croix-Rousse",
+        "td.num:412",
+        "td.num:84 %",
+        "td.num:24"
+       ],
+       [
+        "th:AS Saint-Priest",
+        "td.num:318",
+        "td.num:77 %",
+        "td.num:18"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Tirs",
+     "cu": [
+      "CU-F02 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Tirs",
+        "th.num:Cadrés",
+        "th.num:Contrés",
+        "th.num:Buts"
+       ],
+       [
+        "th:FC Croix-Rousse",
+        "td.num:16",
+        "td.num:5",
+        "td.num:3",
+        "td.num:2"
+       ],
+       [
+        "th:AS Saint-Priest",
+        "td.num:9",
+        "td.num:6",
+        "td.num:0",
+        "td.num:1"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Possession",
+     "cu": [
+      "CU-F03 · P2"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [
+      [
+       "Possession 58 % contre 42 %",
+       "58%",
+       "42%"
+      ]
+     ],
+     "liens": []
+    },
+    {
+     "titre": "Zones de possession",
+     "cu": [
+      "CU-F04 · P2"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Part du temps de possession passée dans chaque tiers. FCC attaque vers la droite."
+     ],
+     "filtres": [
+      [
+       "FCC",
+       "true"
+      ],
+      [
+       "ASP",
+       "false"
+      ]
+     ],
+     "cartes": [
+      {
+       "label": "Répartition de la possession par tiers du terrain",
+       "viewBox": "0 0 160 90",
+       "ajustement": "xMidYMid meet",
+       "points": [],
+       "zones": [
+        "map-cell-a 8 0.29",
+        "map-cell-a 56 0.66",
+        "map-cell-a 104 0.45"
+       ],
+       "superposition": [
+        "21 %",
+        "47 %",
+        "32 %"
+       ]
+      }
+     ],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Récupérations de balle",
+     "cu": [
+      "CU-F09 · P2"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "FCC · tiers défensif",
+       "26",
+       "progress-bar",
+       "100%"
+      ],
+      [
+       "FCC · milieu",
+       "6",
+       "progress-bar",
+       "23.1%"
+      ],
+      [
+       "FCC · tiers offensif",
+       "0",
+       "progress-bar",
+       "0%"
+      ],
+      [
+       "ASP · tiers défensif",
+       "10",
+       "progress-bar is-secondary",
+       "38.5%"
+      ],
+      [
+       "ASP · milieu",
+       "6",
+       "progress-bar is-secondary",
+       "23.1%"
+      ],
+      [
+       "ASP · tiers offensif",
+       "0",
+       "progress-bar is-secondary",
+       "0%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Entrées dans la surface",
+     "cu": [
+      "CU-F10 · P3"
+     ],
+     "tableaux": [],
+     "stats": [
+      [
+       "Entrées dans la surface FCC",
+       "16",
+       "Entrées dans la surface ASP",
+       "12"
+      ]
+     ],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    }
+   ],
+   "filtres": {
+    "b": {
+     "points": [],
+     "zones": [
+      "map-cell-b 8 0.34",
+      "map-cell-b 56 0.64",
+      "map-cell-b 104 0.42"
+     ],
+     "superposition": [
+      "24 %",
+      "46 %",
+      "30 %"
+     ]
+    }
+   }
+  },
+  "volley": {
+   "sousTitre": "N3 féminine – Villeurbanne vs Chambéry · 1 nov. 2026 · 00:00:00 → 01:48:05",
+   "kpis": [
+    [
+     "Durée analysée",
+     "01:48:05",
+     "Extrait 00:00:00 → 01:48:05",
+     []
+    ],
+    [
+     "Joueurs détectés",
+     "12",
+     "2 équipes de 6 + ballon, identifiés J1, J2…",
+     [
+      "CU-C04 · P1"
+     ]
+    ],
+    [
+     "Événements détectés",
+     "736",
+     "4 types",
+     [
+      "CU-C18 · P1"
+     ]
+    ],
+    [
+     "Distance totale",
+     "17,3 km",
+     "Tous les joueurs suivis",
+     [
+      "CU-C14 · P2"
+     ]
+    ],
+    [
+     "Vitesse maximale",
+     "18,3 km/h",
+     "J6 Zoé Girard",
+     [
+      "CU-C15 · P2"
+     ]
+    ]
+   ],
+   "panneaux": [
+    {
+     "titre": "Score",
+     "cu": [
+      "CU-C24 · P1",
+      "CU-C25 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Sets : 25-21, 23-25, 25-19 · 4e set en cours 18-15",
+      "Mis à jour automatiquement à partir des événements détectés · dernière mise à jour à 01:47:22 (Point VIL — faute d'attaque J6)"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [],
+     "score": [
+      "Villeurbanne",
+      "2 – 1",
+      "Chambéry"
+     ]
+    },
+    {
+     "titre": "Événements détectés par type",
+     "cu": [
+      "CU-C18 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "Points",
+       "171",
+       "progress-bar",
+       "68.7%"
+      ],
+      [
+       "Services",
+       "171",
+       "progress-bar",
+       "68.7%"
+      ],
+      [
+       "Réceptions",
+       "145",
+       "progress-bar",
+       "58.2%"
+      ],
+      [
+       "Attaques",
+       "249",
+       "progress-bar",
+       "100%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [
+      "Parcourir les événements dans le fil rouge du tracking"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "Parcourir les événements dans le fil rouge du tracking",
+       0
+      ]
+     ]
+    },
+    {
+     "titre": "Distance et vitesses par équipe",
+     "cu": [
+      "CU-C14 · P2",
+      "CU-C15 · P2"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Distance totale",
+        "th.num:Vitesse moyenne",
+        "th.num:Vitesse max"
+       ],
+       [
+        "th:Villeurbanne",
+        "td.num:8,6 km",
+        "td.num:3,2 km/h",
+        "td.num:16,9 km/h (J11)"
+       ],
+       [
+        "th:Chambéry",
+        "td.num:8,7 km",
+        "td.num:3,2 km/h",
+        "td.num:18,3 km/h (J6)"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Services, réceptions, passes, attaques",
+     "cu": [
+      "CU-V01 · P1",
+      "CU-V02 · P1",
+      "CU-V03 · P1",
+      "CU-V04 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Action",
+        "th.num:VIL",
+        "th.num:CHA"
+       ],
+       [
+        "th:Services",
+        "td.num:90",
+        "td.num:81"
+       ],
+       [
+        "th:· dont aces",
+        "td.num:8",
+        "td.num:2"
+       ],
+       [
+        "th:· dont fautes de service",
+        "td.num:10",
+        "td.num:6"
+       ],
+       [
+        "th:Réceptions",
+        "td.num:73",
+        "td.num:72"
+       ],
+       [
+        "th:· positives",
+        "td.num:61 %",
+        "td.num:54 %"
+       ],
+       [
+        "th:Passes (2e touche)",
+        "td.num:127",
+        "td.num:122"
+       ],
+       [
+        "th:Attaques",
+        "td.num:127",
+        "td.num:122"
+       ],
+       [
+        "th:· gagnantes",
+        "td.num:41",
+        "td.num:32"
+       ],
+       [
+        "th:· fautes",
+        "td.num:36",
+        "td.num:36"
+       ],
+       [
+        "th:· efficacité",
+        "td.num:4 %",
+        "td.num:-3 %"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Score par set",
+     "cu": [
+      "CU-C24 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Set",
+        "th.num:VIL",
+        "th.num:CHA"
+       ],
+       [
+        "th:Set 1",
+        "td.num:25",
+        "td.num:21"
+       ],
+       [
+        "th:Set 2",
+        "td.num:23",
+        "td.num:25"
+       ],
+       [
+        "th:Set 3",
+        "td.num:25",
+        "td.num:19"
+       ],
+       [
+        "th:Set 4 (en cours)",
+        "td.num:18",
+        "td.num:15"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Zones d'attaque par poste",
+     "cu": [
+      "CU-V07 · P3"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Zone d'attaque",
+        "th.num:VIL (gagnantes)",
+        "th.num:CHA (gagnantes)"
+       ],
+       [
+        "th:Poste 4",
+        "td.num:56 (19)",
+        "td.num:50 (11)"
+       ],
+       [
+        "th:Poste 3",
+        "td.num:18 (6)",
+        "td.num:22 (5)"
+       ],
+       [
+        "th:Poste 2",
+        "td.num:37 (13)",
+        "td.num:31 (8)"
+       ],
+       [
+        "th:Arrière",
+        "td.num:11 (2)",
+        "td.num:18 (8)"
+       ],
+       [
+        "th:2e main",
+        "td.num:5 (1)",
+        "td.num:1 (0)"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Durée des échanges",
+     "cu": [
+      "CU-V10 · P2"
+     ],
+     "tableaux": [],
+     "stats": [
+      [
+       "Échanges",
+       "171",
+       "Durée moyenne",
+       "6 s",
+       "Plus long",
+       "14 s · 00:31:06"
+      ]
+     ],
+     "barres": [],
+     "histogramme": [
+      [
+       "--value: 100.0%",
+       "0-5 s · 98"
+      ],
+      [
+       "--value: 49.0%",
+       "5-10 s · 48"
+      ],
+      [
+       "--value: 25.5%",
+       "10-15 s · 25"
+      ],
+      [
+       "--value: 0.0%",
+       "15-20 s · 0"
+      ],
+      [
+       "--value: 0.0%",
+       "20 s + · 0"
+      ]
+     ],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "00:31:06",
+       1866
+      ]
+     ]
+    }
+   ],
+   "filtres": {}
+  },
+  "tennis": {
+   "sousTitre": "Tournoi interclubs – demi-finale simple messieurs · 26 oct. 2026 · 00:00:00 → 01:12:40",
+   "kpis": [
+    [
+     "Durée analysée",
+     "01:12:40",
+     "Extrait 00:00:00 → 01:12:40",
+     []
+    ],
+    [
+     "Joueurs détectés",
+     "2",
+     "2 joueurs + ballon, identifiés J1, J2…",
+     [
+      "CU-C04 · P1"
+     ]
+    ],
+    [
+     "Événements détectés",
+     "184",
+     "4 types",
+     [
+      "CU-C18 · P1"
+     ]
+    ],
+    [
+     "Distance totale",
+     "6,5 km",
+     "Tous les joueurs suivis",
+     [
+      "CU-C14 · P2"
+     ]
+    ],
+    [
+     "Vitesse maximale",
+     "24,1 km/h",
+     "J2 Karim Haddad",
+     [
+      "CU-C15 · P2"
+     ]
+    ]
+   ],
+   "panneaux": [
+    {
+     "titre": "Score",
+     "cu": [
+      "CU-C24 · P1",
+      "CU-C25 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "2e set en cours · jeu en cours 40-30, Haddad au service",
+      "Mis à jour automatiquement à partir des événements détectés · dernière mise à jour à 01:11:59 (Fin d'échange — point J2 (faute provoquée))"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [],
+     "score": [
+      "Antoine Roux",
+      "6-3 · 4-4",
+      "Karim Haddad"
+     ]
+    },
+    {
+     "titre": "Événements détectés par type",
+     "cu": [
+      "CU-C18 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "Services",
+       "92",
+       "progress-bar",
+       "100%"
+      ],
+      [
+       "Coups gagnants",
+       "30",
+       "progress-bar",
+       "32.6%"
+      ],
+      [
+       "Fautes directes",
+       "34",
+       "progress-bar",
+       "37%"
+      ],
+      [
+       "Fins d'échange",
+       "28",
+       "progress-bar",
+       "30.4%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [
+      "Parcourir les événements dans le fil rouge du tracking"
+     ],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "Parcourir les événements dans le fil rouge du tracking",
+       0
+      ]
+     ]
+    },
+    {
+     "titre": "Distance et vitesses par joueur",
+     "cu": [
+      "CU-C14 · P2",
+      "CU-C15 · P2"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Équipe",
+        "th.num:Distance totale",
+        "th.num:Vitesse moyenne",
+        "th.num:Vitesse max"
+       ],
+       [
+        "th:Antoine Roux",
+        "td.num:3,4 km",
+        "td.num:5,9 km/h",
+        "td.num:23,6 km/h (J1)"
+       ],
+       [
+        "th:Karim Haddad",
+        "td.num:3,1 km",
+        "td.num:5,8 km/h",
+        "td.num:24,1 km/h (J2)"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Services",
+     "cu": [
+      "CU-T01 · P1"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Joueur",
+        "th.num:Services",
+        "th.num:1re balle",
+        "th.num:Aces",
+        "th.num:Doubles fautes"
+       ],
+       [
+        "th:Antoine Roux",
+        "td.num:45",
+        "td.num:53 %",
+        "td.num:2",
+        "td.num:3"
+       ],
+       [
+        "th:Karim Haddad",
+        "td.num:47",
+        "td.num:55 %",
+        "td.num:2",
+        "td.num:2"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Frappes : coup droit et revers",
+     "cu": [
+      "CU-T02 · P1"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "Antoine Roux · coups droits",
+       "91",
+       "progress-bar",
+       "100%"
+      ],
+      [
+       "Antoine Roux · revers",
+       "58",
+       "progress-bar",
+       "63.7%"
+      ],
+      [
+       "Karim Haddad · coups droits",
+       "84",
+       "progress-bar is-secondary",
+       "92.3%"
+      ],
+      [
+       "Karim Haddad · revers",
+       "65",
+       "progress-bar is-secondary",
+       "71.4%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Zones de rebond",
+     "cu": [
+      "CU-T04 · P2"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [
+      "Chaque point est un rebond de balle frappée par le joueur (services compris)."
+     ],
+     "filtres": [
+      [
+       "Les deux",
+       "true"
+      ],
+      [
+       "ROUX",
+       "false"
+      ],
+      [
+       "HADDAD",
+       "false"
+      ]
+     ],
+     "cartes": [
+      {
+       "label": "Zones de rebond de la balle",
+       "viewBox": "0 0 160 90",
+       "ajustement": "xMidYMid meet",
+       "points": [
+        "map-made-a 106.0 62.6 0.9",
+        "map-made-a 98.7 23.0 0.9",
+        "map-made-b 33.9 65.1 0.9",
+        "map-made-a 137.7 68.1 0.9",
+        "map-made-b 51.0 73.9 0.9",
+        "map-made-a 100.9 39.6 0.9",
+        "map-made-b 20.0 63.4 0.9",
+        "map-made-a 119.7 29.1 0.9",
+        "map-made-a 88.7 67.1 0.9",
+        "map-made-b 39.3 46.0 0.9",
+        "map-made-a 97.4 21.2 0.9",
+        "map-made-a 88.8 53.6 0.9",
+        "map-made-b 59.5 50.0 0.9",
+        "map-made-a 123.4 19.2 0.9",
+        "map-made-b 60.3 56.7 0.9",
+        "map-made-a 136.9 41.7 0.9",
+        "map-made-b 38.7 60.9 0.9",
+        "map-made-a 97.4 45.2 0.9",
+        "map-made-b 30.0 74.1 0.9",
+        "map-made-a 134.0 47.3 0.9",
+        "map-made-b 51.4 25.7 0.9",
+        "map-made-a 116.3 52.3 0.9",
+        "map-made-b 34.1 21.2 0.9",
+        "map-made-a 136.8 36.5 0.9",
+        "map-made-b 25.4 35.3 0.9",
+        "map-made-a 110.4 52.1 0.9",
+        "map-made-b 22.9 64.8 0.9",
+        "map-made-a 136.9 31.5 0.9",
+        "map-made-b 49.8 24.9 0.9",
+        "map-made-a 138.9 69.9 0.9",
+        "map-made-b 35.9 51.4 0.9",
+        "map-made-a 126.7 38.4 0.9",
+        "map-made-b 53.4 55.2 0.9",
+        "map-made-a 139.7 29.3 0.9",
+        "map-made-b 31.6 19.6 0.9",
+        "map-made-b 60.1 30.3 0.9",
+        "map-made-a 126.8 50.4 0.9",
+        "map-made-b 35.0 54.8 0.9",
+        "map-made-a 125.8 46.7 0.9",
+        "map-made-b 37.9 44.9 0.9",
+        "map-made-a 115.4 30.6 0.9",
+        "map-made-b 23.7 22.3 0.9",
+        "map-made-a 119.3 14.3 0.9",
+        "map-made-b 23.6 21.0 0.9",
+        "map-made-b 61.7 65.2 0.9",
+        "map-made-a 126.3 16.5 0.9",
+        "map-made-b 75.2 27.5 0.9",
+        "map-made-b 66.3 28.1 0.9",
+        "map-made-a 120.3 70.0 0.9",
+        "map-made-b 29.8 62.1 0.9",
+        "map-made-b 57.4 68.0 0.9",
+        "map-made-b 66.6 37.9 0.9",
+        "map-made-a 116.5 46.9 0.9",
+        "map-made-b 71.0 66.3 0.9",
+        "map-made-a 136.7 71.2 0.9",
+        "map-made-a 111.3 68.6 0.9",
+        "map-made-b 62.2 51.5 0.9",
+        "map-made-a 111.6 60.2 0.9",
+        "map-made-b 38.5 48.0 0.9",
+        "map-made-a 134.6 40.4 0.9",
+        "map-made-b 20.6 66.6 0.9",
+        "map-made-a 137.1 44.2 0.9",
+        "map-made-b 61.1 63.4 0.9",
+        "map-made-a 131.9 53.3 0.9",
+        "map-made-a 107.2 37.8 0.9",
+        "map-made-b 70.8 59.0 0.9",
+        "map-made-a 102.3 47.1 0.9",
+        "map-made-b 33.2 34.0 0.9",
+        "map-made-a 111.2 34.3 0.9",
+        "map-made-b 68.8 62.5 0.9",
+        "map-made-a 128.3 45.6 0.9",
+        "map-made-b 39.8 20.5 0.9",
+        "map-made-b 73.8 50.9 0.9",
+        "map-made-a 123.7 23.1 0.9",
+        "map-made-b 61.5 23.7 0.9",
+        "map-made-a 130.6 61.2 0.9",
+        "map-made-b 75.0 28.7 0.9",
+        "map-made-b 48.6 42.6 0.9",
+        "map-made-a 129.6 24.3 0.9",
+        "map-made-b 21.4 19.6 0.9",
+        "map-made-a 138.6 23.4 0.9",
+        "map-made-b 68.1 48.2 0.9",
+        "map-made-a 115.4 25.2 0.9",
+        "map-made-b 56.0 55.0 0.9",
+        "map-made-a 113.9 19.1 0.9",
+        "map-made-b 26.9 55.3 0.9",
+        "map-made-a 112.5 57.3 0.9",
+        "map-made-b 59.1 75.8 0.9",
+        "map-made-a 113.4 27.4 0.9",
+        "map-made-b 70.8 43.9 0.9",
+        "map-made-a 134.7 45.2 0.9",
+        "map-made-b 23.1 31.2 0.9",
+        "map-made-b 51.5 66.7 0.9",
+        "map-made-a 132.7 45.3 0.9",
+        "map-made-a 86.8 47.0 0.9",
+        "map-made-b 24.9 48.5 0.9",
+        "map-made-a 96.4 36.4 0.9",
+        "map-made-b 46.8 37.3 0.9",
+        "map-made-a 103.7 40.6 0.9",
+        "map-made-b 45.2 66.8 0.9",
+        "map-made-a 92.0 67.1 0.9",
+        "map-made-b 30.8 17.4 0.9",
+        "map-made-a 123.3 67.5 0.9",
+        "map-made-b 22.7 47.8 0.9",
+        "map-made-a 88.6 39.9 0.9",
+        "map-made-b 68.4 61.6 0.9",
+        "map-made-a 95.1 17.5 0.9",
+        "map-made-b 67.8 44.9 0.9",
+        "map-made-a 111.6 73.8 0.9",
+        "map-made-b 74.4 22.3 0.9",
+        "map-made-a 127.5 23.3 0.9",
+        "map-made-b 70.9 55.5 0.9",
+        "map-made-a 122.8 71.6 0.9",
+        "map-made-b 31.9 19.7 0.9",
+        "map-made-a 101.8 44.4 0.9",
+        "map-made-b 32.7 28.5 0.9",
+        "map-made-a 128.5 43.5 0.9",
+        "map-made-b 23.8 33.1 0.9",
+        "map-made-b 64.6 29.4 0.9",
+        "map-made-b 59.7 68.0 0.9",
+        "map-made-a 134.0 38.8 0.9",
+        "map-made-a 102.2 68.2 0.9",
+        "map-made-b 23.3 26.4 0.9",
+        "map-made-a 123.5 34.4 0.9",
+        "map-made-b 28.1 23.6 0.9",
+        "map-made-a 85.9 38.5 0.9",
+        "map-made-a 99.5 28.7 0.9",
+        "map-made-b 67.6 22.0 0.9",
+        "map-made-a 92.4 47.3 0.9",
+        "map-made-b 37.1 22.6 0.9",
+        "map-made-a 85.8 28.6 0.9",
+        "map-made-b 21.1 45.9 0.9",
+        "map-made-a 134.0 25.6 0.9",
+        "map-made-a 83.1 39.1 0.9",
+        "map-made-b 21.8 39.6 0.9",
+        "map-made-a 121.1 29.0 0.9",
+        "map-made-b 33.9 41.0 0.9",
+        "map-made-a 100.4 16.2 0.9",
+        "map-made-a 103.7 55.6 0.9",
+        "map-made-b 32.4 62.3 0.9",
+        "map-made-a 89.3 19.8 0.9",
+        "map-made-b 39.6 45.9 0.9",
+        "map-made-a 93.2 31.1 0.9",
+        "map-made-b 76.3 65.1 0.9",
+        "map-made-a 131.4 48.3 0.9",
+        "map-made-b 59.0 21.6 0.9",
+        "map-made-a 127.6 32.5 0.9",
+        "map-made-b 24.8 60.2 0.9",
+        "map-made-a 106.5 58.7 0.9",
+        "map-made-b 26.6 51.1 0.9",
+        "map-made-a 111.0 42.9 0.9",
+        "map-made-b 26.5 66.9 0.9",
+        "map-made-a 90.2 33.3 0.9",
+        "map-made-b 34.1 22.5 0.9",
+        "map-made-b 54.2 54.2 0.9",
+        "map-made-a 134.7 61.4 0.9",
+        "map-made-b 50.0 25.6 0.9",
+        "map-made-a 123.5 14.9 0.9",
+        "map-made-b 22.1 41.2 0.9",
+        "map-made-a 96.6 32.2 0.9",
+        "map-made-b 22.3 37.0 0.9",
+        "map-made-b 71.9 48.6 0.9",
+        "map-made-a 122.3 34.2 0.9",
+        "map-made-b 60.8 32.9 0.9",
+        "map-made-a 125.5 22.5 0.9",
+        "map-made-a 101.8 57.0 0.9",
+        "map-made-b 57.3 52.2 0.9",
+        "map-made-a 130.6 16.8 0.9",
+        "map-made-b 51.1 66.8 0.9",
+        "map-made-a 84.6 24.3 0.9",
+        "map-made-b 22.8 58.9 0.9",
+        "map-made-a 88.6 63.4 0.9",
+        "map-made-a 96.1 56.3 0.9",
+        "map-made-b 26.3 17.2 0.9",
+        "map-made-a 104.8 23.4 0.9",
+        "map-made-a 97.7 57.9 0.9",
+        "map-made-b 74.2 65.7 0.9",
+        "map-made-a 140.3 59.6 0.9",
+        "map-made-b 28.9 44.8 0.9",
+        "map-made-a 84.1 22.2 0.9",
+        "map-made-b 23.2 34.9 0.9",
+        "map-made-a 140.1 54.6 0.9",
+        "map-made-b 33.2 50.6 0.9",
+        "map-made-a 114.8 47.8 0.9",
+        "map-made-b 31.8 47.7 0.9",
+        "map-made-b 59.9 53.9 0.9",
+        "map-made-a 123.2 74.4 0.9",
+        "map-made-b 74.1 62.9 0.9",
+        "map-made-b 50.5 27.6 0.9",
+        "map-made-a 103.7 18.3 0.9",
+        "map-made-b 53.9 24.8 0.9",
+        "map-made-a 127.7 23.8 0.9",
+        "map-made-b 19.8 70.6 0.9",
+        "map-made-b 58.9 55.5 0.9",
+        "map-made-a 136.6 31.9 0.9",
+        "map-made-b 33.1 50.1 0.9",
+        "map-made-a 131.3 41.1 0.9",
+        "map-made-b 48.8 38.7 0.9",
+        "map-made-a 134.6 34.5 0.9",
+        "map-made-b 28.2 41.4 0.9",
+        "map-made-a 107.5 62.6 0.9",
+        "map-made-b 50.2 20.6 0.9",
+        "map-made-a 95.4 55.9 0.9",
+        "map-made-b 40.3 57.0 0.9",
+        "map-made-a 128.5 39.4 0.9",
+        "map-made-b 40.8 47.1 0.9",
+        "map-made-a 120.5 18.8 0.9",
+        "map-made-b 59.9 75.6 0.9",
+        "map-made-a 138.6 26.1 0.9",
+        "map-made-b 31.6 63.6 0.9",
+        "map-made-a 121.0 20.1 0.9",
+        "map-made-b 30.9 32.7 0.9",
+        "map-made-a 135.1 51.7 0.9",
+        "map-made-a 89.9 40.8 0.9",
+        "map-made-b 75.8 65.4 0.9",
+        "map-made-a 88.9 57.3 0.9",
+        "map-made-b 67.8 54.4 0.9",
+        "map-made-a 102.5 30.0 0.9",
+        "map-made-b 41.4 46.2 0.9",
+        "map-made-a 110.5 20.9 0.9",
+        "map-made-b 60.3 52.6 0.9",
+        "map-made-a 130.3 55.2 0.9",
+        "map-made-b 21.6 52.2 0.9",
+        "map-made-a 103.6 15.6 0.9",
+        "map-made-b 20.2 36.6 0.9",
+        "map-made-a 100.8 17.1 0.9",
+        "map-made-b 38.9 20.5 0.9",
+        "map-made-a 103.7 56.7 0.9",
+        "map-made-a 102.6 30.6 0.9",
+        "map-made-b 52.7 30.7 0.9",
+        "map-made-b 60.3 46.3 0.9",
+        "map-made-a 125.6 74.4 0.9",
+        "map-made-b 56.4 29.8 0.9",
+        "map-made-a 136.9 75.8 0.9",
+        "map-made-b 29.4 64.5 0.9",
+        "map-made-a 130.5 42.2 0.9",
+        "map-made-b 49.1 15.8 0.9",
+        "map-made-b 60.3 53.3 0.9",
+        "map-made-a 131.0 18.3 0.9",
+        "map-made-b 39.0 64.2 0.9",
+        "map-made-a 91.2 61.3 0.9",
+        "map-made-b 55.8 31.7 0.9",
+        "map-made-a 115.3 39.7 0.9",
+        "map-made-b 62.4 40.8 0.9",
+        "map-made-a 126.1 56.7 0.9",
+        "map-made-b 48.7 65.8 0.9",
+        "map-made-a 125.0 40.7 0.9",
+        "map-made-b 57.0 63.1 0.9",
+        "map-made-a 88.1 59.4 0.9",
+        "map-made-b 55.5 27.2 0.9",
+        "map-made-a 121.9 53.1 0.9",
+        "map-made-b 59.1 23.6 0.9",
+        "map-made-a 120.9 72.8 0.9",
+        "map-made-a 96.7 42.3 0.9",
+        "map-made-b 46.5 71.0 0.9",
+        "map-made-a 133.3 46.6 0.9",
+        "map-made-b 50.0 70.5 0.9",
+        "map-made-a 90.0 65.7 0.9",
+        "map-made-b 33.0 18.1 0.9",
+        "map-made-a 132.2 70.3 0.9",
+        "map-made-b 38.4 36.9 0.9",
+        "map-made-a 109.3 59.6 0.9",
+        "map-made-b 38.1 46.2 0.9",
+        "map-made-a 84.5 41.4 0.9",
+        "map-made-b 34.1 64.3 0.9",
+        "map-made-a 108.5 64.2 0.9",
+        "map-made-b 52.4 23.3 0.9",
+        "map-made-b 75.6 56.2 0.9",
+        "map-made-a 111.9 49.5 0.9",
+        "map-made-b 51.8 43.9 0.9",
+        "map-made-b 70.7 61.7 0.9",
+        "map-made-a 124.4 44.2 0.9",
+        "map-made-b 51.9 28.1 0.9",
+        "map-made-a 119.6 55.8 0.9",
+        "map-made-b 66.5 62.8 0.9",
+        "map-made-a 129.9 55.6 0.9",
+        "map-made-b 22.8 53.8 0.9",
+        "map-made-a 134.4 42.9 0.9",
+        "map-made-b 60.2 47.4 0.9",
+        "map-made-a 140.7 64.1 0.9",
+        "map-made-b 35.5 40.6 0.9",
+        "map-made-a 125.2 72.6 0.9",
+        "map-made-b 74.4 19.9 0.9",
+        "map-made-b 75.5 49.4 0.9",
+        "map-made-a 128.3 27.0 0.9",
+        "map-made-b 43.6 70.7 0.9",
+        "map-made-a 107.8 71.9 0.9",
+        "map-made-b 54.1 20.2 0.9",
+        "map-made-a 101.0 66.3 0.9",
+        "map-made-b 53.0 26.6 0.9",
+        "map-made-a 130.7 70.6 0.9",
+        "map-made-a 102.8 63.2 0.9",
+        "map-made-b 34.8 15.5 0.9",
+        "map-made-a 128.9 55.5 0.9",
+        "map-made-a 99.9 28.5 0.9",
+        "map-made-b 34.5 37.1 0.9",
+        "map-made-a 87.0 69.0 0.9",
+        "map-made-b 69.1 26.6 0.9",
+        "map-made-a 119.7 18.3 0.9",
+        "map-made-b 67.8 66.3 0.9",
+        "map-made-a 91.6 36.3 0.9",
+        "map-made-b 33.1 17.1 0.9",
+        "map-made-a 85.4 34.5 0.9",
+        "map-made-b 34.8 48.8 0.9",
+        "map-made-a 130.7 15.5 0.9",
+        "map-made-b 58.5 25.5 0.9",
+        "map-made-a 99.0 70.7 0.9",
+        "map-made-b 72.5 40.8 0.9",
+        "map-made-a 136.2 73.4 0.9",
+        "map-made-a 86.8 54.0 0.9",
+        "map-made-b 39.8 40.5 0.9",
+        "map-made-a 107.8 43.7 0.9",
+        "map-made-b 72.8 64.6 0.9",
+        "map-made-a 91.4 53.4 0.9",
+        "map-made-b 54.7 58.6 0.9",
+        "map-made-a 128.9 15.0 0.9",
+        "map-made-b 23.7 27.8 0.9",
+        "map-made-b 56.1 23.2 0.9",
+        "map-made-a 93.2 42.5 0.9",
+        "map-made-b 41.9 69.5 0.9",
+        "map-made-a 131.0 29.0 0.9",
+        "map-made-b 70.1 50.5 0.9",
+        "map-made-a 128.7 64.7 0.9",
+        "map-made-b 22.6 15.9 0.9",
+        "map-made-a 104.9 59.4 0.9",
+        "map-made-b 56.5 66.9 0.9",
+        "map-made-a 134.6 59.8 0.9",
+        "map-made-b 73.5 34.6 0.9",
+        "map-made-a 90.9 60.7 0.9",
+        "map-made-b 72.3 58.3 0.9",
+        "map-made-b 50.7 46.6 0.9",
+        "map-made-a 120.9 15.1 0.9",
+        "map-made-b 25.1 57.6 0.9",
+        "map-made-a 124.9 23.5 0.9",
+        "map-made-b 26.3 66.0 0.9",
+        "map-made-a 130.9 74.0 0.9",
+        "map-made-b 40.7 26.0 0.9",
+        "map-made-a 85.6 69.8 0.9",
+        "map-made-b 65.5 16.6 0.9",
+        "map-made-a 101.2 66.4 0.9",
+        "map-made-b 26.0 47.6 0.9",
+        "map-made-a 130.1 71.4 0.9",
+        "map-made-b 66.1 39.5 0.9",
+        "map-made-a 131.5 55.9 0.9",
+        "map-made-b 37.7 53.4 0.9",
+        "map-made-a 140.4 44.6 0.9",
+        "map-made-b 21.2 66.1 0.9",
+        "map-made-a 140.5 39.7 0.9",
+        "map-made-b 22.6 71.9 0.9",
+        "map-made-a 126.5 55.6 0.9",
+        "map-made-b 75.2 56.2 0.9",
+        "map-made-a 128.2 28.2 0.9",
+        "map-made-b 62.8 34.5 0.9",
+        "map-made-a 120.2 20.6 0.9",
+        "map-made-b 22.9 49.1 0.9",
+        "map-made-a 128.2 25.4 0.9",
+        "map-made-b 30.0 59.7 0.9",
+        "map-made-a 97.9 35.2 0.9",
+        "map-made-b 31.5 71.1 0.9",
+        "map-made-a 94.4 51.5 0.9",
+        "map-made-b 37.1 75.5 0.9",
+        "map-made-a 104.2 42.1 0.9",
+        "map-made-a 105.8 25.8 0.9",
+        "map-made-b 30.7 73.3 0.9",
+        "map-made-a 86.9 56.6 0.9",
+        "map-made-b 38.3 42.5 0.9",
+        "map-made-a 133.2 38.7 0.9",
+        "map-made-b 39.5 28.2 0.9",
+        "map-made-a 132.1 48.4 0.9",
+        "map-made-b 68.3 69.9 0.9",
+        "map-made-a 98.6 14.6 0.9",
+        "map-made-a 88.4 37.2 0.9",
+        "map-made-b 68.4 58.5 0.9",
+        "map-made-a 125.9 19.6 0.9",
+        "map-made-b 65.5 42.5 0.9",
+        "map-made-b 73.6 53.4 0.9",
+        "map-made-a 134.2 45.8 0.9",
+        "map-made-b 73.0 29.7 0.9",
+        "map-made-a 122.8 47.1 0.9",
+        "map-made-b 31.9 53.0 0.9",
+        "map-made-b 67.1 66.6 0.9",
+        "map-made-a 96.2 67.8 0.9",
+        "map-made-b 38.6 35.6 0.9",
+        "map-made-a 123.6 28.0 0.9",
+        "map-made-b 32.5 70.3 0.9",
+        "map-made-a 128.1 16.2 0.9",
+        "map-made-b 66.4 34.2 0.9",
+        "map-made-a 135.2 18.2 0.9",
+        "map-made-b 70.6 66.6 0.9",
+        "map-made-a 103.6 50.0 0.9"
+       ],
+       "zones": [],
+       "superposition": []
+      }
+     ],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Échanges",
+     "cu": [
+      "CU-T03 · P2"
+     ],
+     "tableaux": [],
+     "stats": [
+      [
+       "Échanges (points joués)",
+       "92",
+       "Durée moyenne",
+       "5 s",
+       "Frappes par échange",
+       "4,2",
+       "Plus long",
+       "27 s / 22 frappes · 01:04:09"
+      ]
+     ],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": [
+      [
+       "01:04:09",
+       3850
+      ]
+     ]
+    },
+    {
+     "titre": "Coups gagnants et fautes directes",
+     "cu": [
+      "CU-T07 · P2",
+      "CU-T08 · P2"
+     ],
+     "tableaux": [
+      [
+       [
+        "th:Joueur",
+        "th.num:Coups gagnants",
+        "th.num:dont aces",
+        "th.num:Fautes directes",
+        "th.num:Doubles fautes"
+       ],
+       [
+        "th:Antoine Roux",
+        "td.num:18",
+        "td.num:2",
+        "td.num:17",
+        "td.num:3"
+       ],
+       [
+        "th:Karim Haddad",
+        "td.num:12",
+        "td.num:2",
+        "td.num:12",
+        "td.num:2"
+       ]
+      ]
+     ],
+     "stats": [],
+     "barres": [],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    },
+    {
+     "titre": "Directions de service",
+     "cu": [
+      "CU-T09 · P3"
+     ],
+     "tableaux": [],
+     "stats": [],
+     "barres": [
+      [
+       "ROUX · Large",
+       "44 %",
+       "progress-bar",
+       "44.4%"
+      ],
+      [
+       "ROUX · Au corps",
+       "22 %",
+       "progress-bar",
+       "22.2%"
+      ],
+      [
+       "ROUX · Dans le T",
+       "33 %",
+       "progress-bar",
+       "33.3%"
+      ],
+      [
+       "HADDAD · Large",
+       "51 %",
+       "progress-bar is-secondary",
+       "51.1%"
+      ],
+      [
+       "HADDAD · Au corps",
+       "11 %",
+       "progress-bar is-secondary",
+       "10.6%"
+      ],
+      [
+       "HADDAD · Dans le T",
+       "38 %",
+       "progress-bar is-secondary",
+       "38.3%"
+      ]
+     ],
+     "histogramme": [],
+     "legendes": [],
+     "filtres": [],
+     "cartes": [],
+     "repartition": [],
+     "liens": []
+    }
+   ],
+   "filtres": {
+    "a": {
+     "points": [
+      "map-made-a 106.0 62.6 0.9",
+      "map-made-a 98.7 23.0 0.9",
+      "map-made-a 137.7 68.1 0.9",
+      "map-made-a 100.9 39.6 0.9",
+      "map-made-a 119.7 29.1 0.9",
+      "map-made-a 88.7 67.1 0.9",
+      "map-made-a 97.4 21.2 0.9",
+      "map-made-a 88.8 53.6 0.9",
+      "map-made-a 123.4 19.2 0.9",
+      "map-made-a 136.9 41.7 0.9",
+      "map-made-a 97.4 45.2 0.9",
+      "map-made-a 134.0 47.3 0.9",
+      "map-made-a 116.3 52.3 0.9",
+      "map-made-a 136.8 36.5 0.9",
+      "map-made-a 110.4 52.1 0.9",
+      "map-made-a 136.9 31.5 0.9",
+      "map-made-a 138.9 69.9 0.9",
+      "map-made-a 126.7 38.4 0.9",
+      "map-made-a 139.7 29.3 0.9",
+      "map-made-a 126.8 50.4 0.9",
+      "map-made-a 125.8 46.7 0.9",
+      "map-made-a 115.4 30.6 0.9",
+      "map-made-a 119.3 14.3 0.9",
+      "map-made-a 126.3 16.5 0.9",
+      "map-made-a 120.3 70.0 0.9",
+      "map-made-a 116.5 46.9 0.9",
+      "map-made-a 136.7 71.2 0.9",
+      "map-made-a 111.3 68.6 0.9",
+      "map-made-a 111.6 60.2 0.9",
+      "map-made-a 134.6 40.4 0.9",
+      "map-made-a 137.1 44.2 0.9",
+      "map-made-a 131.9 53.3 0.9",
+      "map-made-a 107.2 37.8 0.9",
+      "map-made-a 102.3 47.1 0.9",
+      "map-made-a 111.2 34.3 0.9",
+      "map-made-a 128.3 45.6 0.9",
+      "map-made-a 123.7 23.1 0.9",
+      "map-made-a 130.6 61.2 0.9",
+      "map-made-a 129.6 24.3 0.9",
+      "map-made-a 138.6 23.4 0.9",
+      "map-made-a 115.4 25.2 0.9",
+      "map-made-a 113.9 19.1 0.9",
+      "map-made-a 112.5 57.3 0.9",
+      "map-made-a 113.4 27.4 0.9",
+      "map-made-a 134.7 45.2 0.9",
+      "map-made-a 132.7 45.3 0.9",
+      "map-made-a 86.8 47.0 0.9",
+      "map-made-a 96.4 36.4 0.9",
+      "map-made-a 103.7 40.6 0.9",
+      "map-made-a 92.0 67.1 0.9",
+      "map-made-a 123.3 67.5 0.9",
+      "map-made-a 88.6 39.9 0.9",
+      "map-made-a 95.1 17.5 0.9",
+      "map-made-a 111.6 73.8 0.9",
+      "map-made-a 127.5 23.3 0.9",
+      "map-made-a 122.8 71.6 0.9",
+      "map-made-a 101.8 44.4 0.9",
+      "map-made-a 128.5 43.5 0.9",
+      "map-made-a 134.0 38.8 0.9",
+      "map-made-a 102.2 68.2 0.9",
+      "map-made-a 123.5 34.4 0.9",
+      "map-made-a 85.9 38.5 0.9",
+      "map-made-a 99.5 28.7 0.9",
+      "map-made-a 92.4 47.3 0.9",
+      "map-made-a 85.8 28.6 0.9",
+      "map-made-a 134.0 25.6 0.9",
+      "map-made-a 83.1 39.1 0.9",
+      "map-made-a 121.1 29.0 0.9",
+      "map-made-a 100.4 16.2 0.9",
+      "map-made-a 103.7 55.6 0.9",
+      "map-made-a 89.3 19.8 0.9",
+      "map-made-a 93.2 31.1 0.9",
+      "map-made-a 131.4 48.3 0.9",
+      "map-made-a 127.6 32.5 0.9",
+      "map-made-a 106.5 58.7 0.9",
+      "map-made-a 111.0 42.9 0.9",
+      "map-made-a 90.2 33.3 0.9",
+      "map-made-a 134.7 61.4 0.9",
+      "map-made-a 123.5 14.9 0.9",
+      "map-made-a 96.6 32.2 0.9",
+      "map-made-a 122.3 34.2 0.9",
+      "map-made-a 125.5 22.5 0.9",
+      "map-made-a 101.8 57.0 0.9",
+      "map-made-a 130.6 16.8 0.9",
+      "map-made-a 84.6 24.3 0.9",
+      "map-made-a 88.6 63.4 0.9",
+      "map-made-a 96.1 56.3 0.9",
+      "map-made-a 104.8 23.4 0.9",
+      "map-made-a 97.7 57.9 0.9",
+      "map-made-a 140.3 59.6 0.9",
+      "map-made-a 84.1 22.2 0.9",
+      "map-made-a 140.1 54.6 0.9",
+      "map-made-a 114.8 47.8 0.9",
+      "map-made-a 123.2 74.4 0.9",
+      "map-made-a 103.7 18.3 0.9",
+      "map-made-a 127.7 23.8 0.9",
+      "map-made-a 136.6 31.9 0.9",
+      "map-made-a 131.3 41.1 0.9",
+      "map-made-a 134.6 34.5 0.9",
+      "map-made-a 107.5 62.6 0.9",
+      "map-made-a 95.4 55.9 0.9",
+      "map-made-a 128.5 39.4 0.9",
+      "map-made-a 120.5 18.8 0.9",
+      "map-made-a 138.6 26.1 0.9",
+      "map-made-a 121.0 20.1 0.9",
+      "map-made-a 135.1 51.7 0.9",
+      "map-made-a 89.9 40.8 0.9",
+      "map-made-a 88.9 57.3 0.9",
+      "map-made-a 102.5 30.0 0.9",
+      "map-made-a 110.5 20.9 0.9",
+      "map-made-a 130.3 55.2 0.9",
+      "map-made-a 103.6 15.6 0.9",
+      "map-made-a 100.8 17.1 0.9",
+      "map-made-a 103.7 56.7 0.9",
+      "map-made-a 102.6 30.6 0.9",
+      "map-made-a 125.6 74.4 0.9",
+      "map-made-a 136.9 75.8 0.9",
+      "map-made-a 130.5 42.2 0.9",
+      "map-made-a 131.0 18.3 0.9",
+      "map-made-a 91.2 61.3 0.9",
+      "map-made-a 115.3 39.7 0.9",
+      "map-made-a 126.1 56.7 0.9",
+      "map-made-a 125.0 40.7 0.9",
+      "map-made-a 88.1 59.4 0.9",
+      "map-made-a 121.9 53.1 0.9",
+      "map-made-a 120.9 72.8 0.9",
+      "map-made-a 96.7 42.3 0.9",
+      "map-made-a 133.3 46.6 0.9",
+      "map-made-a 90.0 65.7 0.9",
+      "map-made-a 132.2 70.3 0.9",
+      "map-made-a 109.3 59.6 0.9",
+      "map-made-a 84.5 41.4 0.9",
+      "map-made-a 108.5 64.2 0.9",
+      "map-made-a 111.9 49.5 0.9",
+      "map-made-a 124.4 44.2 0.9",
+      "map-made-a 119.6 55.8 0.9",
+      "map-made-a 129.9 55.6 0.9",
+      "map-made-a 134.4 42.9 0.9",
+      "map-made-a 140.7 64.1 0.9",
+      "map-made-a 125.2 72.6 0.9",
+      "map-made-a 128.3 27.0 0.9",
+      "map-made-a 107.8 71.9 0.9",
+      "map-made-a 101.0 66.3 0.9",
+      "map-made-a 130.7 70.6 0.9",
+      "map-made-a 102.8 63.2 0.9",
+      "map-made-a 128.9 55.5 0.9",
+      "map-made-a 99.9 28.5 0.9",
+      "map-made-a 87.0 69.0 0.9",
+      "map-made-a 119.7 18.3 0.9",
+      "map-made-a 91.6 36.3 0.9",
+      "map-made-a 85.4 34.5 0.9",
+      "map-made-a 130.7 15.5 0.9",
+      "map-made-a 99.0 70.7 0.9",
+      "map-made-a 136.2 73.4 0.9",
+      "map-made-a 86.8 54.0 0.9",
+      "map-made-a 107.8 43.7 0.9",
+      "map-made-a 91.4 53.4 0.9",
+      "map-made-a 128.9 15.0 0.9",
+      "map-made-a 93.2 42.5 0.9",
+      "map-made-a 131.0 29.0 0.9",
+      "map-made-a 128.7 64.7 0.9",
+      "map-made-a 104.9 59.4 0.9",
+      "map-made-a 134.6 59.8 0.9",
+      "map-made-a 90.9 60.7 0.9",
+      "map-made-a 120.9 15.1 0.9",
+      "map-made-a 124.9 23.5 0.9",
+      "map-made-a 130.9 74.0 0.9",
+      "map-made-a 85.6 69.8 0.9",
+      "map-made-a 101.2 66.4 0.9",
+      "map-made-a 130.1 71.4 0.9",
+      "map-made-a 131.5 55.9 0.9",
+      "map-made-a 140.4 44.6 0.9",
+      "map-made-a 140.5 39.7 0.9",
+      "map-made-a 126.5 55.6 0.9",
+      "map-made-a 128.2 28.2 0.9",
+      "map-made-a 120.2 20.6 0.9",
+      "map-made-a 128.2 25.4 0.9",
+      "map-made-a 97.9 35.2 0.9",
+      "map-made-a 94.4 51.5 0.9",
+      "map-made-a 104.2 42.1 0.9",
+      "map-made-a 105.8 25.8 0.9",
+      "map-made-a 86.9 56.6 0.9",
+      "map-made-a 133.2 38.7 0.9",
+      "map-made-a 132.1 48.4 0.9",
+      "map-made-a 98.6 14.6 0.9",
+      "map-made-a 88.4 37.2 0.9",
+      "map-made-a 125.9 19.6 0.9",
+      "map-made-a 134.2 45.8 0.9",
+      "map-made-a 122.8 47.1 0.9",
+      "map-made-a 96.2 67.8 0.9",
+      "map-made-a 123.6 28.0 0.9",
+      "map-made-a 128.1 16.2 0.9",
+      "map-made-a 135.2 18.2 0.9",
+      "map-made-a 103.6 50.0 0.9"
+     ],
+     "zones": [],
+     "superposition": []
+    },
+    "b": {
+     "points": [
+      "map-made-b 33.9 65.1 0.9",
+      "map-made-b 51.0 73.9 0.9",
+      "map-made-b 20.0 63.4 0.9",
+      "map-made-b 39.3 46.0 0.9",
+      "map-made-b 59.5 50.0 0.9",
+      "map-made-b 60.3 56.7 0.9",
+      "map-made-b 38.7 60.9 0.9",
+      "map-made-b 30.0 74.1 0.9",
+      "map-made-b 51.4 25.7 0.9",
+      "map-made-b 34.1 21.2 0.9",
+      "map-made-b 25.4 35.3 0.9",
+      "map-made-b 22.9 64.8 0.9",
+      "map-made-b 49.8 24.9 0.9",
+      "map-made-b 35.9 51.4 0.9",
+      "map-made-b 53.4 55.2 0.9",
+      "map-made-b 31.6 19.6 0.9",
+      "map-made-b 60.1 30.3 0.9",
+      "map-made-b 35.0 54.8 0.9",
+      "map-made-b 37.9 44.9 0.9",
+      "map-made-b 23.7 22.3 0.9",
+      "map-made-b 23.6 21.0 0.9",
+      "map-made-b 61.7 65.2 0.9",
+      "map-made-b 75.2 27.5 0.9",
+      "map-made-b 66.3 28.1 0.9",
+      "map-made-b 29.8 62.1 0.9",
+      "map-made-b 57.4 68.0 0.9",
+      "map-made-b 66.6 37.9 0.9",
+      "map-made-b 71.0 66.3 0.9",
+      "map-made-b 62.2 51.5 0.9",
+      "map-made-b 38.5 48.0 0.9",
+      "map-made-b 20.6 66.6 0.9",
+      "map-made-b 61.1 63.4 0.9",
+      "map-made-b 70.8 59.0 0.9",
+      "map-made-b 33.2 34.0 0.9",
+      "map-made-b 68.8 62.5 0.9",
+      "map-made-b 39.8 20.5 0.9",
+      "map-made-b 73.8 50.9 0.9",
+      "map-made-b 61.5 23.7 0.9",
+      "map-made-b 75.0 28.7 0.9",
+      "map-made-b 48.6 42.6 0.9",
+      "map-made-b 21.4 19.6 0.9",
+      "map-made-b 68.1 48.2 0.9",
+      "map-made-b 56.0 55.0 0.9",
+      "map-made-b 26.9 55.3 0.9",
+      "map-made-b 59.1 75.8 0.9",
+      "map-made-b 70.8 43.9 0.9",
+      "map-made-b 23.1 31.2 0.9",
+      "map-made-b 51.5 66.7 0.9",
+      "map-made-b 24.9 48.5 0.9",
+      "map-made-b 46.8 37.3 0.9",
+      "map-made-b 45.2 66.8 0.9",
+      "map-made-b 30.8 17.4 0.9",
+      "map-made-b 22.7 47.8 0.9",
+      "map-made-b 68.4 61.6 0.9",
+      "map-made-b 67.8 44.9 0.9",
+      "map-made-b 74.4 22.3 0.9",
+      "map-made-b 70.9 55.5 0.9",
+      "map-made-b 31.9 19.7 0.9",
+      "map-made-b 32.7 28.5 0.9",
+      "map-made-b 23.8 33.1 0.9",
+      "map-made-b 64.6 29.4 0.9",
+      "map-made-b 59.7 68.0 0.9",
+      "map-made-b 23.3 26.4 0.9",
+      "map-made-b 28.1 23.6 0.9",
+      "map-made-b 67.6 22.0 0.9",
+      "map-made-b 37.1 22.6 0.9",
+      "map-made-b 21.1 45.9 0.9",
+      "map-made-b 21.8 39.6 0.9",
+      "map-made-b 33.9 41.0 0.9",
+      "map-made-b 32.4 62.3 0.9",
+      "map-made-b 39.6 45.9 0.9",
+      "map-made-b 76.3 65.1 0.9",
+      "map-made-b 59.0 21.6 0.9",
+      "map-made-b 24.8 60.2 0.9",
+      "map-made-b 26.6 51.1 0.9",
+      "map-made-b 26.5 66.9 0.9",
+      "map-made-b 34.1 22.5 0.9",
+      "map-made-b 54.2 54.2 0.9",
+      "map-made-b 50.0 25.6 0.9",
+      "map-made-b 22.1 41.2 0.9",
+      "map-made-b 22.3 37.0 0.9",
+      "map-made-b 71.9 48.6 0.9",
+      "map-made-b 60.8 32.9 0.9",
+      "map-made-b 57.3 52.2 0.9",
+      "map-made-b 51.1 66.8 0.9",
+      "map-made-b 22.8 58.9 0.9",
+      "map-made-b 26.3 17.2 0.9",
+      "map-made-b 74.2 65.7 0.9",
+      "map-made-b 28.9 44.8 0.9",
+      "map-made-b 23.2 34.9 0.9",
+      "map-made-b 33.2 50.6 0.9",
+      "map-made-b 31.8 47.7 0.9",
+      "map-made-b 59.9 53.9 0.9",
+      "map-made-b 74.1 62.9 0.9",
+      "map-made-b 50.5 27.6 0.9",
+      "map-made-b 53.9 24.8 0.9",
+      "map-made-b 19.8 70.6 0.9",
+      "map-made-b 58.9 55.5 0.9",
+      "map-made-b 33.1 50.1 0.9",
+      "map-made-b 48.8 38.7 0.9",
+      "map-made-b 28.2 41.4 0.9",
+      "map-made-b 50.2 20.6 0.9",
+      "map-made-b 40.3 57.0 0.9",
+      "map-made-b 40.8 47.1 0.9",
+      "map-made-b 59.9 75.6 0.9",
+      "map-made-b 31.6 63.6 0.9",
+      "map-made-b 30.9 32.7 0.9",
+      "map-made-b 75.8 65.4 0.9",
+      "map-made-b 67.8 54.4 0.9",
+      "map-made-b 41.4 46.2 0.9",
+      "map-made-b 60.3 52.6 0.9",
+      "map-made-b 21.6 52.2 0.9",
+      "map-made-b 20.2 36.6 0.9",
+      "map-made-b 38.9 20.5 0.9",
+      "map-made-b 52.7 30.7 0.9",
+      "map-made-b 60.3 46.3 0.9",
+      "map-made-b 56.4 29.8 0.9",
+      "map-made-b 29.4 64.5 0.9",
+      "map-made-b 49.1 15.8 0.9",
+      "map-made-b 60.3 53.3 0.9",
+      "map-made-b 39.0 64.2 0.9",
+      "map-made-b 55.8 31.7 0.9",
+      "map-made-b 62.4 40.8 0.9",
+      "map-made-b 48.7 65.8 0.9",
+      "map-made-b 57.0 63.1 0.9",
+      "map-made-b 55.5 27.2 0.9",
+      "map-made-b 59.1 23.6 0.9",
+      "map-made-b 46.5 71.0 0.9",
+      "map-made-b 50.0 70.5 0.9",
+      "map-made-b 33.0 18.1 0.9",
+      "map-made-b 38.4 36.9 0.9",
+      "map-made-b 38.1 46.2 0.9",
+      "map-made-b 34.1 64.3 0.9",
+      "map-made-b 52.4 23.3 0.9",
+      "map-made-b 75.6 56.2 0.9",
+      "map-made-b 51.8 43.9 0.9",
+      "map-made-b 70.7 61.7 0.9",
+      "map-made-b 51.9 28.1 0.9",
+      "map-made-b 66.5 62.8 0.9",
+      "map-made-b 22.8 53.8 0.9",
+      "map-made-b 60.2 47.4 0.9",
+      "map-made-b 35.5 40.6 0.9",
+      "map-made-b 74.4 19.9 0.9",
+      "map-made-b 75.5 49.4 0.9",
+      "map-made-b 43.6 70.7 0.9",
+      "map-made-b 54.1 20.2 0.9",
+      "map-made-b 53.0 26.6 0.9",
+      "map-made-b 34.8 15.5 0.9",
+      "map-made-b 34.5 37.1 0.9",
+      "map-made-b 69.1 26.6 0.9",
+      "map-made-b 67.8 66.3 0.9",
+      "map-made-b 33.1 17.1 0.9",
+      "map-made-b 34.8 48.8 0.9",
+      "map-made-b 58.5 25.5 0.9",
+      "map-made-b 72.5 40.8 0.9",
+      "map-made-b 39.8 40.5 0.9",
+      "map-made-b 72.8 64.6 0.9",
+      "map-made-b 54.7 58.6 0.9",
+      "map-made-b 23.7 27.8 0.9",
+      "map-made-b 56.1 23.2 0.9",
+      "map-made-b 41.9 69.5 0.9",
+      "map-made-b 70.1 50.5 0.9",
+      "map-made-b 22.6 15.9 0.9",
+      "map-made-b 56.5 66.9 0.9",
+      "map-made-b 73.5 34.6 0.9",
+      "map-made-b 72.3 58.3 0.9",
+      "map-made-b 50.7 46.6 0.9",
+      "map-made-b 25.1 57.6 0.9",
+      "map-made-b 26.3 66.0 0.9",
+      "map-made-b 40.7 26.0 0.9",
+      "map-made-b 65.5 16.6 0.9",
+      "map-made-b 26.0 47.6 0.9",
+      "map-made-b 66.1 39.5 0.9",
+      "map-made-b 37.7 53.4 0.9",
+      "map-made-b 21.2 66.1 0.9",
+      "map-made-b 22.6 71.9 0.9",
+      "map-made-b 75.2 56.2 0.9",
+      "map-made-b 62.8 34.5 0.9",
+      "map-made-b 22.9 49.1 0.9",
+      "map-made-b 30.0 59.7 0.9",
+      "map-made-b 31.5 71.1 0.9",
+      "map-made-b 37.1 75.5 0.9",
+      "map-made-b 30.7 73.3 0.9",
+      "map-made-b 38.3 42.5 0.9",
+      "map-made-b 39.5 28.2 0.9",
+      "map-made-b 68.3 69.9 0.9",
+      "map-made-b 68.4 58.5 0.9",
+      "map-made-b 65.5 42.5 0.9",
+      "map-made-b 73.6 53.4 0.9",
+      "map-made-b 73.0 29.7 0.9",
+      "map-made-b 31.9 53.0 0.9",
+      "map-made-b 67.1 66.6 0.9",
+      "map-made-b 38.6 35.6 0.9",
+      "map-made-b 32.5 70.3 0.9",
+      "map-made-b 66.4 34.2 0.9",
+      "map-made-b 70.6 66.6 0.9"
+     ],
+     "zones": [],
+     "superposition": []
+    }
+   }
+  }
+ }
+}
