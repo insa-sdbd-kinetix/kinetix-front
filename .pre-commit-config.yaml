@@ -1,0 +1,34 @@
+# Vérifications lancées automatiquement à chaque "git commit".
+# Installation (une seule fois par personne, après avoir cloné le dépôt) :
+#   pip install pre-commit
+#   pre-commit install
+
+repos:
+  # Vérifications générales, valables pour tous les fichiers
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace        # supprime les espaces en fin de ligne
+      - id: end-of-file-fixer          # ajoute un retour à la ligne en fin de fichier
+      - id: check-merge-conflict       # bloque si des marqueurs de conflit (<<<<<<<) sont restés
+      - id: check-yaml                 # vérifie que les fichiers .yml / .yaml sont valides
+      - id: check-json                 # vérifie que les fichiers .json sont valides
+      - id: check-added-large-files    # bloque les fichiers de plus de 5 Mo
+        args: ["--maxkb=5000"]
+      - id: detect-private-key         # bloque les clés privées ajoutées par erreur
+
+  # Règles propres au projet
+  - repo: local
+    hooks:
+      - id: pas-de-video
+        name: Pas de vidéo dans le dépôt
+        entry: "Les vidéos ne vont jamais dans Git (licences et poids). Retire ce fichier du commit."
+        language: fail
+        files: '(?i)\.(mp4|mov|mkv|avi|webm)$'
+
+      - id: lint-front
+        name: Lint du front (ESLint)
+        entry: npm --prefix kinetix run lint
+        language: system
+        pass_filenames: false
+        files: '^kinetix/.*\.(ts|tsx|js|jsx)$'
