@@ -34,7 +34,15 @@ Depuis `kinetix/` :
 
 ## Backend
 
-Le backend sera fait de micro-services containerisés (Python + FastAPI), dans un dépôt séparé `kinetix-backend` de la même organisation GitHub. Le contrat d'API est `kinetix/docs/api.md`.
+Le backend sera fait de micro-services containerisés (Python + FastAPI). Le contrat d'API est `kinetix/docs/api.md`.
+
+Dépôts de l'organisation GitHub `insa-sdbd-kinetix` :
+
+- `kinetix-front` : ce dépôt.
+- `kinetix-backend` : services `api`, `auth`, `converter` et `export`, contrats partagés, migrations. L'architecture validée y est décrite dans `docs/architecture.md`.
+- `kinetix-vision` : modules d'IA et entraînement des modèles.
+- `kinetix-infra` : déploiement, une configuration par instance.
+- `.github` : modèle de pull request commun et page de l'organisation.
 
 En attendant : pas de MSW. Les fonctions de `src/api/` renvoient des données en dur (`src/api/simulation/`) et portent en commentaire `BACKEND` l'appel réel à activer quand les services existeront. Les écrans ne passent que par `src/api/requetes.ts`, jamais par `src/api/simulation/`.
 

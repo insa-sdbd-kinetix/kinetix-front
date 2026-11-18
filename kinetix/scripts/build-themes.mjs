@@ -31,7 +31,8 @@ for (const t of themes) {
   }
   css += "\n";
 }
-writeFileSync(out, css);
+// Une seule fin de ligne finale : pre-commit (end-of-file-fixer) refuse les lignes vides en fin de fichier.
+writeFileSync(out, `${css.trimEnd()}\n`);
 
 // Liste des DA pour l'interface (identifiant + nom affiché).
 writeFileSync(

@@ -13,6 +13,7 @@ repos:
       - id: check-merge-conflict       # bloque si des marqueurs de conflit (<<<<<<<) sont restés
       - id: check-yaml                 # vérifie que les fichiers .yml / .yaml sont valides
       - id: check-json                 # vérifie que les fichiers .json sont valides
+        exclude: '^kinetix/tsconfig\..*\.json$'  # ces fichiers contiennent des commentaires
       - id: check-added-large-files    # bloque les fichiers de plus de 5 Mo
         args: ["--maxkb=5000"]
       - id: detect-private-key         # bloque les clés privées ajoutées par erreur
@@ -27,7 +28,7 @@ repos:
         files: '(?i)\.(mp4|mov|mkv|avi|webm)$'
 
       - id: lint-front
-        name: Lint du front (ESLint)
+        name: Lint du front (oxlint)
         entry: npm --prefix kinetix run lint
         language: system
         pass_filenames: false
