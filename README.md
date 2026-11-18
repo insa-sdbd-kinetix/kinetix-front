@@ -33,6 +33,15 @@ Ouvrir ensuite **http://localhost:5173** dans un navigateur. Si le port est déj
 
 `npm run dev` régénère d'abord les thèmes à partir de `kinetix/themes/*.json`, puis démarre Vite.
 
+## Contribuer
+
+Installer une fois les vérifications lancées à chaque commit, depuis la racine du dépôt :
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
 ## Autres commandes
 
 À lancer depuis `kinetix/` :
@@ -81,5 +90,5 @@ L'interface a été reprise d'une maquette statique HTML/CSS/JS, sous l'ancien n
 - **Frontend** : React 19, TypeScript, Vite, React Router, TanStack Query. Styles en CSS avec variables, sans bibliothèque de composants.
 - **Données** : en attendant les services, la couche `kinetix/src/api/` renvoie des données simulées ; les appels réels y sont écrits en commentaire (voir `kinetix/docs/api.md`). Tests avec Vitest.
 - **Prévu** : envoi reprenable des vidéos (tus), tests de bout en bout avec Playwright.
-- **Backend, à venir** : micro-services containerisés en Python + FastAPI, dans le dépôt `kinetix-backend` de la même organisation, appelés par API.
+- **Backend, à venir** : micro-services containerisés en Python + FastAPI, appelés par API. Le code est réparti entre les dépôts `kinetix-backend`, `kinetix-vision` et `kinetix-infra` de la même organisation ; l'architecture est décrite dans `docs/architecture.md` de `kinetix-backend`.
 - **Plus tard** : application de bureau avec Tauri autour du même frontend.
