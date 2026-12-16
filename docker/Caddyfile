@@ -1,0 +1,7 @@
+# Sert le site construit ; toute page inconnue renvoie index.html (routes React).
+:80 {
+	root * /srv
+	encode gzip
+	try_files {path} /index.html
+	file_server
+}
