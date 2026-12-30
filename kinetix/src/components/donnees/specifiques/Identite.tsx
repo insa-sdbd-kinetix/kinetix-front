@@ -37,7 +37,7 @@ export function Identite({
         <p className="row text-sm muted">
           <span className="chip chip-sm">{equipe.nom}</span>
           <span>
-            {joueur.poste} · n°{joueur.numero}
+            {joueur.poste} · n°{joueur.numero ?? "–"}
           </span>
           <span>Suivi {joueur.confiance} % du temps</span>
         </p>

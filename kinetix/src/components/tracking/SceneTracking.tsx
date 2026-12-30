@@ -125,6 +125,11 @@ export const SceneTracking = memo(function SceneTracking({
         const maintenant = interpolerTracking(segments, t);
         if (!maintenant) return false;
         const el = (cle: string) => registre.current.get(cle);
+        const afficher = (cle: string, visible: boolean) => {
+          const element = el(cle);
+          if (visible) element?.removeAttribute("display");
+          else element?.setAttribute("display", "none");
+        };
 
         const passeJoueurs = instantsTrainee(t, TRAINEE_JOUEUR).map((ti) =>
           interpolerTracking(segments, ti),
@@ -133,6 +138,9 @@ export const SceneTracking = memo(function SceneTracking({
 
         for (const j of joueurs) {
           const p = maintenant.joueurs[j.id];
+          for (const prefixe of ["sil", "cadre", "repere", "trainee"]) {
+            afficher(`${prefixe}-${j.id}`, !!p);
+          }
           if (!p) continue;
           const [x, y, z] = p;
           const g = geometrieJoueurVideo(x, y, z);
@@ -171,7 +179,8 @@ export const SceneTracking = memo(function SceneTracking({
           const trainee: string[] = [];
           for (const passe of passeJoueurs) {
             const tp = passe?.joueurs[j.id];
-            if (tp) trainee.push(tp[0].toFixed(2) + "," + tp[1].toFixed(2));
+            if (!tp) trainee.length = 0;
+            else trainee.push(tp[0].toFixed(2) + "," + tp[1].toFixed(2));
           }
           el(`trainee-${j.id}`)?.setAttribute("points", trainee.join(" "));
 
@@ -188,6 +197,16 @@ export const SceneTracking = memo(function SceneTracking({
             .forEach((o) => groupe.insertBefore(o.sil, ballon));
         }
 
+        for (const cle of [
+          "ballon-video",
+          "anneau-ballon",
+          "ballon-dessus",
+          "trainee-ballon-video",
+          "trainee-ballon-dessus",
+        ]) {
+          afficher(cle, !!maintenant.ballon);
+        }
+        if (!maintenant.ballon) return true;
         const [bx, by, bz] = maintenant.ballon;
         const bv = ballonVideo(bx, by, bz);
         poser(ballon, "cx", bv.cx, 1);
@@ -204,7 +223,11 @@ export const SceneTracking = memo(function SceneTracking({
         const traineeDessus: string[] = [];
         for (const ti of instantsTrainee(t, TRAINEE_BALLON)) {
           const passe = interpolerTracking(segments, ti);
-          if (!passe) continue;
+          if (!passe?.ballon) {
+            traineeVideo.length = 0;
+            traineeDessus.length = 0;
+            continue;
+          }
           const [px, py, pz] = passe.ballon;
           const v = ballonVideo(px, py, pz);
           traineeVideo.push(v.cx.toFixed(1) + "," + v.cy.toFixed(1));
@@ -341,6 +364,8 @@ export const SceneTracking = memo(function SceneTracking({
             {joueurs.map((j) => (
               <g
                 key={j.id}
+                ref={lier}
+                data-cle={`cadre-${j.id}`}
                 className={classes(
                   selection !== null &&
                     selection !== j.id &&
@@ -422,6 +447,8 @@ export const SceneTracking = memo(function SceneTracking({
           {joueurs.map((j) => (
             <g
               key={j.id}
+              ref={lier}
+              data-cle={`repere-${j.id}`}
               className={classes(
                 selection !== null && selection !== j.id && styles["is-dimmed"],
                 selection === j.id && styles["is-selected"],

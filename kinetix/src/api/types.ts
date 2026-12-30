@@ -5,7 +5,7 @@
 
    Repères communs :
    - terrain en vue de dessus de 160 × 90 unités (origine en haut à gauche) ;
-     `metresParUnite` convertit en mètres ;
+     `metresParUnite` convertit en mètres sur chaque axe ;
    - temps en secondes, relatifs au début de l'extrait analysé (0 = début) ;
    - hauteur z de 0 (au sol) à 1 (hauteur maximale relative).
    ========================================================================== */
@@ -85,7 +85,8 @@ export interface InfosEquipe {
 export interface Joueur {
   /** Identifiant affiché (« J4 »), unique dans l'analyse. */
   id: string;
-  numero: number;
+  /** null si le numéro de maillot est inconnu. */
+  numero: number | null;
   nom: string;
   /** Poste ou profil (« Meneur », « Libéro », « Droitier, revers à deux mains »). */
   poste: string;
@@ -98,8 +99,8 @@ export interface Participants {
   analyseId: string;
   equipes: Record<Equipe, InfosEquipe>;
   joueurs: Joueur[];
-  /** Mètres par unité de la vue de dessus. */
-  metresParUnite: number;
+  /** Mètres par unité de la vue de dessus, séparément sur chaque axe. */
+  metresParUnite: { x: number; y: number };
 }
 
 /* ---- Événements ---------------------------------------------------------- */
@@ -146,12 +147,15 @@ export interface JournalEvenements {
 
 /* ---- Tracking ------------------------------------------------------------ */
 
+/** null si absent de l'image. Sans mesure de hauteur, z vaut 0. */
+export type PositionTracking = Point3D | null;
+
 export interface ImageTracking {
   /** Temps dans l'extrait, en secondes. */
   t: number;
   /** Une entrée par joueur, dans l'ordre de `SegmentTracking.joueurs`. */
-  joueurs: Point3D[];
-  ballon: Point3D;
+  joueurs: PositionTracking[];
+  ballon: PositionTracking;
 }
 
 /** Positions échantillonnées à fréquence fixe sur une fenêtre de temps. */

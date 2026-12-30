@@ -110,9 +110,12 @@ it("filtre le fil rouge et change de mode d'affichage", async () => {
   await screen.findByRole("heading", { level: 1 });
   expect(parId("time-current")).toHaveTextContent("00:12:34");
 
+  const filtres = within(
+    screen.getByRole("group", { name: "Filtrer par type d'événement" }),
+  );
   for (const ty of journal.types) {
     fireEvent.click(
-      screen.getByRole("button", { name: new RegExp(`^${ty.libelle}`) }),
+      filtres.getByRole("button", { name: new RegExp(`^${ty.libelle}`) }),
     );
   }
   expect(
