@@ -8,7 +8,7 @@ Les formes exactes des données sont les types TypeScript de [`src/api/types.ts`
 
 ## État actuel
 
-Aucun service n'existe encore. Chaque fonction de `src/api/*.ts` renvoie des données simulées (`src/api/simulation/`) et porte en commentaire, sous la mention `BACKEND`, l'appel réel à activer. Le client HTTP `requete<T>()` de `src/api/client.ts` est écrit en entier, lui aussi en commentaire. Rien n'appelle le réseau.
+Le front utilise encore les données simulées de `src/api/simulation/`. Les appels à activer sont indiqués par `BACKEND` dans `src/api/*.ts`. Le client HTTP `requete<T>()` de `src/api/client.ts` est en commentaire.
 
 Les écrans n'importent que `src/api/requetes.ts` (hooks TanStack Query), `src/api/types.ts` et `src/lib/`. Jamais `src/api/simulation/`, jamais `fetch`.
 
@@ -17,7 +17,7 @@ Les écrans n'importent que `src/api/requetes.ts` (hooks TanStack Query), `src/a
 | Grandeur | Convention |
 |---|---|
 | Terrain | Vue de dessus de **160 × 90 unités**, origine en haut à gauche, x vers la droite, y vers le bas. Les lignes de chaque terrain sont dessinées dans ce repère (`src/lib/terrains.ts`, `src/components/Terrain.tsx`). Le camp `a` attaque vers la droite (foot) ou occupe la moitié gauche (volley, tennis). |
-| Distances | `Participants.metresParUnite` convertit une unité du terrain en mètres (basket 28/144, foot 105/144, volley 18/96, tennis 23,77/124 dans la simulation). Les distances déjà calculées sont en km (`distanceKm`) ou en m (`distanceM`). |
+| Distances | `Participants.metresParUnite` contient deux nombres `{ x, y }` en mètres par unité. Pour un déplacement dans la vue, calculer `hypot(dx * x, dy * y)`. Les distances déjà calculées sont en km (`distanceKm`) ou en m (`distanceM`). |
 | Temps | Secondes, **relatives au début de l'extrait analysé** : 0 = `Analyse.debut` dans la vidéo source. Seuls `Analyse.debut` et `Analyse.fin` sont exprimés dans la vidéo source. L'écran affiche `Analyse.debut + t` en timecode `HH:MM:SS`. |
 | Hauteur | `z` de **0 (au sol) à 1** (hauteur maximale relative), pour les joueurs (sauts) et le ballon. La vue 2D en déduit la taille des points (CU-C21). |
 | Vitesses | km/h. |
@@ -88,6 +88,23 @@ Réponse 201 `Analyse` (`etat` = `en_attente` ou `en_cours`). Erreurs 413, 415, 
 
 ### Tracking
 
+#### Conversion des résultats de vision pour le POC foot
+
+La conversion relève de l’API. Le front reçoit les positions dans le repère du dessin et les temps dans celui de l’extrait, y compris pour les fenêtres suivantes.
+
+- **Terrain.** Lire `length` et `width` dans `metadata.pitch_dimensions_m`. Les lignes du terrain occupent 144 × 78 unités à partir de (8, 6). Renvoyer `metresParUnite = { x: length / 144, y: width / 78 }` (valeurs numériques). Pour chaque `position_m = [xm, ym]`, renvoyer `[8 + xm * 144 / length, 6 + ym * 78 / width, 0]`. Sur 105 × 68 m, les coins opposés donnent (8, 6) et (152, 84), le centre (80, 45). La vision ne mesure pas la hauteur. Le zéro de `z` est une convention d’affichage.
+- **Temps.** Pour les images de `construire_resultat` et les événements de `analyser`, calculer `t = timestamp_s - Analyse.debut` avant le découpage en fenêtres. Si le début de l’extrait est inconnu, prendre le premier `frames[].timestamp_s` comme origine commune. Un événement à 124,5 s dans un extrait démarrant à 120 s est à 4,5 s. Les horodatages des images et des événements ont des précisions différentes. À `frame_index` identique, privilégier le temps de l’image.
+- **Participants.** Associer `players[].id` aux objets `player` par identifiant, avec `home → a` et `away → b`. Pour le POC, ignorer les objets `referee`. Utiliser `players[].shirt_number` pour `numero` ou `null` si inconnu. Ne pas déduire le numéro de l’identifiant. La confiance affichée est le pourcentage d’images où le joueur est présent, distinct du score de détection `confidence`.
+- **Absences.** Garder un emplacement fixe par joueur même si l’ordre des objets change. Une position fournie par la vision, y compris à l’état `interpolated`, est exploitable. Sans objet ou sans position, renvoyer `null` à cet emplacement. Appliquer la même règle à l’objet `ball`. Lors du rééchantillonnage et de la lecture, conserver les valeurs aux instants exacts et interpoler uniquement entre deux positions présentes. Une absence coupe la traînée.
+
+Exemple pour l’ordre `["player_7", "player_12"]` avec le premier joueur absent et le second au centre du terrain.
+
+```json
+{ "t": 4.5, "joueurs": [null, [80, 45, 0]], "ballon": null }
+```
+
+#### Routes de lecture
+
 **`GET /analyses/{id}/participants`** : équipes (nom, abréviation) et joueurs suivis (identifiant affiché, numéro, nom, poste, équipe, part du temps suivi), plus `metresParUnite`. Type `Participants`.
 
 **`GET /analyses/{id}/evenements`** : type `JournalEvenements` : les types d'événements du sport avec leur nombre (filtres du fil rouge), les événements triés par temps, et `tableauInitial`. Chaque `Evenement` porte `score` (texte court affiché dans le fil, ou null) et `tableau` (tableau d'affichage après l'événement, ou null s'il ne change pas). L'écran déduit le tableau et le score à un instant avec `tableauA()` et `scoreA()` de `src/lib/tracking.ts`.
@@ -96,7 +113,7 @@ Réponse 201 `Analyse` (`etat` = `en_attente` ou `en_cours`). Erreurs 413, 415, 
 
 - Paramètres : `0 ≤ debut < fin`, `fin - debut ≤ 60` s, `debut` inférieur à la durée de l'extrait ; `fin` est ramenée à la durée de l'extrait. 422 sinon.
 - `frequence` : **10 images par seconde**. Images aux instants `debut + k / frequence`, la dernière exactement à `fin` (bornes incluses : deux segments contigus partagent une image, l'interpolation n'a pas de trou).
-- `joueurs` : ordre des identifiants ; chaque image donne `joueurs[j] = [x, y, z]` dans cet ordre, et `ballon = [x, y, z]`. Tableaux plutôt qu'objets pour alléger la réponse.
+- `joueurs` fixe l'ordre des identifiants. Chaque `joueurs[j]` et le champ `ballon` valent `[x, y, z]` ou `null`. La longueur du tableau reste constante.
 - Arrondis de la simulation : x et y à 0,01 unité (2 mm au basket, 7 mm au foot), z à 0,001.
 
 Choix de la fréquence et de la fenêtre :
@@ -183,7 +200,7 @@ Comportement :
 - **Analyses par défaut** : sans `?analyse=`, chaque sport ouvre son jeu de démonstration (`a1` basket, `a2` foot, `a4` volley, `a5` tennis).
 - **Extraits plus courts** : une analyse dont l'extrait n'a pas la durée du jeu de démo de son sport (`a3`, `a6`, `a7`, `a8`, analyses créées) y est ramenée par le facteur `durée de l'extrait / durée du jeu` ; toutes les réponses sont exprimées dans le repère de l'extrait.
 - **Créations** : `creerAnalyse` ajoute une analyse datée du jour, adossée au jeu de démo du sport choisi, conservée dans `sessionStorage` (`kinetix.analysesCreees`) ; sa progression avance d'une étape toutes les 2,2 s. `creerExport` ajoute un export (`kinetix.exportsCrees`), prêt au bout de 2,4 s.
-- **Fidélité** : `src/api/simulation/jeux.test.ts` et `src/api/api.test.ts` vérifient que scores, statistiques, événements, positions, cartes de chaleur, trajectoires et valeurs propres aux joueurs sont identiques à la maquette.
+- **Fidélité** : `src/api/simulation/jeux.test.ts` et `src/api/api.test.ts` comparent les données à la maquette. Les points des trajectoires sont inchangés. Au foot, la distance de la trajectoire utilise désormais les deux échelles au lieu de la seule échelle horizontale. Les autres simulations conservent leur échelle sur les deux axes.
 
 ## Brancher le backend
 

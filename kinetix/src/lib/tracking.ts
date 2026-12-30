@@ -2,7 +2,11 @@
    recherche dans une liste triée par temps, tableau d'affichage et score à
    un instant, interpolation des positions échantillonnées. */
 
-import type { Evenement, Point3D, SegmentTracking } from "../api/types";
+import type {
+  Evenement,
+  PositionTracking,
+  SegmentTracking,
+} from "../api/types";
 
 /** Durée d'une fenêtre de tracking demandée à l'API, en secondes. */
 export const DUREE_SEGMENT_TRACKING = 30;
@@ -72,11 +76,18 @@ export function fenetreTracking(
 export interface PositionsInterpolees {
   t: number;
   /** Position [x, y, z] par identifiant de joueur. */
-  joueurs: Record<string, Point3D>;
-  ballon: Point3D;
+  joueurs: Record<string, PositionTracking>;
+  ballon: PositionTracking;
 }
 
-function melange(a: Point3D, b: Point3D, k: number): Point3D {
+function melange(
+  a: PositionTracking,
+  b: PositionTracking,
+  k: number,
+): PositionTracking {
+  // Une mesure exacte reste visible même si l'image suivante est incomplète.
+  if (k === 0) return a;
+  if (!a || !b) return null;
   return [
     a[0] + (b[0] - a[0]) * k,
     a[1] + (b[1] - a[1]) * k,
@@ -102,7 +113,7 @@ export function interpolerSegment(
   const a = images[i];
   const b = images[Math.min(i + 1, images.length - 1)];
   const k = b.t > a.t ? (tt - a.t) / (b.t - a.t) : 0;
-  const joueurs: Record<string, Point3D> = {};
+  const joueurs: PositionsInterpolees["joueurs"] = {};
   segment.joueurs.forEach((id, j) => {
     joueurs[id] = melange(a.joueurs[j], b.joueurs[j], k);
   });

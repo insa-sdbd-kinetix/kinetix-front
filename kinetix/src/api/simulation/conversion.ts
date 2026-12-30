@@ -639,7 +639,10 @@ export function trajectoireSimulee(
   let prev: readonly [number, number] | null = null;
   for (let t = debut; t <= fin + 0.001; t += 0.2) {
     const pos = position(c.ds, p, t / c.echelle);
-    if (prev) dist += Math.hypot(pos[0] - prev[0], pos[1] - prev[1]);
+    if (prev) {
+      const { x, y } = c.ds.mPerUnit;
+      dist += Math.hypot((pos[0] - prev[0]) * x, (pos[1] - prev[1]) * y);
+    }
     points.push(pos);
     prev = pos;
   }
@@ -649,6 +652,6 @@ export function trajectoireSimulee(
     debut,
     fin,
     points,
-    distanceM: dist * c.ds.mPerUnit,
+    distanceM: dist,
   };
 }

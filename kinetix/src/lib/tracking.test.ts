@@ -69,10 +69,31 @@ describe("interpolerSegment", () => {
   });
   it("interpole linéairement entre deux images", () => {
     const p = interpolerSegment(segment, 10.05);
-    expect(p?.joueurs.J1[0]).toBeCloseTo(5, 9);
-    expect(p?.joueurs.J1[1]).toBeCloseTo(10, 9);
-    expect(p?.joueurs.J1[2]).toBeCloseTo(0.25, 9);
-    expect(p?.ballon[2]).toBeCloseTo(0.2, 9);
+    expect(p?.joueurs.J1?.[0]).toBeCloseTo(5, 9);
+    expect(p?.joueurs.J1?.[1]).toBeCloseTo(10, 9);
+    expect(p?.joueurs.J1?.[2]).toBeCloseTo(0.25, 9);
+    expect(p?.ballon?.[2]).toBeCloseTo(0.2, 9);
+  });
+  it("conserve les mesures exactes et ne relie pas deux détections séparées", () => {
+    const incomplet: SegmentTracking = {
+      ...segment,
+      images: [
+        segment.images[0],
+        { t: 10.1, joueurs: [null, [90, 40, 0]], ballon: null },
+        segment.images[2],
+      ],
+    };
+    for (const t of [10.05, 10.1, 10.15]) {
+      const p = interpolerSegment(incomplet, t);
+      expect(p?.joueurs.J1).toBeNull();
+      expect(p?.ballon).toBeNull();
+      expect(p?.joueurs.J2?.[0]).toBeCloseTo(100 - (t - 10) * 100);
+    }
+    for (const t of [10, 10.2]) {
+      expect(interpolerSegment(incomplet, t)).toEqual(
+        interpolerSegment(segment, t),
+      );
+    }
   });
   it("ramène un instant hors du segment à ses bornes", () => {
     expect(interpolerSegment(segment, 3)?.joueurs.J1).toEqual([0, 0, 0]);
@@ -110,10 +131,10 @@ describe("interpolerTracking", () => {
   };
   it("choisit le segment qui couvre l'instant", () => {
     expect(
-      interpolerTracking([segment, precedent], 9.9)?.joueurs.J1[0],
+      interpolerTracking([segment, precedent], 9.9)?.joueurs.J1?.[0],
     ).toBeCloseTo(-10, 9);
     expect(
-      interpolerTracking([precedent, segment], 10.1)?.joueurs.J1[0],
+      interpolerTracking([precedent, segment], 10.1)?.joueurs.J1?.[0],
     ).toBeCloseTo(10, 9);
   });
   it("renvoie null si aucun segment ne couvre l'instant", () => {

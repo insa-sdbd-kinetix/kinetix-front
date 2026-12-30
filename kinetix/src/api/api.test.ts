@@ -184,10 +184,12 @@ describe.each(ORDRE_SPORTS)("données de l'analyse par défaut (%s)", (sport) =>
     const image = segment.images[43];
     expect(image.t).toBe(754.3);
     image.joueurs.forEach((p, j) => {
+      if (!p) throw new Error("Joueur simulé manquant");
       expect(Math.abs(p[0] - instant.joueurs[j][0])).toBeLessThan(0.0051);
       expect(Math.abs(p[1] - instant.joueurs[j][1])).toBeLessThan(0.0051);
       expect(Math.abs(p[2] - instant.joueurs[j][2])).toBeLessThan(0.00051);
     });
+    if (!image.ballon) throw new Error("Ballon simulé manquant");
     expect(Math.abs(image.ballon[0] - instant.ballon[0])).toBeLessThan(0.0051);
     expect(Math.abs(image.ballon[2] - instant.ballon[2])).toBeLessThan(0.00051);
   });
@@ -219,7 +221,20 @@ describe.each(ORDRE_SPORTS)("données de l'analyse par défaut (%s)", (sport) =>
       ref.trajectoire.fin,
     );
     expect(tr.points).toHaveLength(ref.trajectoire.nombrePoints);
-    expect(r9(tr.distanceM)).toBe(ref.trajectoire.distanceM);
+    if (sport === "foot") {
+      const { metresParUnite } = await lireParticipants(id);
+      expect(metresParUnite).toEqual({ x: 105 / 144, y: 68 / 78 });
+      // La maquette utilisait l'échelle horizontale sur les deux axes.
+      let metres = 0;
+      for (let i = 1; i < tr.points.length; i++) {
+        const [x, y] = tr.points[i];
+        const [x0, y0] = tr.points[i - 1];
+        metres += Math.hypot(((x - x0) * 105) / 144, ((y - y0) * 68) / 78);
+      }
+      expect(tr.distanceM).toBeCloseTo(metres, 9);
+    } else {
+      expect(r9(tr.distanceM)).toBe(ref.trajectoire.distanceM);
+    }
     expect(tr.points[0].map(r9)).toEqual(ref.trajectoire.premier);
     expect(tr.points[tr.points.length - 1].map(r9)).toEqual(
       ref.trajectoire.dernier,
@@ -391,7 +406,7 @@ describe("analyse dont l'extrait est plus court que le jeu de démo", () => {
     const segment = await lireSegmentTracking("a3", 300, 310);
     const p = ds.players[0];
     const attendu = position(ds, p, 300 / echelle);
-    expect(segment.images[0].joueurs[0][0]).toBeCloseTo(attendu[0], 2);
+    expect(segment.images[0].joueurs[0]?.[0]).toBeCloseTo(attendu[0], 2);
     await expect(lireSegmentTracking("a3", 1200, 1210)).rejects.toMatchObject({
       statut: 422,
     });

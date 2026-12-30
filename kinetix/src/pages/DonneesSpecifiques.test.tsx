@@ -166,8 +166,18 @@ async function attendreRendu() {
 }
 
 /** Écarts corrigés par rapport à la maquette, appliqués à la référence. */
-function corrigerReference(sport: Sport, ref: unknown) {
+function corrigerReference(sport: Sport, joueurId: string, ref: unknown) {
   const c = structuredClone(ref) as ReturnType<typeof extraire>;
+  if (sport === "foot") {
+    // Distances recalculées sur les tracés de référence avec 68/78 sur l'axe y.
+    const metres: Record<string, number> = { J22: 26, J3: 36 };
+    if (c.trajectoire.info && joueurId in metres) {
+      c.trajectoire.info = c.trajectoire.info.replace(
+        /\d+ m parcourus/,
+        `${metres[joueurId]} m parcourus`,
+      );
+    }
+  }
   if (sport === "tennis") {
     // corrigé par rapport à la maquette : « avec la balle » au tennis
     const kpi = c.kpis.find((k) => k[0] === "Frappes de balle")!;
@@ -205,7 +215,7 @@ describe.each(CAS)("sport %s, joueur %s", (sport, joueurId) => {
     await attendreRendu();
     expect(document.title).toBe("Données spécifiques · Kinetix");
     expect(screen.getByLabelText("Sport (démo)")).toHaveValue(sport);
-    expect(extraire(analyse.id)).toEqual(corrigerReference(sport, ref));
+    expect(extraire(analyse.id)).toEqual(corrigerReference(sport, joueurId, ref));
   });
 });
 

@@ -115,7 +115,7 @@ export interface JeuBase {
   jumps: Record<string, Array<{ t: number }>>;
   eventTypes: TypeEvenementDemo[];
   board0: string;
-  mPerUnit: number;
+  mPerUnit: { x: number; y: number };
   scoreEvents: EvenementDemo[];
   phys: Record<string, PhysDemo>;
 }
@@ -167,11 +167,11 @@ const MOTION: Record<Sport, Mouvement> = {
 };
 
 /** Mètres par unité de la vue de dessus (160 x 90). */
-const M_PER_UNIT: Record<Sport, number> = {
-  basket: 28 / 144,
-  foot: 105 / 144,
-  volley: 18 / 96,
-  tennis: 23.77 / 124,
+const M_PER_UNIT: Record<Sport, { x: number; y: number }> = {
+  basket: { x: 28 / 144, y: 28 / 144 },
+  foot: { x: 105 / 144, y: 68 / 78 },
+  volley: { x: 18 / 96, y: 18 / 96 },
+  tennis: { x: 23.77 / 124, y: 23.77 / 124 },
 };
 
 type Intervalle = readonly [number, number];
