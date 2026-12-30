@@ -6,13 +6,13 @@
    directement dans le DOM, sans rendu React. */
 
 import { memo, useImperativeHandle, useRef, type Ref } from "react";
-import type { Equipe } from "../../api/types";
+import type { Evenement } from "../../api/types";
 import { formatTimecode } from "../../lib/timecode";
 import styles from "./Tracking.module.css";
 
 export interface Repere {
   t: number;
-  equipe: Equipe;
+  equipe: Evenement["equipe"];
   majeur: boolean;
   /** Infobulle : « 00:12:34 · Panier à 3 points de… ». */
   titre: string;
@@ -156,7 +156,7 @@ export const BarreLecture = memo(function BarreLecture({
               aria-hidden="true"
               className={[
                 styles["timeline-marker"],
-                styles[`is-${r.equipe}`],
+                r.equipe && styles[`is-${r.equipe}`],
                 r.majeur && styles["is-major"],
               ]
                 .filter(Boolean)
