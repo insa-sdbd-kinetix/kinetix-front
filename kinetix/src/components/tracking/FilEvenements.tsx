@@ -113,7 +113,7 @@ export const FilEvenements = memo(function FilEvenements({
                 </span>
                 <span className={styles["feed-body"]}>
                   <span className={styles["feed-label"]}>
-                    <span className={`team-dot is-${e.equipe}`} />
+                    {e.equipe && <span className={`team-dot is-${e.equipe}`} />}
                     {e.libelle}
                   </span>
                   {e.score && (

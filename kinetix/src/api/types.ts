@@ -126,8 +126,10 @@ export interface Evenement {
   /** Code affiché (« 3 PTS », « ACE »…). */
   code: string;
   libelle: string;
-  equipe: Equipe;
-  joueurId: string;
+  /** null si l'événement n'est attribué à aucune équipe. */
+  equipe: Equipe | null;
+  /** null si aucun joueur n'est identifié, même si l'équipe est connue. */
+  joueurId: string | null;
   /** Vrai si l'événement change le score affiché. */
   majeur: boolean;
   /** Score après l'événement, texte court (« 9 – 10 », « Set 2 · 4-3 »), ou null. */

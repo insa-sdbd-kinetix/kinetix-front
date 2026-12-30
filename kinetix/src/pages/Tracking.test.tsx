@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
+import * as tracking from "../api/tracking";
 import { lireEvenements, lireParticipants } from "../api/tracking";
 import { formatTimecode } from "../lib/timecode";
 import { dernierIndiceAvant } from "../lib/tracking";
@@ -10,6 +11,7 @@ import { Tracking } from "./Tracking";
 const CLE_SIMULER_ERREUR = "kinetix.simulerErreur";
 
 afterEach(() => {
+  vi.restoreAllMocks();
   localStorage.removeItem(CLE_SIMULER_ERREUR);
 });
 
@@ -75,6 +77,40 @@ it("affiche l'analyse, ses joueurs, le fil rouge et le score au départ", async 
   expect(
     document.querySelector(`[data-cle="point-${participants.joueurs[0].id}"]`),
   ).toHaveAttribute("cy");
+});
+
+it.each([
+  { cas: "joueur", equipe: "a" as const, joueurId: null },
+  { cas: "équipe", equipe: null, joueurId: "J1" },
+])("conserve un événement sans $cas dans le fil et la barre", async ({ equipe, joueurId }) => {
+  const journal = await lireEvenements("a2");
+  const action = {
+    ...journal.evenements[0],
+    t: 12,
+    libelle: "Tir cadré",
+    majeur: true,
+    equipe,
+    joueurId,
+  };
+  vi.spyOn(tracking, "lireEvenements").mockResolvedValue({
+    ...journal,
+    evenements: [action],
+  });
+  rendre("/tracking?analyse=a2&t=0");
+  const fil = await screen.findByRole("list", { name: "Événements clés" });
+  const bouton = within(fil).getByRole("button", { name: /Tir cadré/ });
+  const pastille = bouton.querySelector(".team-dot");
+  const repere = parId("timeline-markers")?.querySelector("button");
+  expect(repere).toHaveAttribute("data-t", "12.00");
+  expect(repere?.title).toContain("Tir cadré");
+  if (equipe) {
+    expect(pastille).toHaveClass("is-a");
+  } else {
+    expect(pastille).toBeNull();
+    expect(repere?.className).not.toMatch(/is-(a|b|null)\b/);
+  }
+  fireEvent.click(bouton);
+  expect(bouton).toHaveAttribute("aria-current", "time");
 });
 
 it("se positionne sur un événement : score, événement en cours, temps et URL", async () => {
