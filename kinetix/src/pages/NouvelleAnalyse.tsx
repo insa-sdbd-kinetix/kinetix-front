@@ -3,7 +3,7 @@
    Écarts volontaires : l'analyse est créée par useCreerAnalyse() et sa
    progression suivie par useProgression() (l'animation de tir tourne en boucle
    tant que l'analyse est en cours, la barre suit l'API) ; « Voir le tracking »
-   mène à /tracking?analyse=<id> ; erreurs de création et de suivi affichées. */
+   mène à /tracking?demo=1&analyse=<id> ; erreurs de création et de suivi affichées. */
 
 import {
   useEffect,
@@ -910,8 +910,8 @@ function EtapeProgression({
             id="see-tracking"
             to={
               analyse
-                ? `/tracking?analyse=${encodeURIComponent(analyse.id)}`
-                : "/tracking"
+                ? `/tracking?demo=1&analyse=${encodeURIComponent(analyse.id)}`
+                : "/tracking?demo=1"
             }
           >
             Voir le tracking

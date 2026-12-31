@@ -4,7 +4,7 @@
    par défaut du sport ?sport=, basket par défaut) et lue par l'API ; le
    sélecteur « Sport (démo) » retire ?analyse= et pose ?sport= ; extrait réel
    de l'analyse (et non toujours 00:00:00 → durée) ; liens vers
-   /tracking?analyse=<id>&t=<t> ; états de chargement et d'erreur.
+   /tracking?demo=1&analyse=<id>&t=<t> ; états de chargement et d'erreur.
    Les blocs sont dans src/components/donnees/generales/. */
 
 import { Link, useSearchParams } from "react-router";
@@ -101,8 +101,8 @@ export function DonneesGenerales() {
 
   const idLien = id ?? analyseId;
   const lienTracking = idLien
-    ? `/tracking?analyse=${encodeURIComponent(idLien)}`
-    : `/tracking?sport=${sport}`;
+    ? `/tracking?demo=1&analyse=${encodeURIComponent(idLien)}`
+    : `/tracking?demo=1&sport=${sport}`;
 
   let contenu;
   if (analyse.isError) {

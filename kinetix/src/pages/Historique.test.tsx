@@ -1,7 +1,12 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { rendreAvecFournisseurs } from "../test/rendu";
 import { Historique } from "./Historique";
+
+vi.mock("../api/analyses", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../api/analyses")>()),
+  listerAnalyses: (await import("../api/simulation/lecture")).listerAnalyses,
+}));
 
 /** Clé de forçage d'erreur de la simulation (voir src/api/client.ts). */
 const CLE_SIMULER_ERREUR = "kinetix.simulerErreur";

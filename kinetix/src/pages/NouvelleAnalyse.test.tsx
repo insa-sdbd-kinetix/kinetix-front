@@ -142,7 +142,7 @@ it("parcours avec la vidéo de démonstration jusqu'au lien vers le tracking", a
     "« Match U17 vs lyon » est prête : joueurs et ballon suivis sur 00:20:00 de vidéo.",
   );
   const lien = screen.getByRole("link", { name: "Voir le tracking" });
-  expect(lien).toHaveAttribute("href", "/tracking?analyse=a9");
+  expect(lien).toHaveAttribute("href", "/tracking?demo=1&analyse=a9");
   await waitFor(() => expect(lien).toHaveFocus());
 });
 

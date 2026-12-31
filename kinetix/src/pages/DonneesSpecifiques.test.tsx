@@ -8,7 +8,7 @@
 
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { lireAnalyseParDefaut } from "../api/analyses";
+import { lireAnalyseParDefaut } from "../api/simulation/lecture";
 import styles from "../components/donnees/specifiques/DonneesSpecifiques.module.css";
 import type { Sport } from "../lib/sports";
 import { rendreAvecFournisseurs } from "../test/rendu";

@@ -87,12 +87,14 @@ type Onglet = "feed" | "players";
 const ONGLETS: readonly Onglet[] = ["feed", "players"];
 
 interface LecteurTrackingProps {
+  demo: boolean;
   analyse: Analyse;
   participants: Participants;
   journal: JournalEvenements;
 }
 
 export function LecteurTracking({
+  demo,
   analyse,
   participants,
   journal,
@@ -107,11 +109,13 @@ export function LecteurTracking({
 
   const [parametreT, ecrireT] = useParametreUrl("t");
   /* Le paramètre `t` n'est lu qu'au montage, comme au chargement de la page. */
-  const [tempsInitial] = useState(() => tempsDepart(parametreT, duree));
+  const [tempsInitial] = useState(() =>
+    tempsDepart(parametreT ?? (demo ? null : "0"), duree),
+  );
   const tempsRef = useRef(tempsInitial);
 
   /* ---- État rare ---------------------------------------------------------- */
-  const [mode, setMode] = useState<ModeAffichage>("video");
+  const [mode, setMode] = useState<ModeAffichage>(demo ? "video" : "simple");
   const [selection, setSelection] = useState<string | null>(null);
   const [onglet, setOnglet] = useState<Onglet>("feed");
   const [typesActifs, setTypesActifs] = useState<ReadonlySet<string>>(
@@ -355,7 +359,9 @@ export function LecteurTracking({
               </span>
             </span>
             <span id="analysis-count">
-              {joueurs.length} joueurs suivis + ballon
+              {demo
+                ? `${joueurs.length} joueurs suivis + ballon`
+                : `${joueurs.length} pistes de joueurs`}
             </span>
             <span className={styles["live-score"]}>
               {/* Région annoncée : `tableau` ne change qu'avec le score
@@ -365,7 +371,8 @@ export function LecteurTracking({
                 aria-live="polite"
                 aria-atomic="true"
               >
-                Score à cet instant <strong id="live-score">{tableau}</strong>
+                {demo ? "Score à cet instant" : "Score de l’extrait"}{" "}
+                <strong id="live-score">{tableau}</strong>
               </span>
               <span id="score-tags">
                 <CuTags ids={["CU-C24 P1", "CU-C25 P1"]} />
@@ -375,22 +382,26 @@ export function LecteurTracking({
         </div>
         <div className="page-tools">
           <CuToggle />
-          <Link
-            className="btn btn-secondary"
-            id="link-general"
-            to={`/donnees-generales?analyse=${encodeURIComponent(analyse.id)}`}
-          >
-            Données générales
-          </Link>
-          <Link
-            className="btn btn-secondary"
-            to={`/export?analyse=${encodeURIComponent(analyse.id)}`}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
-            </svg>
-            Exporter
-          </Link>
+          {demo && (
+            <>
+              <Link
+                className="btn btn-secondary"
+                id="link-general"
+                to={`/donnees-generales?analyse=${encodeURIComponent(analyse.id)}`}
+              >
+                Données générales
+              </Link>
+              <Link
+                className="btn btn-secondary"
+                to={`/export?analyse=${encodeURIComponent(analyse.id)}`}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
+                </svg>
+                Exporter
+              </Link>
+            </>
+          )}
         </div>
       </header>
 
@@ -400,23 +411,35 @@ export function LecteurTracking({
           aria-label="Lecteur de tracking"
         >
           <div className="row-between">
-            <Segmented
-              id="mode"
-              aria-label="Mode d'affichage"
-              options={OPTIONS_MODE}
-              value={mode}
-              onChange={setMode}
-            />
-            <span className={`${styles["mode-hint"]} text-sm muted`}>
-              <span id="mode-hint">{infosMode.indication}</span>
-              <span id="mode-tags">
-                {infosMode.cu.length > 0 && <CuTags ids={infosMode.cu} />}
-              </span>
-            </span>
+            {demo ? (
+              <>
+                <Segmented
+                  id="mode"
+                  aria-label="Mode d'affichage"
+                  options={OPTIONS_MODE}
+                  value={mode}
+                  onChange={setMode}
+                />
+                <span className={`${styles["mode-hint"]} text-sm muted`}>
+                  <span id="mode-hint">{infosMode.indication}</span>
+                  <span id="mode-tags">
+                    {infosMode.cu.length > 0 && <CuTags ids={infosMode.cu} />}
+                  </span>
+                </span>
+              </>
+            ) : (
+              <>
+                <strong>Suivi 2D</strong>
+                <span className="text-sm muted">
+                  Les points disparaissent en l’absence de détection.
+                </span>
+              </>
+            )}
           </div>
 
           <SceneTracking
             ref={scene}
+            margeTerrain={!demo}
             sport={analyse.sport}
             joueurs={joueurs}
             mode={mode}

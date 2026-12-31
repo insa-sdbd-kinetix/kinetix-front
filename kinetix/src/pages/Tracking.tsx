@@ -1,7 +1,7 @@
 /* Tracking (archive/maquette/pages/tracking.html) : lecture de la
    représentation 2D d'une analyse.
    Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui,
-   analyse par défaut du sport ?sport=, basket par défaut) et lue par l'API ;
+   analyse par défaut du sport ?sport=, foot par défaut, basket en démo) et lue par l'API ;
    paramètres titre, debut, fin, date, nouveau supprimés ; positions lues
    par segments (useSegmentTracking) et interpolées ; états de chargement et
    d'erreur ; liens vers les autres écrans avec ?analyse=<id>.
@@ -18,14 +18,15 @@ import {
 import { EtatChargement } from "../components/EtatChargement";
 import { EtatErreur } from "../components/EtatErreur";
 import { LecteurTracking } from "../components/tracking/LecteurTracking";
-import { useParametreUrl } from "../lib/parametresUrl";
+import { useModeDemo, useParametreUrl } from "../lib/parametresUrl";
 import { estSport } from "../lib/sports";
 import { useTitrePage } from "../lib/useTitrePage";
 
 export function Tracking() {
   const [analyseId] = useParametreUrl("analyse");
   const [sportUrl] = useParametreUrl("sport");
-  const sport = estSport(sportUrl) ? sportUrl : "basket";
+  const demo = useModeDemo();
+  const sport = estSport(sportUrl) ? sportUrl : demo ? "basket" : "foot";
 
   const analyse = useAnalyseOuDefaut(analyseId, sport);
   const id = analyse.data?.id;
@@ -94,7 +95,8 @@ export function Tracking() {
 
   return (
     <LecteurTracking
-      key={`${analyse.data.id}-${cleLecteur}`}
+      demo={demo}
+      key={`${demo}-${analyse.data.id}-${cleLecteur}`}
       analyse={analyse.data}
       participants={participants.data}
       journal={journal.data}

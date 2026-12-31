@@ -9,8 +9,8 @@ it("pct arrondit la part et renvoie un tiret pour un total nul", () => {
 });
 
 it("urlTracking arrondit le temps et encode l'identifiant", () => {
-  expect(urlTracking("a1", 1865.6)).toBe("/tracking?analyse=a1&t=1866");
-  expect(urlTracking("a b", 0)).toBe("/tracking?analyse=a%20b&t=0");
+  expect(urlTracking("a1", 1865.6)).toBe("/tracking?demo=1&analyse=a1&t=1866");
+  expect(urlTracking("a b", 0)).toBe("/tracking?demo=1&analyse=a%20b&t=0");
 });
 
 it("largeurBarre ne renvoie jamais NaN (division par zéro)", () => {

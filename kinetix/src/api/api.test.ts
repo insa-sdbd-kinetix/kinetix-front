@@ -7,10 +7,7 @@ import { ORDRE_SPORTS } from "../lib/sports";
 import { formatTaille } from "../lib/format";
 import {
   creerAnalyse,
-  lireAnalyse,
-  lireAnalyseParDefaut,
   lireProgression,
-  listerAnalyses,
 } from "./analyses";
 import { CLE_SIMULER_ERREUR, ErreurApi } from "./client";
 import { creerExport, lireExport, listerExports } from "./exports";
@@ -20,10 +17,13 @@ import {
   lireTrajectoire,
 } from "./statistiques";
 import {
+  lireAnalyse,
+  lireAnalyseParDefaut,
+  listerAnalyses,
   lireEvenements,
   lireParticipants,
   lireSegmentTracking,
-} from "./tracking";
+} from "./simulation/lecture";
 import { jeuDemo } from "./simulation/jeux";
 import { position } from "./simulation/modele";
 import reference from "./simulation/reference-maquette.json";

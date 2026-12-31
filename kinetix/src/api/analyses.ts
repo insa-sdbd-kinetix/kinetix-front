@@ -1,47 +1,30 @@
-/* Analyses : liste, lecture, création (envoi de la vidéo), progression.
-   Chaque fonction renvoie des données simulées ; l'appel réel est en
-   commentaire « BACKEND » (voir docs/api.md, « Brancher le backend »). */
-
-import { simuler } from "./client";
-// BACKEND : décommenter avec requete<T>() dans client.ts.
-// import { ErreurApi, requete } from "./client";
+/* Lecture depuis l'API, création et progression en démonstration. */
+import { ErreurApi, requete, simuler } from "./client";
 import {
-  analyseParDefautSimulee,
-  analyseSimulee,
-  analysesSimulees,
   creerAnalyseSimulee,
   progressionSimulee,
 } from "./simulation/catalogue";
 import type { Analyse, DemandeAnalyse, Progression, Sport } from "./types";
 
-/** Toutes les analyses, les plus récentes d'abord. */
-export async function listerAnalyses(): Promise<Analyse[]> {
-  // BACKEND : remplacer le bloc simulé par l'appel réel une fois le service prêt.
-  // GET /analyses → 200 Analyse[] (triées par date décroissante).
-  // return requete<Analyse[]>("/analyses");
-  return simuler(() => analysesSimulees(), "listerAnalyses");
+export function listerAnalyses(): Promise<Analyse[]> {
+  return requete("/analyses");
 }
 
-/** Une analyse ; rejette avec ErreurApi 404 si l'identifiant est inconnu. */
-export async function lireAnalyse(id: string): Promise<Analyse> {
-  // BACKEND : remplacer le bloc simulé par l'appel réel une fois le service prêt.
-  // GET /analyses/{id} → 200 Analyse ; 404 si inconnue.
-  // return requete<Analyse>(`/analyses/${encodeURIComponent(id)}`);
-  return simuler(() => analyseSimulee(id), "lireAnalyse");
+export function lireAnalyse(id: string): Promise<Analyse> {
+  return requete(`/analyses/${encodeURIComponent(id)}`);
 }
 
-/**
- * Analyse ouverte quand l'URL ne précise pas `?analyse=` : en simulation, le
- * jeu de démonstration du sport (comme la maquette).
- */
 export async function lireAnalyseParDefaut(sport: Sport): Promise<Analyse> {
-  // BACKEND : remplacer le bloc simulé par l'appel réel une fois le service prêt.
-  // Règle à confirmer (docs/api.md, « Questions ouvertes ») : l'analyse terminée la plus récente du sport.
-  // GET /analyses?sport={sport}&etat=terminee&limite=1 → 200 Analyse[] (0 ou 1 élément).
-  // const [analyse] = await requete<Analyse[]>("/analyses", { parametres: { sport, etat: "terminee", limite: 1 } });
-  // if (!analyse) throw new ErreurApi(404, "Aucune analyse pour ce sport.", "analyse_introuvable");
-  // return analyse;
-  return simuler(() => analyseParDefautSimulee(sport), "lireAnalyseParDefaut");
+  const [analyse] = await requete<Analyse[]>("/analyses", {
+    parametres: { sport, etat: "terminee", limite: 1 },
+  });
+  if (!analyse)
+    throw new ErreurApi(
+      404,
+      "Aucune analyse pour ce sport.",
+      "analyse_introuvable",
+    );
+  return analyse;
 }
 
 /**
