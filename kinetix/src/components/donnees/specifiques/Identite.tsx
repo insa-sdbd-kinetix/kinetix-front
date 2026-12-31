@@ -8,10 +8,12 @@ import type {
   StatistiquesJoueur,
 } from "../../../api/types";
 import { CuTags } from "../../CuTags";
-import { fr } from "../../../lib/format";
+import { mesure } from "../../../lib/format";
+import { useModeDemo } from "../../../lib/parametresUrl";
 import { formatTimecode } from "../../../lib/timecode";
 import { Kpi } from "../Kpi";
 import { LienTracking } from "../LienTracking";
+import { Mesure } from "../Mesure";
 import styles from "./DonneesSpecifiques.module.css";
 
 export function Identite({
@@ -23,15 +25,18 @@ export function Identite({
 }) {
   return (
     <section className={`card ${styles.identity}`}>
-      <span
-        className={
-          joueur.equipe === "b"
-            ? `${styles["identity-num"]} ${styles["is-b"]}`
-            : styles["identity-num"]
-        }
-      >
-        {joueur.id}
-      </span>
+      {/* Joueur non identifié : son nom est déjà son identifiant. */}
+      {joueur.nom !== joueur.id && (
+        <span
+          className={
+            joueur.equipe === "b"
+              ? `${styles["identity-num"]} ${styles["is-b"]}`
+              : styles["identity-num"]
+          }
+        >
+          {joueur.id}
+        </span>
+      )}
       <div className="stack-sm">
         <h2>{joueur.nom}</h2>
         <p className="row text-sm muted">
@@ -54,46 +59,39 @@ export function IndicateursJoueur({
   analyse: Analyse;
   stats: StatistiquesJoueur;
 }) {
+  const demo = useModeDemo();
   const ph = stats.physique;
   return (
     <ul className="kpi-grid">
       <Kpi
         libelle="Distance parcourue"
-        valeur={
-          <>
-            {fr(ph.distanceKm, 1)} <small>km</small>
-          </>
-        }
+        valeur={<Mesure valeur={ph.distanceKm} unite="km" />}
         sousTitre={"sur " + formatTimecode(analyse.duree)}
         cu={["CU-C14 P2"]}
       />
       <Kpi
         libelle="Vitesse moyenne"
-        valeur={
-          <>
-            {fr(ph.vitesseMoyenneKmh, 1)} <small>km/h</small>
-          </>
-        }
-        sousTitre="en mouvement"
+        valeur={<Mesure valeur={ph.vitesseMoyenneKmh} unite="km/h" />}
+        sousTitre={demo ? "en mouvement" : "sur le temps suivi"}
         cu={["CU-C15 P2"]}
       />
       <Kpi
         libelle="Vitesse maximale"
-        valeur={
-          <>
-            {fr(ph.vitesseMaxKmh, 1)} <small>km/h</small>
-          </>
-        }
+        valeur={<Mesure valeur={ph.vitesseMaxKmh} unite="km/h" />}
         sousTitre={
           <>
             {"atteinte à "}
-            <LienTracking
-              analyseId={analyse.id}
-              t={ph.vitesseMaxT}
-              className="link mono"
-            >
-              {formatTimecode(ph.vitesseMaxT)}
-            </LienTracking>
+            {ph.vitesseMaxT === null ? (
+              "–"
+            ) : (
+              <LienTracking
+                analyseId={analyse.id}
+                t={ph.vitesseMaxT}
+                className="link mono"
+              >
+                {formatTimecode(ph.vitesseMaxT)}
+              </LienTracking>
+            )}
           </>
         }
         cu={["CU-C15 P2"]}
@@ -102,7 +100,7 @@ export function IndicateursJoueur({
         libelle={
           analyse.sport === "tennis" ? "Frappes de balle" : "Touches de balle"
         }
-        valeur={String(stats.touches)}
+        valeur={mesure(stats.touches)}
         sousTitre={
           /* Corrigé par rapport à la maquette (« ballon » au tennis). */
           analyse.sport === "tennis"
@@ -113,8 +111,8 @@ export function IndicateursJoueur({
       />
       <Kpi
         libelle="Changements de direction brusques"
-        valeur={String(ph.changementsDirection)}
-        sousTitre={ph.changementsDirectionRapides + " à plus de 15 km/h"}
+        valeur={mesure(ph.changementsDirection)}
+        sousTitre={mesure(ph.changementsDirectionRapides) + " à plus de 15 km/h"}
         cu={["CU-C16 P3"]}
       />
     </ul>

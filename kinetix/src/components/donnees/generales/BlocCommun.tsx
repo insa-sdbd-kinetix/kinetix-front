@@ -8,11 +8,13 @@ import type {
   Statistiques,
 } from "../../../api/types";
 import { resumeParticipants } from "../../../lib/donnees";
-import { fr } from "../../../lib/format";
+import { mesure } from "../../../lib/format";
+import { useModeDemo } from "../../../lib/parametresUrl";
 import { formatTimecode } from "../../../lib/timecode";
 import { BarresHorizontales } from "../BarresHorizontales";
 import { Kpi } from "../Kpi";
 import { LienTracking } from "../LienTracking";
+import { Mesure } from "../Mesure";
 import { Panneau } from "../Panneau";
 import { Tableau } from "../Tableau";
 import { NomEquipe } from "./Equipes";
@@ -27,28 +29,32 @@ interface BlocCommunProps {
 }
 
 export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
+  const demo = useModeDemo();
   const { equipes, joueurs } = participants;
   const { score, physique } = stats;
   const maj = score.derniereMiseAJour;
-  const plusRapide = joueurs.find((p) => p.id === physique.plusRapide.joueurId);
+  const rapide = physique.plusRapide;
+  const nomRapide = joueurs.find((p) => p.id === rapide?.joueurId)?.nom ?? "";
   const maxTypes = Math.max(...stats.typesEvenements.map((t) => t.nombre));
   const tennis = stats.sport === "tennis";
 
   return (
     <>
-      <Panneau titre="Score" cu={["CU-C24 P1", "CU-C25 P1"]}>
+      <Panneau titre={demo ? "Score" : "Score de l’extrait"} cu={["CU-C24 P1", "CU-C25 P1"]}>
         <div className={styles["match-score"]}>
           <div className={styles["match-team"]}>
             <span className="team-dot is-a"></span>
             {equipes.a.nom}
           </div>
-          <div className={styles["score-big"]}>{score.texte}</div>
+          <div className={styles["score-big"]}>{score.texte ?? "–"}</div>
           <div className={`${styles["match-team"]} ${styles["is-right"]}`}>
             {equipes.b.nom}
             <span className="team-dot is-b"></span>
           </div>
         </div>
-        <p className={styles["score-detail"]}>{score.detail}</p>
+        {score.detail !== null && (
+          <p className={styles["score-detail"]}>{score.detail}</p>
+        )}
         {maj && (
           <p className={styles["live-note"]}>
             {
@@ -70,7 +76,8 @@ export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
           libelle="Joueurs détectés"
           valeur={String(joueurs.length)}
           sousTitre={
-            resumeParticipants(joueurs) + " + ballon, identifiés J1, J2…"
+            resumeParticipants(joueurs) +
+            (demo ? " + ballon, identifiés J1, J2…" : "")
           }
           cu={["CU-C04 P1"]}
         />
@@ -82,36 +89,37 @@ export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
         />
         <Kpi
           libelle="Distance totale"
-          valeur={
-            <>
-              {fr(physique.distanceTotaleKm, 1)} <small>km</small>
-            </>
-          }
+          valeur={<Mesure valeur={physique.distanceTotaleKm} unite="km" />}
           sousTitre="Tous les joueurs suivis"
           cu={["CU-C14 P2"]}
         />
         <Kpi
           libelle="Vitesse maximale"
-          valeur={
-            <>
-              {fr(physique.plusRapide.kmh, 1)} <small>km/h</small>
-            </>
+          valeur={<Mesure valeur={rapide?.kmh} unite="km/h" />}
+          sousTitre={
+            rapide &&
+            (nomRapide === rapide.joueurId
+              ? nomRapide
+              : `${rapide.joueurId} ${nomRapide}`)
           }
-          sousTitre={`${physique.plusRapide.joueurId} ${plusRapide?.nom ?? ""}`}
           cu={["CU-C15 P2"]}
         />
       </ul>
 
       <div className="grid-2">
         <Panneau titre="Événements détectés par type" cu={["CU-C18 P1"]}>
-          <BarresHorizontales
-            barres={stats.typesEvenements.map((t) => ({
-              libelle: t.libelle,
-              texte: String(t.nombre),
-              valeur: t.nombre,
-            }))}
-            max={maxTypes}
-          />
+          {stats.typesEvenements.length > 0 ? (
+            <BarresHorizontales
+              barres={stats.typesEvenements.map((t) => ({
+                libelle: t.libelle,
+                texte: String(t.nombre),
+                valeur: t.nombre,
+              }))}
+              max={maxTypes}
+            />
+          ) : (
+            <p className="muted">Aucun événement détecté.</p>
+          )}
           <p className={`chart-caption ${styles["espace-3"]}`}>
             <LienTracking analyseId={analyse.id} t={0}>
               Parcourir les événements dans le fil rouge du tracking
@@ -134,12 +142,10 @@ export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
               const ph = physique.equipes[tm];
               return [
                 <NomEquipe key="nom" equipe={tm} equipes={equipes} />,
-                fr(ph.distanceKm, 1) + " km",
-                fr(ph.vitesseMoyenneKmh, 1) + " km/h",
-                fr(ph.vitesseMax.kmh, 1) +
-                  " km/h (" +
-                  ph.vitesseMax.joueurId +
-                  ")",
+                mesure(ph.distanceKm, 1, "km"),
+                mesure(ph.vitesseMoyenneKmh, 1, "km/h"),
+                mesure(ph.vitesseMax?.kmh, 1, "km/h") +
+                  (ph.vitesseMax ? ` (${ph.vitesseMax.joueurId})` : ""),
               ];
             })}
           />

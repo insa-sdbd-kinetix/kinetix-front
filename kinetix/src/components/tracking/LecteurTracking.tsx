@@ -47,6 +47,7 @@ import {
 } from "../../lib/tracking";
 import { indiceOngletApresTouche } from "../../lib/onglets";
 import { useBoucleLecture } from "../../lib/useBoucleLecture";
+import { CreditSoccerTrack } from "../CreditSoccerTrack";
 import { CuTags } from "../CuTags";
 import { CuToggle } from "../CuToggle";
 import { EtatErreur } from "../EtatErreur";
@@ -382,25 +383,30 @@ export function LecteurTracking({
         </div>
         <div className="page-tools">
           <CuToggle />
-          {demo && (
-            <>
-              <Link
-                className="btn btn-secondary"
-                id="link-general"
-                to={`/donnees-generales?analyse=${encodeURIComponent(analyse.id)}`}
-              >
-                Données générales
-              </Link>
-              <Link
-                className="btn btn-secondary"
-                to={`/export?analyse=${encodeURIComponent(analyse.id)}`}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
-                </svg>
-                Exporter
-              </Link>
-            </>
+          <Link
+            className="btn btn-secondary"
+            id="link-general"
+            to={`/donnees-generales?${demo ? "demo=1&" : ""}analyse=${encodeURIComponent(analyse.id)}`}
+          >
+            Données générales
+          </Link>
+          {demo ? (
+            <Link
+              className="btn btn-secondary"
+              to={`/export?analyse=${encodeURIComponent(analyse.id)}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
+              </svg>
+              Exporter
+            </Link>
+          ) : (
+            <Link
+              className="btn btn-secondary"
+              to={`/donnees-specifiques?analyse=${encodeURIComponent(analyse.id)}`}
+            >
+              Données spécifiques
+            </Link>
           )}
         </div>
       </header>
@@ -603,22 +609,7 @@ export function LecteurTracking({
           </section>
         </div>
       </div>
-      {/* Tous les résultats foot réels viennent de SoccerTrack v2 : à lier à
-          l'analyse dès que l'API servira des matchs d'une autre source. */}
-      {!demo && analyse.sport === "foot" && (
-        <p className="muted text-sm">
-          Données issues de{" "}
-          <a href="https://atomscott.github.io/SoccerTrack-v2/">
-            SoccerTrack v2
-          </a>{" "}
-          (Scott et al., 2025), sous licence{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">
-            CC BY 4.0
-          </a>
-          , transformées par Kinetix : positions et événements calculés à
-          partir de la vidéo.
-        </p>
-      )}
+      {!demo && analyse.sport === "foot" && <CreditSoccerTrack />}
     </div>
   );
 }

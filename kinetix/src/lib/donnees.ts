@@ -8,10 +8,14 @@ export function pct(a: number, b: number): string {
 
 /**
  * Lien vers le tracking d'une analyse, positionné à `t` secondes (arrondi
- * comme dans la maquette : link() et trackingUrl()).
+ * comme dans la maquette : link() et trackingUrl()). `demo` : lecteur de démonstration.
  */
-export function urlTracking(analyseId: string, t: number): string {
-  return `/tracking?demo=1&analyse=${encodeURIComponent(analyseId)}&t=${Math.round(t)}`;
+export function urlTracking(
+  analyseId: string,
+  t: number,
+  demo: boolean,
+): string {
+  return `/tracking?${demo ? "demo=1&" : ""}analyse=${encodeURIComponent(analyseId)}&t=${Math.round(t)}`;
 }
 
 /**

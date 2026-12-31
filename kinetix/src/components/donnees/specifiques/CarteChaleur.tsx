@@ -51,8 +51,10 @@ export function PanneauCarteChaleur({
 }: {
   sport: string;
   joueur: Joueur;
-  carte: CarteChaleur;
+  carte: CarteChaleur | null;
 }) {
+  /* Aucune position comptée : pas de carte à montrer. */
+  if (!carte?.cellules.some((v) => v > 0)) return null;
   return (
     <Panneau titre="Carte de chaleur" cu={["CU-C13 P2"]}>
       <div className="map-block">

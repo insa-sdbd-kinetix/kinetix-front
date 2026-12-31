@@ -22,7 +22,7 @@ afterEach(() => {
 
 function rendre(url: string) {
   return rendreAvecFournisseurs(<DonneesGenerales />, {
-    url,
+    url: url + "&demo=1",
     chemin: "/donnees-generales",
   });
 }

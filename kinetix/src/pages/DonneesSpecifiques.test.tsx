@@ -24,7 +24,7 @@ afterEach(() => {
 
 function rendre(url: string) {
   return rendreAvecFournisseurs(<DonneesSpecifiques />, {
-    url,
+    url: url + "&demo=1",
     chemin: "/donnees-specifiques",
   });
 }

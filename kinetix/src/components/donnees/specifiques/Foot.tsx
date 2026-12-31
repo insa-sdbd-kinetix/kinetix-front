@@ -2,6 +2,7 @@
 
 import type { SpecifiqueFoot } from "../../../api/types";
 import { pct } from "../../../lib/donnees";
+import { mesure, pourcentage } from "../../../lib/format";
 import { ListeStats } from "../ListeStats";
 import { Panneau } from "../Panneau";
 
@@ -12,34 +13,35 @@ export function Foot({ specifique: s }: { specifique: SpecifiqueFoot }) {
       <Panneau titre="Passes" cu={["CU-F01 P1"]}>
         <ListeStats
           lignes={[
-            ["Passes tentées", String(s.passesTentees)],
+            ["Passes tentées", mesure(s.passesTentees)],
             [
               "Passes réussies",
-              s.passesReussies +
-                " (" +
-                Math.round(s.tauxPassesReussies * 100) +
-                " %)",
+              s.passesReussies === null
+                ? "–"
+                : `${s.passesReussies} (${pourcentage(s.tauxPassesReussies)})`,
             ],
-            ["Passes clés", String(s.passesCles)],
+            ["Passes clés", mesure(s.passesCles)],
           ]}
         />
       </Panneau>
       <Panneau titre="Tirs" cu={["CU-F02 P1"]}>
         <ListeStats
           lignes={[
-            ["Tirs", String(s.tirs)],
-            ["Cadrés", String(s.tirsCadres)],
-            ["Buts", String(s.buts)],
+            ["Tirs", mesure(s.tirs)],
+            ["Cadrés", mesure(s.tirsCadres)],
+            ["Buts", mesure(s.buts)],
           ]}
         />
       </Panneau>
       <Panneau titre="Duels aériens" cu={["CU-F14 P3"]}>
         <ListeStats
           lignes={[
-            ["Disputés", String(duels.disputes)],
+            ["Disputés", mesure(duels?.disputes)],
             [
               "Gagnés",
-              duels.gagnes + " (" + pct(duels.gagnes, duels.disputes) + ")",
+              duels
+                ? `${duels.gagnes} (${pct(duels.gagnes, duels.disputes)})`
+                : "–",
             ],
           ]}
         />

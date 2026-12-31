@@ -8,9 +8,9 @@ Les formes exactes des données sont les types TypeScript de [`src/api/types.ts`
 
 ## État actuel
 
-L’historique et le suivi 2D lisent l’API. Les six fonctions actives sont `listerAnalyses`, `lireAnalyse`, `lireAnalyseParDefaut`, `lireParticipants`, `lireEvenements` et `lireSegmentTracking`. Sans identifiant, `/tracking` ouvre la dernière analyse de foot terminée, à partir de la seconde zéro. Une erreur de l’API reste visible, sans basculement automatique sur la démo.
+L’historique, le suivi 2D et les deux écrans de données lisent l’API. Les neuf fonctions actives sont `listerAnalyses`, `lireAnalyse`, `lireAnalyseParDefaut`, `lireParticipants`, `lireEvenements`, `lireSegmentTracking`, `lireStatistiques`, `lireStatistiquesJoueur` et `lireTrajectoire`. Sans identifiant, `/tracking`, `/donnees-generales` et `/donnees-specifiques` ouvrent la dernière analyse de foot terminée, à partir de la seconde zéro pour le suivi. Une erreur de l’API reste visible, sans basculement automatique sur la démo.
 
-La création, les statistiques, les trajectoires et les exports restent simulés. Le bandeau « Données de démonstration » signale ces écrans. Leurs liens vers le lecteur incluent `demo=1`. Les clés de cache de démonstration portent le préfixe `demo`, même si un identifiant est identique à celui du service. Le lecteur réel présente uniquement le terrain 2D, sans vidéo simulée, lien de statistiques ni export.
+La création, les exports et les sports autres que le foot restent simulés. Avec `demo=1`, le suivi et les écrans de données sont entièrement simulés. Sur les écrans de données, `?sport=` avec un autre sport que le foot, sans `?analyse=`, ouvre aussi la démonstration, comme le choix d’un sport dans la liste. Le bandeau « Données de démonstration » signale tous ces cas, et les liens vers le lecteur y incluent `demo=1`. Les clés de cache de démonstration portent le préfixe `demo`, même si un identifiant est identique à celui du service. Le lecteur réel présente uniquement le terrain 2D, sans vidéo simulée ni export, avec des liens vers les deux écrans de données.
 
 Les écrans n'importent que `src/api/requetes.ts` (hooks TanStack Query), `src/api/types.ts` et `src/lib/`. Jamais `src/api/simulation/`, jamais `fetch`.
 
@@ -130,6 +130,14 @@ L'interpolation est faite par `interpolerTracking()` / `interpolerSegment()` de 
 
 ### Statistiques
 
+**Mesures absentes.** Au foot, une mesure que la vision ne fournit pas vaut `null`, jamais 0. L'écran affiche alors « – » et masque les graphiques sans données. Un vrai zéro reste `0`. Peuvent valoir `null` :
+
+- score : `a`, `b`, `texte`, `detail` et `derniereMiseAJour` ;
+- données physiques : `distanceTotaleKm`, `plusRapide` et, par équipe, `distanceKm`, `vitesseMoyenneKmh`, `vitesseMax` ;
+- foot par équipe : l'objet entier `equipes.a` ou `equipes.b` si le camp n'a pas de bilan, sinon chacun de ses champs ;
+- joueur : chaque champ de `physique`, `touches`, `carteChaleur` et chaque champ de `specifique`, sauf `sport` ;
+- trajectoire : `distanceM` et chaque élément de `points` (joueur absent à cet instant, le tracé est coupé).
+
 **`GET /analyses/{id}/statistiques`** : type `Statistiques`, union discriminée par `sport` (`StatistiquesBasket`, `StatistiquesFoot`, `StatistiquesVolley`, `StatistiquesTennis`). Partie commune : durée, score (texte, détail, sets, indice du set en cours `setEnCours` ou null si tous les sets sont terminés, jeu en cours, dernière mise à jour du tableau), nombre d'événements, types d'événements avec leur nombre, données physiques agrégées (distance totale, joueur le plus rapide, par équipe : distance, moyenne des vitesses moyennes, vitesse maximale et son joueur). Partie propre au sport :
 
 - basket : par équipe, points, tirs à 2 et 3 points et lancers francs (tentés, réussis), fautes, rebonds offensifs et défensifs, passes et taux de réussite, passes décisives, interceptions, pertes de balle, possessions et durées ; liste des tirs en jeu pour la carte (`TirCarte`, demi-terrain gauche, x de 0 à 84) ;
@@ -226,7 +234,7 @@ La maquette ne tranche pas les points suivants ; la simulation fait un choix pro
 5. **Durée de la vidéo et métadonnées.** L'écran lit durée et résolution dans le navigateur. Le service doit-il les vérifier, et que faire si le codec n'est pas lisible par le navigateur (durée inconnue) ?
 6. **Étapes de traitement.** Les 10 libellés et leur nombre viennent de la maquette. Le service renverra-t-il ses propres étapes ? Faut-il un pourcentage plus fin que `etapesTerminees / totalEtapes` ?
 7. **Fréquence du tracking.** 10 i/s proposé (voir plus haut) ; l'export « Positions » annonce 25 fois par seconde. Confirmer la cadence de calcul et le volume acceptable.
-8. **Valeurs sans source dans la vidéo.** Passes totales et taux de réussite (basket, foot), possession et zones (foot), réceptions positives (volley), hauteurs de saut en cm, duels aériens : fixes ou tirées au hasard dans la maquette. Le service saura-t-il les calculer ? Sinon, les champs deviennent facultatifs (`null`) et les écrans affichent « – ».
+8. **Valeurs sans source dans la vidéo.** Tranché pour le foot : le service renvoie `null` et l'écran affiche « – » (voir « Statistiques »). Reste ouvert pour les autres sports : passes totales et taux de réussite (basket), réceptions positives et hauteurs de saut en cm (volley).
 9. **Analyses d'entraînement.** Les analyses `a3`, `a6`, `a7`, `a8` (séances d'entraînement) affichent en simulation les équipes et joueurs du match de démonstration du sport (« Travail du service – Léa Marchand » montre Antoine Roux contre Karim Haddad). Comment le service identifie-t-il les joueurs d'une séance (effectif du club, saisie manuelle) ?
 10. **Expiration des exports.** `expireBientot` est fourni par le service : à partir de combien de jours avant la fin des 30 jours ? Faut-il plutôt une date `expireLe` ?
 11. **Limites de requête.** Fenêtre de tracking de 60 s au plus, trajectoire de 120 s au plus : à ajuster selon les performances du service.

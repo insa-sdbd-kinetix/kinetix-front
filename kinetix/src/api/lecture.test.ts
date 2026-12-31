@@ -1,6 +1,11 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { lireAnalyse, lireAnalyseParDefaut, listerAnalyses } from "./analyses";
 import {
+  lireStatistiques,
+  lireStatistiquesJoueur,
+  lireTrajectoire,
+} from "./statistiques";
+import {
   lireEvenements,
   lireParticipants,
   lireSegmentTracking,
@@ -8,7 +13,7 @@ import {
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("adresse les six lectures à l'API et encode les identifiants", async () => {
+it("adresse les neuf lectures à l'API et encode les identifiants", async () => {
   const appels: string[] = [];
   vi.stubGlobal("fetch", async (url: URL, options: RequestInit) => {
     expect(options.method).toBe("GET");
@@ -21,6 +26,9 @@ it("adresse les six lectures à l'API et encode les identifiants", async () => {
   await lireParticipants("extrait 1");
   await lireEvenements("extrait 1");
   await lireSegmentTracking("extrait 1", 30, 59.5);
+  await lireStatistiques("extrait 1");
+  await lireStatistiquesJoueur("extrait 1", "player 7");
+  await lireTrajectoire("extrait 1", "player 7", 4, 14);
   expect(appels).toEqual([
     "/api/analyses",
     "/api/analyses/extrait%201",
@@ -28,6 +36,9 @@ it("adresse les six lectures à l'API et encode les identifiants", async () => {
     "/api/analyses/extrait%201/participants",
     "/api/analyses/extrait%201/evenements",
     "/api/analyses/extrait%201/tracking?debut=30&fin=59.5",
+    "/api/analyses/extrait%201/statistiques",
+    "/api/analyses/extrait%201/joueurs/player%207/statistiques",
+    "/api/analyses/extrait%201/joueurs/player%207/trajectoire?debut=4&fin=14",
   ]);
 });
 
