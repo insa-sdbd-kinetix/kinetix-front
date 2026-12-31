@@ -1,16 +1,16 @@
 /* Données spécifiques (archive/maquette/pages/donnees-specifiques.html) :
    données d'un joueur. Identité, indicateurs physiques, carte de chaleur,
    trajectoire sur un intervalle, bloc propre au sport, événements.
-   Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui, analyse
-   par défaut du sport ?sport=, basket par défaut) et lue par l'API ; le
-   sélecteur « Sport (démo) » retire ?analyse= et ?joueur= et pose ?sport= ;
+   Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui, dernière
+   analyse de foot, ou démonstration du sport ?sport= avec demo=1) ; le
+   sélecteur de sport retire ?analyse= et ?joueur= et pose ?demo=1&sport= ;
    ?joueur= écrit en replace (joueur absent ou inconnu : premier joueur,
    comme dans la maquette) ; extrait réel de l'analyse ; liens vers
    /tracking?analyse=<id>&t=<t> ; trajectoire lue par l'API ; états de
    chargement et d'erreur, en-tête conservé.
    Les blocs sont dans src/components/donnees/specifiques/. */
 
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import {
   estErreurApi,
   useAnalyseOuDefaut,
@@ -23,6 +23,7 @@ import type {
   Participants,
   StatistiquesJoueur,
 } from "../api/types";
+import { CreditSoccerTrack } from "../components/CreditSoccerTrack";
 import { CuToggle } from "../components/CuToggle";
 import { EtatChargement } from "../components/EtatChargement";
 import { EtatErreur } from "../components/EtatErreur";
@@ -38,6 +39,7 @@ import { Tennis } from "../components/donnees/specifiques/Tennis";
 import { Trajectoire } from "../components/donnees/specifiques/Trajectoire";
 import { Volley } from "../components/donnees/specifiques/Volley";
 import { formatDate } from "../lib/format";
+import { useModeDemo } from "../lib/parametresUrl";
 import { estSport, ORDRE_SPORTS, SPORTS } from "../lib/sports";
 import { formatTimecode } from "../lib/timecode";
 import { useTitrePage } from "../lib/useTitrePage";
@@ -77,7 +79,13 @@ function Contenu({
   const evenements = stats.evenements;
   /* Intervalle proposé : à partir de 4 s avant le premier événement du joueur. */
   const premier = evenements.length ? evenements[0].t : analyse.duree * 0.3;
-  const debutInitial = Math.max(0, Math.floor(premier - 4));
+  /* Avancé si besoin pour tenir dans l'extrait. */
+  const dureeEntiere = Math.floor(analyse.duree);
+  const debutInitial = Math.max(
+    0,
+    Math.min(Math.floor(premier - 4), dureeEntiere - 10),
+  );
+  const finInitiale = Math.min(debutInitial + 10, dureeEntiere);
 
   return (
     <>
@@ -97,6 +105,7 @@ function Contenu({
           equipe={joueur.equipe}
           duree={analyse.duree}
           debutInitial={debutInitial}
+          finInitiale={finInitiale}
         />
       </div>
       <BlocSport stats={stats} joueur={joueur} />
@@ -145,7 +154,7 @@ function ChoixJoueur({
                   .filter((x) => x.equipe === tm)
                   .map((x) => (
                     <option key={x.id} value={x.id}>
-                      {x.id} · {x.nom}
+                      {x.nom === x.id ? x.id : `${x.id} · ${x.nom}`}
                     </option>
                   ))}
               </optgroup>
@@ -162,7 +171,8 @@ export function DonneesSpecifiques() {
   const [parametres, setParametres] = useSearchParams();
   const analyseId = parametres.get("analyse");
   const sportUrl = parametres.get("sport");
-  const sport = estSport(sportUrl) ? sportUrl : "basket";
+  const demo = useModeDemo();
+  const sport = estSport(sportUrl) ? sportUrl : demo ? "basket" : "foot";
   const joueurUrl = parametres.get("joueur");
 
   const analyse = useAnalyseOuDefaut(analyseId, sport);
@@ -180,6 +190,7 @@ export function DonneesSpecifiques() {
         const suivants = new URLSearchParams(precedents);
         suivants.delete("analyse");
         suivants.delete("joueur");
+        suivants.set("demo", "1");
         suivants.set("sport", valeur);
         return suivants;
       },
@@ -197,6 +208,8 @@ export function DonneesSpecifiques() {
       { replace: true },
     );
   };
+
+  const sportAffiche = analyse.data?.sport ?? sport;
 
   let contenu;
   if (analyse.isError) {
@@ -228,6 +241,8 @@ export function DonneesSpecifiques() {
         enCours={stats.isFetching}
       />
     );
+  } else if (participants.data && !joueur) {
+    contenu = <p className="muted">Aucun joueur suivi dans cette analyse.</p>;
   } else if (!analyse.data || !participants.data || !joueur || !stats.data) {
     contenu = <EtatChargement message="Chargement des données du joueur…" />;
   } else {
@@ -253,18 +268,19 @@ export function DonneesSpecifiques() {
         <div className="page-tools">
           <div className="field">
             <label className="field-label text-sm" htmlFor="sport">
-              Sport (démo)
+              {demo ? "Sport (démo)" : "Sport"}
             </label>
             <div className="select-wrap">
               <select
                 className="select"
                 id="sport"
-                value={analyse.data?.sport ?? sport}
+                value={sportAffiche}
                 onChange={(e) => changerSport(e.target.value)}
               >
                 {ORDRE_SPORTS.map((s) => (
                   <option key={s} value={s}>
-                    {SPORTS[s]}
+                    {/* Un autre choix ouvre la démonstration de ce sport. */}
+                    {SPORTS[s] + (demo || s === sportAffiche ? "" : " (démo)")}
                   </option>
                 ))}
               </select>
@@ -276,6 +292,14 @@ export function DonneesSpecifiques() {
             onChange={changerJoueur}
           />
           <CuToggle />
+          {!demo && analyse.data && (
+            <Link
+              className="btn btn-secondary"
+              to={`/tracking?analyse=${encodeURIComponent(analyse.data.id)}`}
+            >
+              Voir le tracking
+            </Link>
+          )}
         </div>
       </header>
 
@@ -283,8 +307,8 @@ export function DonneesSpecifiques() {
         <div className="stack-sm">
           <span>
             <strong>Repérage des cas d'utilisation.</strong> Chaque bloc indique
-            le cas d'utilisation qu'il couvre et sa priorité. Les valeurs sont
-            fictives.
+            le cas d'utilisation qu'il couvre et sa priorité.
+            {demo && " Les valeurs sont fictives."}
           </span>
           <span className="row text-sm">
             <span className="cu-tag" data-prio="P1">
@@ -311,6 +335,7 @@ export function DonneesSpecifiques() {
       <div className="stack" id="content">
         {contenu}
       </div>
+      {!demo && analyse.data?.sport === "foot" && <CreditSoccerTrack />}
     </div>
   );
 }

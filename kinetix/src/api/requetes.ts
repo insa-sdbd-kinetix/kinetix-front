@@ -72,6 +72,9 @@ const api = {
   lireParticipants,
   lireEvenements,
   lireSegmentTracking,
+  lireStatistiques,
+  lireStatistiquesJoueur,
+  lireTrajectoire,
 };
 
 function useLecture() {
@@ -197,9 +200,10 @@ export function useSegmentTracking(
 /* ---- Statistiques -------------------------------------------------------- */
 
 export function useStatistiques(analyseId: string | null | undefined) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.statistiques(analyseId ?? ""),
-    queryFn: () => lireStatistiques(analyseId ?? ""),
+    queryKey: cle(cles.statistiques(analyseId ?? "")),
+    queryFn: () => source.lireStatistiques(analyseId ?? ""),
     enabled: Boolean(analyseId),
     ...FIGE,
   });
@@ -209,9 +213,11 @@ export function useStatistiquesJoueur(
   analyseId: string | null | undefined,
   joueurId: string | null | undefined,
 ) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.statistiquesJoueur(analyseId ?? "", joueurId ?? ""),
-    queryFn: () => lireStatistiquesJoueur(analyseId ?? "", joueurId ?? ""),
+    queryKey: cle(cles.statistiquesJoueur(analyseId ?? "", joueurId ?? "")),
+    queryFn: () =>
+      source.lireStatistiquesJoueur(analyseId ?? "", joueurId ?? ""),
     enabled: Boolean(analyseId) && Boolean(joueurId),
     ...FIGE,
   });
@@ -225,9 +231,13 @@ export function useTrajectoire(
   fin: number,
   actif = true,
 ) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.trajectoire(analyseId ?? "", joueurId ?? "", debut, fin),
-    queryFn: () => lireTrajectoire(analyseId ?? "", joueurId ?? "", debut, fin),
+    queryKey: cle(
+      cles.trajectoire(analyseId ?? "", joueurId ?? "", debut, fin),
+    ),
+    queryFn: () =>
+      source.lireTrajectoire(analyseId ?? "", joueurId ?? "", debut, fin),
     enabled: Boolean(analyseId) && Boolean(joueurId) && actif,
     placeholderData: keepPreviousData,
     ...FIGE,

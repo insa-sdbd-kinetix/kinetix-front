@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { urlTracking } from "../../lib/donnees";
+import { useModeDemo } from "../../lib/parametresUrl";
 
 interface LienTrackingProps {
   analyseId: string;
@@ -22,10 +23,11 @@ export function LienTracking({
   id,
   children,
 }: LienTrackingProps) {
+  const demo = useModeDemo();
   return (
     <Link
       className={className}
-      to={urlTracking(analyseId, t)}
+      to={urlTracking(analyseId, t, demo)}
       title={title}
       id={id}
     >

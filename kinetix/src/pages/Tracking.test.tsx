@@ -52,6 +52,14 @@ it("ouvre le foot réel en 2D et isole la démo même avec le même identifiant"
   expect(parId("time-current")).toHaveTextContent("00:00:00");
   expect(screen.queryByRole("link", { name: "Exporter" })).toBeNull();
   expect(parId("mode")).toBeNull();
+  for (const [nom, chemin] of [
+    ["Données générales", "/donnees-generales"],
+    ["Données spécifiques", "/donnees-specifiques"],
+  ])
+    expect(screen.getByRole("link", { name: nom })).toHaveAttribute(
+      "href",
+      `${chemin}?analyse=a2`,
+    );
   expect(screen.getByRole("link", { name: "SoccerTrack v2" })).toHaveAttribute(
     "href",
     "https://atomscott.github.io/SoccerTrack-v2/",
@@ -107,7 +115,7 @@ it("affiche l'analyse, ses joueurs, le fil rouge et le score au départ", async 
 
   expect(
     screen.getByRole("link", { name: "Données générales" }),
-  ).toHaveAttribute("href", "/donnees-generales?analyse=a1");
+  ).toHaveAttribute("href", "/donnees-generales?demo=1&analyse=a1");
   expect(screen.getByRole("link", { name: "Exporter" })).toHaveAttribute(
     "href",
     "/export?analyse=a1",

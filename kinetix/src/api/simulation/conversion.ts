@@ -209,14 +209,14 @@ function physiqueGlobale(ds: JeuDemo): PhysiqueGlobale {
   const phys = (p: JoueurDemo) => ds.phys[p.id];
   const plusRapide = (liste: readonly JoueurDemo[]) =>
     liste.reduce((m, p) => (phys(p).vmax > phys(m).vmax ? p : m), liste[0]);
-  const equipe = (tm: Equipe): PhysiqueEquipe => {
+  const equipe = (tm: Equipe) => {
     const liste = ds.players.filter((p) => p.team === tm);
     const top = plusRapide(liste);
     return {
       distanceKm: somme(liste, (p) => phys(p).distance),
       vitesseMoyenneKmh: somme(liste, (p) => phys(p).vavg) / liste.length,
       vitesseMax: { kmh: phys(top).vmax, joueurId: top.id },
-    };
+    } satisfies PhysiqueEquipe;
   };
   const a = equipe("a");
   const b = equipe("b");

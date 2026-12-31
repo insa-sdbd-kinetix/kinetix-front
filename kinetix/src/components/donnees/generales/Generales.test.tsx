@@ -4,8 +4,10 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { lireAnalyseParDefaut } from "../../../api/simulation/lecture";
-import { lireStatistiques } from "../../../api/statistiques";
-import { lireParticipants } from "../../../api/simulation/lecture";
+import {
+  lireParticipants,
+  lireStatistiques,
+} from "../../../api/simulation/lecture";
 import type { Sport, Statistiques } from "../../../api/types";
 import { rendreAvecFournisseurs } from "../../../test/rendu";
 import { Basket } from "./Basket";

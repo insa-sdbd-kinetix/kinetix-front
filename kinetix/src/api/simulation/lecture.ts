@@ -2,11 +2,17 @@ import {
   journalSimule,
   participantsSimules,
   segmentSimule,
+  statistiquesJoueurSimulees,
+  statistiquesSimulees,
+  trajectoireSimulee,
 } from "./conversion";
 import type {
   JournalEvenements,
   Participants,
   SegmentTracking,
+  Statistiques,
+  StatistiquesJoueur,
+  Trajectoire,
 } from "../types";
 
 import { simuler } from "../client";
@@ -62,5 +68,36 @@ export async function lireSegmentTracking(
   return simuler(
     () => segmentSimule(analyseId, debut, fin),
     "lireSegmentTracking",
+  );
+}
+
+/** Statistiques générales d'une analyse. */
+export async function lireStatistiques(
+  analyseId: string,
+): Promise<Statistiques> {
+  return simuler(() => statistiquesSimulees(analyseId), "lireStatistiques");
+}
+
+/** Statistiques d'un joueur, dont sa carte de chaleur. */
+export async function lireStatistiquesJoueur(
+  analyseId: string,
+  joueurId: string,
+): Promise<StatistiquesJoueur> {
+  return simuler(
+    () => statistiquesJoueurSimulees(analyseId, joueurId),
+    "lireStatistiquesJoueur",
+  );
+}
+
+/** Trajectoire d'un joueur entre `debut` et `fin` (secondes dans l'extrait). */
+export async function lireTrajectoire(
+  analyseId: string,
+  joueurId: string,
+  debut: number,
+  fin: number,
+): Promise<Trajectoire> {
+  return simuler(
+    () => trajectoireSimulee(analyseId, joueurId, debut, fin),
+    "lireTrajectoire",
   );
 }

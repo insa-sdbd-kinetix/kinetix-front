@@ -12,17 +12,15 @@ import {
 import { CLE_SIMULER_ERREUR, ErreurApi } from "./client";
 import { creerExport, lireExport, listerExports } from "./exports";
 import {
-  lireStatistiques,
-  lireStatistiquesJoueur,
-  lireTrajectoire,
-} from "./statistiques";
-import {
   lireAnalyse,
   lireAnalyseParDefaut,
   listerAnalyses,
   lireEvenements,
   lireParticipants,
   lireSegmentTracking,
+  lireStatistiques,
+  lireStatistiquesJoueur,
+  lireTrajectoire,
 } from "./simulation/lecture";
 import { jeuDemo } from "./simulation/jeux";
 import { position } from "./simulation/modele";
@@ -201,7 +199,7 @@ describe.each(ORDRE_SPORTS)("données de l'analyse par défaut (%s)", (sport) =>
     expect(s.nombreEvenements).toBe(ref.nombreEvenements);
     expect(s.score.derniereMiseAJour?.libelle).toBe(ref.dernierScore.libelle);
     const phys = Object.values(ref.phys);
-    expect(r9(s.physique.distanceTotaleKm)).toBeCloseTo(
+    expect(r9(s.physique.distanceTotaleKm!)).toBeCloseTo(
       phys.reduce((a, p) => a + p.distance, 0),
       6,
     );
@@ -209,10 +207,10 @@ describe.each(ORDRE_SPORTS)("données de l'analyse par défaut (%s)", (sport) =>
 
   it("carte de chaleur et trajectoire identiques à la maquette", async () => {
     const sj = await lireStatistiquesJoueur(id, ref.carteChaleur.joueur);
-    expect(sj.carteChaleur.cellules).toEqual(ref.carteChaleur.cellules);
+    expect(sj.carteChaleur!.cellules).toEqual(ref.carteChaleur.cellules);
     expect([
-      r9(sj.carteChaleur.positionMoyenne.x),
-      r9(sj.carteChaleur.positionMoyenne.y),
+      r9(sj.carteChaleur!.positionMoyenne.x),
+      r9(sj.carteChaleur!.positionMoyenne.y),
     ]).toEqual(ref.carteChaleur.moyenne);
     const tr = await lireTrajectoire(
       id,
@@ -227,16 +225,16 @@ describe.each(ORDRE_SPORTS)("données de l'analyse par défaut (%s)", (sport) =>
       // La maquette utilisait l'échelle horizontale sur les deux axes.
       let metres = 0;
       for (let i = 1; i < tr.points.length; i++) {
-        const [x, y] = tr.points[i];
-        const [x0, y0] = tr.points[i - 1];
+        const [x, y] = tr.points[i]!;
+        const [x0, y0] = tr.points[i - 1]!;
         metres += Math.hypot(((x - x0) * 105) / 144, ((y - y0) * 68) / 78);
       }
       expect(tr.distanceM).toBeCloseTo(metres, 9);
     } else {
-      expect(r9(tr.distanceM)).toBe(ref.trajectoire.distanceM);
+      expect(r9(tr.distanceM!)).toBe(ref.trajectoire.distanceM);
     }
-    expect(tr.points[0].map(r9)).toEqual(ref.trajectoire.premier);
-    expect(tr.points[tr.points.length - 1].map(r9)).toEqual(
+    expect(tr.points[0]!.map(r9)).toEqual(ref.trajectoire.premier);
+    expect(tr.points[tr.points.length - 1]!.map(r9)).toEqual(
       ref.trajectoire.dernier,
     );
   });
@@ -317,9 +315,9 @@ describe("statistiques par joueur (valeurs fabriquées dans la page de la maquet
       expect([
         s.passesTentees,
         s.passesReussies,
-        r9(s.tauxPassesReussies),
-        s.duelsAeriens.disputes,
-        s.duelsAeriens.gagnes,
+        r9(s.tauxPassesReussies!),
+        s.duelsAeriens!.disputes,
+        s.duelsAeriens!.gagnes,
       ]).toEqual([
         ref.passes,
         ref.passesReussies,

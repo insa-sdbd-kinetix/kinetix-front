@@ -10,6 +10,7 @@ import {
   useNavigationType,
   useSearchParams,
 } from "react-router";
+import { estSport } from "./sports";
 
 /**
  * Paramètre d'URL `nom` et sa fonction d'écriture. `null` ou "" retire le
@@ -72,11 +73,22 @@ export function useSaisieUrl(
   return [saisie, modifier];
 }
 
-/** Seuls l'historique et le tracking sans demo=1 lisent des résultats réels. */
+/**
+ * L'historique, le tracking et les deux écrans de données lisent des résultats
+ * réels, sauf avec demo=1. Seul le foot est servi par l'API : un autre sport
+ * demandé sans analyse (?sport=volley) ouvre la démonstration.
+ */
 export function useModeDemo() {
   const { pathname, search } = useLocation();
   const page = pathname.replace(/\/+$/, "").toLowerCase();
   if (page === "/historique") return false;
-  if (page === "/tracking") return new URLSearchParams(search).get("demo") === "1";
+  const parametres = new URLSearchParams(search);
+  const demo = parametres.get("demo") === "1";
+  if (page === "/tracking") return demo;
+  if (page === "/donnees-generales" || page === "/donnees-specifiques") {
+    const sport = parametres.get("sport");
+    const autreSport = estSport(sport) && sport !== "foot";
+    return demo || (autreSport && !parametres.get("analyse"));
+  }
   return true;
 }

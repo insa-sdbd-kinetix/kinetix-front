@@ -184,10 +184,10 @@ export interface Score {
   /** Score de chaque camp (sets au volley) ; null au tennis. */
   a: number | null;
   b: number | null;
-  /** Texte principal (« 52 – 48 », « 6-3 · 4-4 »). */
-  texte: string;
-  /** Précision (« Fin du 4e quart-temps »). */
-  detail: string;
+  /** Texte principal (« 52 – 48 », « 6-3 · 4-4 »), null si le score est inconnu. */
+  texte: string | null;
+  /** Précision (« Fin du 4e quart-temps »), null si inconnue. */
+  detail: string | null;
   /** Jeux ou points par set, [a, b] (volley, tennis), sinon null. */
   sets: Array<readonly [number, number]> | null;
   /**
@@ -201,16 +201,23 @@ export interface Score {
   derniereMiseAJour: DerniereMiseAJour | null;
 }
 
+/* Dans les statistiques, null = mesure absente : l'écran affiche « – », jamais 0. */
+
+export interface VitesseMaxJoueur {
+  kmh: number;
+  joueurId: string;
+}
+
 export interface PhysiqueEquipe {
-  distanceKm: number;
+  distanceKm: number | null;
   /** Moyenne des vitesses moyennes des joueurs. */
-  vitesseMoyenneKmh: number;
-  vitesseMax: { kmh: number; joueurId: string };
+  vitesseMoyenneKmh: number | null;
+  vitesseMax: VitesseMaxJoueur | null;
 }
 
 export interface PhysiqueGlobale {
-  distanceTotaleKm: number;
-  plusRapide: { kmh: number; joueurId: string };
+  distanceTotaleKm: number | null;
+  plusRapide: VitesseMaxJoueur | null;
   equipes: Record<Equipe, PhysiqueEquipe>;
 }
 
@@ -266,26 +273,27 @@ export interface StatistiquesBasket extends StatistiquesCommunes {
 }
 
 export interface StatsEquipeFoot {
-  buts: number;
-  tirs: number;
-  tirsCadres: number;
-  tirsContres: number;
-  passes: number;
-  tauxPassesReussies: number;
-  passesCles: number;
-  recuperations: number;
+  buts: number | null;
+  tirs: number | null;
+  tirsCadres: number | null;
+  tirsContres: number | null;
+  passes: number | null;
+  tauxPassesReussies: number | null;
+  passesCles: number | null;
+  recuperations: number | null;
   /** Récupérations par tiers, dans le sens d'attaque : [défensif, milieu, offensif]. */
-  recuperationsParTiers: readonly [number, number, number];
-  entreesSurface: number;
+  recuperationsParTiers: readonly [number, number, number] | null;
+  entreesSurface: number | null;
   /** Possession en % (0 à 100). */
-  possession: number;
+  possession: number | null;
   /** Part du temps de possession par tiers, en %, dans le sens d'attaque. */
-  zonesPossession: readonly [number, number, number];
+  zonesPossession: readonly [number, number, number] | null;
 }
 
 export interface StatistiquesFoot extends StatistiquesCommunes {
   sport: "foot";
-  equipes: Record<Equipe, StatsEquipeFoot>;
+  /** null pour un camp sans bilan. */
+  equipes: Record<Equipe, StatsEquipeFoot | null>;
 }
 
 export const POSTES_ATTAQUE = [
@@ -378,14 +386,14 @@ export type Statistiques =
 /* ---- Statistiques d'un joueur ------------------------------------------- */
 
 export interface PhysiqueJoueur {
-  distanceKm: number;
-  vitesseMoyenneKmh: number;
-  vitesseMaxKmh: number;
+  distanceKm: number | null;
+  vitesseMoyenneKmh: number | null;
+  vitesseMaxKmh: number | null;
   /** Instant de la vitesse maximale, secondes (extrait). */
-  vitesseMaxT: number;
-  changementsDirection: number;
+  vitesseMaxT: number | null;
+  changementsDirection: number | null;
   /** Changements de direction à plus de 15 km/h. */
-  changementsDirectionRapides: number;
+  changementsDirectionRapides: number | null;
 }
 
 export interface CarteChaleur {
@@ -410,15 +418,15 @@ export interface SpecifiqueBasket {
 
 export interface SpecifiqueFoot {
   sport: "foot";
-  passesTentees: number;
-  passesReussies: number;
+  passesTentees: number | null;
+  passesReussies: number | null;
   /** De 0 à 1. */
-  tauxPassesReussies: number;
-  passesCles: number;
-  tirs: number;
-  tirsCadres: number;
-  buts: number;
-  duelsAeriens: { disputes: number; gagnes: number };
+  tauxPassesReussies: number | null;
+  passesCles: number | null;
+  tirs: number | null;
+  tirsCadres: number | null;
+  buts: number | null;
+  duelsAeriens: { disputes: number; gagnes: number } | null;
 }
 
 export interface Saut {
@@ -463,8 +471,9 @@ export interface StatistiquesJoueur {
   joueurId: string;
   physique: PhysiqueJoueur;
   /** Touches de balle (tennis : frappes, services compris). */
-  touches: number;
-  carteChaleur: CarteChaleur;
+  touches: number | null;
+  /** null si le joueur n'a aucune position. */
+  carteChaleur: CarteChaleur | null;
   /** Événements attribués au joueur, triés par temps. */
   evenements: Evenement[];
   specifique: Specifique;
@@ -475,9 +484,10 @@ export interface Trajectoire {
   joueurId: string;
   debut: number;
   fin: number;
-  /** Positions échantillonnées toutes les 0,2 s, de `debut` à `fin`. */
-  points: Point2D[];
-  distanceM: number;
+  /** Positions échantillonnées toutes les 0,2 s, de `debut` à `fin` ; null si le joueur est absent. */
+  points: Array<Point2D | null>;
+  /** null si aucune distance n'est mesurable sur l'intervalle. */
+  distanceM: number | null;
 }
 
 /* ---- Exports ------------------------------------------------------------- */

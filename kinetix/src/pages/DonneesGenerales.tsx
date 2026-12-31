@@ -1,10 +1,10 @@
 /* Données générales (archive/maquette/pages/donnees-generales.html) : bloc
    commun aux quatre sports, puis bloc propre au sport de l'analyse.
-   Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui, analyse
-   par défaut du sport ?sport=, basket par défaut) et lue par l'API ; le
-   sélecteur « Sport (démo) » retire ?analyse= et pose ?sport= ; extrait réel
+   Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui, dernière
+   analyse de foot, ou démonstration du sport ?sport= avec demo=1) ; le
+   sélecteur de sport retire ?analyse= et pose ?demo=1&sport= ; extrait réel
    de l'analyse (et non toujours 00:00:00 → durée) ; liens vers
-   /tracking?demo=1&analyse=<id>&t=<t> ; états de chargement et d'erreur.
+   /tracking?analyse=<id>&t=<t> (demo=1 en démonstration) ; états de chargement et d'erreur.
    Les blocs sont dans src/components/donnees/generales/. */
 
 import { Link, useSearchParams } from "react-router";
@@ -15,6 +15,7 @@ import {
   useStatistiques,
 } from "../api/requetes";
 import type { Analyse, Participants, Statistiques } from "../api/types";
+import { CreditSoccerTrack } from "../components/CreditSoccerTrack";
 import { CuToggle } from "../components/CuToggle";
 import { EtatChargement } from "../components/EtatChargement";
 import { EtatErreur } from "../components/EtatErreur";
@@ -25,6 +26,7 @@ import { Tennis } from "../components/donnees/generales/Tennis";
 import { Volley } from "../components/donnees/generales/Volley";
 import styles from "../components/donnees/generales/DonneesGenerales.module.css";
 import { formatDate } from "../lib/format";
+import { useModeDemo } from "../lib/parametresUrl";
 import { estSport, ORDRE_SPORTS, SPORTS } from "../lib/sports";
 import { formatTimecode } from "../lib/timecode";
 import { useTitrePage } from "../lib/useTitrePage";
@@ -79,7 +81,8 @@ export function DonneesGenerales() {
   const [parametres, setParametres] = useSearchParams();
   const analyseId = parametres.get("analyse");
   const sportUrl = parametres.get("sport");
-  const sport = estSport(sportUrl) ? sportUrl : "basket";
+  const demo = useModeDemo();
+  const sport = estSport(sportUrl) ? sportUrl : demo ? "basket" : "foot";
 
   const analyse = useAnalyseOuDefaut(analyseId, sport);
   const id = analyse.data?.id;
@@ -92,6 +95,7 @@ export function DonneesGenerales() {
       (precedents) => {
         const suivants = new URLSearchParams(precedents);
         suivants.delete("analyse");
+        suivants.set("demo", "1");
         suivants.set("sport", valeur);
         return suivants;
       },
@@ -99,10 +103,12 @@ export function DonneesGenerales() {
     );
   };
 
+  const sportAffiche = analyse.data?.sport ?? sport;
+  const prefixeDemo = demo ? "demo=1&" : "";
   const idLien = id ?? analyseId;
   const lienTracking = idLien
-    ? `/tracking?demo=1&analyse=${encodeURIComponent(idLien)}`
-    : `/tracking?demo=1&sport=${sport}`;
+    ? `/tracking?${prefixeDemo}analyse=${encodeURIComponent(idLien)}`
+    : `/tracking?${prefixeDemo}sport=${sport}`;
 
   let contenu;
   if (analyse.isError) {
@@ -161,18 +167,19 @@ export function DonneesGenerales() {
         <div className="page-tools">
           <div className="field">
             <label className="field-label text-sm" htmlFor="sport">
-              Sport (démo)
+              {demo ? "Sport (démo)" : "Sport"}
             </label>
             <div className="select-wrap">
               <select
                 className="select"
                 id="sport"
-                value={analyse.data?.sport ?? sport}
+                value={sportAffiche}
                 onChange={(e) => changerSport(e.target.value)}
               >
                 {ORDRE_SPORTS.map((s) => (
                   <option key={s} value={s}>
-                    {SPORTS[s]}
+                    {/* Un autre choix ouvre la démonstration de ce sport. */}
+                    {SPORTS[s] + (demo || s === sportAffiche ? "" : " (démo)")}
                   </option>
                 ))}
               </select>
@@ -193,8 +200,8 @@ export function DonneesGenerales() {
         <div className="stack-sm">
           <span>
             <strong>Repérage des cas d'utilisation.</strong> Chaque bloc indique
-            le cas d'utilisation qu'il couvre et sa priorité. Les valeurs sont
-            fictives.
+            le cas d'utilisation qu'il couvre et sa priorité.
+            {demo && " Les valeurs sont fictives."}
           </span>
           <span className={`${styles["cu-legend"]} text-sm`}>
             <span className="cu-tag" data-prio="P1">
@@ -216,6 +223,7 @@ export function DonneesGenerales() {
       <div className="stack" id="content">
         {contenu}
       </div>
+      {!demo && analyse.data?.sport === "foot" && <CreditSoccerTrack />}
     </div>
   );
 }

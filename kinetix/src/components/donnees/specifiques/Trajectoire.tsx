@@ -11,11 +11,12 @@ import { useState } from "react";
 import { useTrajectoire } from "../../../api/requetes";
 import type {
   Equipe,
+  Point2D,
   Trajectoire as DonneesTrajectoire,
 } from "../../../api/types";
 import { EtatChargement } from "../../EtatChargement";
 import { EtatErreur } from "../../EtatErreur";
-import { fr } from "../../../lib/format";
+import { mesure } from "../../../lib/format";
 import { formatTimecode, parseTimecode } from "../../../lib/timecode";
 import { CarteTerrain } from "../CarteTerrain";
 import { LienTracking } from "../LienTracking";
@@ -64,6 +65,18 @@ function champsInvalides(
   return { debut: false, fin: false };
 }
 
+/** Suites de positions connues : une absence (null) coupe le tracé. */
+function troncons(points: DonneesTrajectoire["points"]): Point2D[][] {
+  const suites: Point2D[][] = [];
+  let suite: Point2D[] | null = null;
+  for (const p of points) {
+    if (p === null) suite = null;
+    else if (suite) suite.push(p);
+    else suites.push((suite = [p]));
+  }
+  return suites;
+}
+
 function Trace({
   trajectoire,
   equipe,
@@ -71,18 +84,22 @@ function Trace({
   trajectoire: DonneesTrajectoire;
   equipe: Equipe;
 }) {
-  const pts = trajectoire.points;
-  if (!pts.length) return null;
-  const a = pts[0];
-  const b = pts[pts.length - 1];
+  const suites = troncons(trajectoire.points);
+  if (!suites.length) return null;
+  const a = suites[0][0];
+  const b = suites[suites.length - 1].slice(-1)[0];
   return (
     <>
-      <polyline
-        className={equipe === "b" ? "map-path is-b" : "map-path"}
-        points={pts
-          .map((q) => q[0].toFixed(2) + "," + q[1].toFixed(2))
-          .join(" ")}
-      />
+      {suites.map((suite, i) => (
+        <polyline
+          key={i}
+          className={equipe === "b" ? "map-path is-b" : "map-path"}
+          /* Position isolée : doublée, pour que le tracé montre un point. */
+          points={(suite.length === 1 ? [suite[0], suite[0]] : suite)
+            .map((q) => q[0].toFixed(2) + "," + q[1].toFixed(2))
+            .join(" ")}
+        />
+      ))}
       <circle
         className="map-start"
         cx={a[0].toFixed(2)}
@@ -106,8 +123,9 @@ interface TrajectoireProps {
   equipe: Equipe;
   /** Durée de l'extrait, en secondes. */
   duree: number;
-  /** Début proposé : 4 s avant le premier événement du joueur. */
+  /** Intervalle proposé : à partir de 4 s avant le premier événement du joueur. */
   debutInitial: number;
+  finInitiale: number;
 }
 
 export function Trajectoire({
@@ -117,18 +135,19 @@ export function Trajectoire({
   equipe,
   duree,
   debutInitial,
+  finInitiale,
 }: TrajectoireProps) {
   const [saisieDebut, setSaisieDebut] = useState(() =>
     formatTimecode(debutInitial),
   );
   const [saisieFin, setSaisieFin] = useState(() =>
-    formatTimecode(debutInitial + 10),
+    formatTimecode(finInitiale),
   );
   /* Dernier intervalle valide saisi : c'est lui qui est demandé et tracé. */
   const [intervalle, setIntervalle] = useState<Intervalle | null>(() =>
-    verifier(debutInitial, debutInitial + 10, duree)
+    verifier(debutInitial, finInitiale, duree)
       ? null
-      : { debut: debutInitial, fin: debutInitial + 10 },
+      : { debut: debutInitial, fin: finInitiale },
   );
 
   const debutSaisi = parseTimecode(saisieDebut);
@@ -158,6 +177,11 @@ export function Trajectoire({
       ? requete.data
       : undefined;
 
+  const visible = trajectoire?.points.some((p) => p !== null);
+  /* Absent à une borne : les repères marquent les positions connues. */
+  const auxBornes =
+    trajectoire?.points[0] != null && trajectoire.points.at(-1) != null;
+
   let carte;
   if (requete.isError) {
     carte = (
@@ -170,6 +194,8 @@ export function Trajectoire({
     );
   } else if (!trajectoire && intervalle) {
     carte = <EtatChargement message="Chargement de la trajectoire…" />;
+  } else if (trajectoire && !visible) {
+    carte = <p className="muted">Aucune position sur cet intervalle.</p>;
   } else if (trajectoire) {
     carte = (
       <CarteTerrain
@@ -257,8 +283,14 @@ export function Trajectoire({
             "Intervalle de " +
               (trajectoire.fin - trajectoire.debut) +
               " s · " +
-              fr(trajectoire.distanceM, 0) +
-              " m parcourus · point plein = début, cercle = fin."}
+              (trajectoire.distanceM === null
+                ? "distance –"
+                : mesure(trajectoire.distanceM, 0, "m") + " parcourus") +
+              (!visible
+                ? "."
+                : auxBornes
+                  ? " · point plein = début, cercle = fin."
+                  : " · point plein = première position connue, cercle = dernière.")}
         </p>
       </div>
     </Panneau>
