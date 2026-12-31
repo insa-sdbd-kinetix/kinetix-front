@@ -8,7 +8,7 @@ import type {
   StatsEquipeFoot,
 } from "../../../api/types";
 import { quiEstAffiche } from "../../../lib/donnees";
-import { mesure, pourcentage } from "../../../lib/format";
+import { auDixieme, mesure, pourcentage } from "../../../lib/format";
 import { BarresHorizontales } from "../BarresHorizontales";
 import { CarteTerrain } from "../CarteTerrain";
 import { ListeStats } from "../ListeStats";
@@ -24,9 +24,8 @@ interface FootProps {
   equipes: Record<Equipe, InfosEquipe>;
 }
 
-/** Possession en % : entière dans la démo, au dixième dans une vraie analyse. */
 const possession = (v: number | null | undefined) =>
-  mesure(v, Number.isInteger(v) ? 0 : 1, "%");
+  v == null ? "–" : auDixieme(v) + " %";
 
 export function Foot({ stats, equipes }: FootProps) {
   /* Camp sans bilan : toutes ses valeurs sont absentes. */

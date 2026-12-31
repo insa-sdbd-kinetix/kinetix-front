@@ -8,7 +8,7 @@ import type {
   StatistiquesJoueur,
 } from "../../../api/types";
 import { CuTags } from "../../CuTags";
-import { mesure } from "../../../lib/format";
+import { auDixieme, mesure } from "../../../lib/format";
 import { useModeDemo } from "../../../lib/parametresUrl";
 import { formatTimecode } from "../../../lib/timecode";
 import { Kpi } from "../Kpi";
@@ -44,7 +44,7 @@ export function Identite({
           <span>
             {joueur.poste} · n°{joueur.numero ?? "–"}
           </span>
-          <span>Suivi {joueur.confiance} % du temps</span>
+          <span>Suivi {auDixieme(joueur.confiance)} % du temps</span>
         </p>
       </div>
       <CuTags ids={["CU-C04 P1"]} />
@@ -60,12 +60,20 @@ export function IndicateursJoueur({
   stats: StatistiquesJoueur;
 }) {
   const demo = useModeDemo();
+  /* Un extrait réel est court : 42 m doit donner 0,04 km, pas 0,0 km. */
+  const decimalesKm = demo ? 1 : 2;
   const ph = stats.physique;
   return (
     <ul className="kpi-grid">
       <Kpi
         libelle="Distance parcourue"
-        valeur={<Mesure valeur={ph.distanceKm} unite="km" />}
+        valeur={
+          <Mesure
+            valeur={ph.distanceKm}
+            unite="km"
+            decimales={decimalesKm}
+          />
+        }
         sousTitre={"sur " + formatTimecode(analyse.duree)}
         cu={["CU-C14 P2"]}
       />

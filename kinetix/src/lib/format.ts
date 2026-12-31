@@ -12,6 +12,12 @@ export function mesure(
   return n == null ? "–" : fr(n, digits) + (unite && " " + unite);
 }
 
+/** Nombre arrondi au dixième, sans décimale inutile (« 53,5 », « 57 »). */
+export function auDixieme(n: number): string {
+  const arrondi = Math.round(n * 10) / 10;
+  return fr(arrondi, Number.isInteger(arrondi) ? 0 : 1);
+}
+
 /** Taux de 0 à 1 en pourcentage arrondi (« 82 % ») ; « – » s'il est absent. */
 export function pourcentage(taux: number | null | undefined): string {
   return taux == null ? "–" : Math.round(taux * 100) + " %";

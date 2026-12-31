@@ -177,6 +177,11 @@ export function Trajectoire({
       ? requete.data
       : undefined;
 
+  const visible = trajectoire?.points.some((p) => p !== null);
+  /* Absent à une borne : les repères marquent les positions connues. */
+  const auxBornes =
+    trajectoire?.points[0] != null && trajectoire.points.at(-1) != null;
+
   let carte;
   if (requete.isError) {
     carte = (
@@ -189,7 +194,7 @@ export function Trajectoire({
     );
   } else if (!trajectoire && intervalle) {
     carte = <EtatChargement message="Chargement de la trajectoire…" />;
-  } else if (trajectoire && !trajectoire.points.some((p) => p !== null)) {
+  } else if (trajectoire && !visible) {
     carte = <p className="muted">Aucune position sur cet intervalle.</p>;
   } else if (trajectoire) {
     carte = (
@@ -281,7 +286,11 @@ export function Trajectoire({
               (trajectoire.distanceM === null
                 ? "distance –"
                 : mesure(trajectoire.distanceM, 0, "m") + " parcourus") +
-              " · point plein = début, cercle = fin."}
+              (!visible
+                ? "."
+                : auxBornes
+                  ? " · point plein = début, cercle = fin."
+                  : " · point plein = première position connue, cercle = dernière.")}
         </p>
       </div>
     </Panneau>

@@ -30,6 +30,8 @@ interface BlocCommunProps {
 
 export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
   const demo = useModeDemo();
+  /* Un extrait réel est court : 42 m doit donner 0,04 km, pas 0,0 km. */
+  const decimalesKm = demo ? 1 : 2;
   const { equipes, joueurs } = participants;
   const { score, physique } = stats;
   const maj = score.derniereMiseAJour;
@@ -89,7 +91,13 @@ export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
         />
         <Kpi
           libelle="Distance totale"
-          valeur={<Mesure valeur={physique.distanceTotaleKm} unite="km" />}
+          valeur={
+            <Mesure
+              valeur={physique.distanceTotaleKm}
+              unite="km"
+              decimales={decimalesKm}
+            />
+          }
           sousTitre="Tous les joueurs suivis"
           cu={["CU-C14 P2"]}
         />
@@ -142,7 +150,7 @@ export function BlocCommun({ analyse, participants, stats }: BlocCommunProps) {
               const ph = physique.equipes[tm];
               return [
                 <NomEquipe key="nom" equipe={tm} equipes={equipes} />,
-                mesure(ph.distanceKm, 1, "km"),
+                mesure(ph.distanceKm, decimalesKm, "km"),
                 mesure(ph.vitesseMoyenneKmh, 1, "km/h"),
                 mesure(ph.vitesseMax?.kmh, 1, "km/h") +
                   (ph.vitesseMax ? ` (${ph.vitesseMax.joueurId})` : ""),

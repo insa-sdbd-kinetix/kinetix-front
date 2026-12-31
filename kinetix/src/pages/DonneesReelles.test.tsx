@@ -37,7 +37,7 @@ const joueur = (id: string, equipe: "a" | "b") => ({
   numero: null,
   poste: "Poste inconnu",
   equipe,
-  confiance: 80,
+  confiance: 56.7,
 });
 
 const participants: Participants = {
@@ -61,7 +61,7 @@ const equipeA: StatsEquipeFoot = {
   recuperations: 7,
   recuperationsParTiers: null,
   entreesSurface: null,
-  possession: 53.5,
+  possession: 56.99999999999999,
   zonesPossession: null,
 };
 
@@ -241,7 +241,7 @@ it("données générales : une mesure absente vaut « – », un vrai zéro rest
   ]);
   expect(
     textes(await panneau("Distance et vitesses par équipe"), "td"),
-  ).toEqual(["1,2 km", "6,1 km/h", "27,4 km/h (player_1)", "–", "–", "–"]);
+  ).toEqual(["1,24 km", "6,1 km/h", "27,4 km/h (player_1)", "–", "–", "–"]);
   expect(kpis()["Distance totale"][0]).toBe("–");
   expect(kpis()["Vitesse maximale"]).toEqual(["27,4 km/h", "player_1"]);
   expect(kpis()["Joueurs détectés"]).toEqual(["2", "2 joueurs"]);
@@ -255,7 +255,7 @@ it("données générales : graphiques sans données masqués, totaux gardés", a
   servir();
   generales();
   const possession = await panneau("Possession");
-  expect(textes(possession, "strong")).toEqual(["53,5 %", "–"]);
+  expect(textes(possession, "strong")).toEqual(["57 %", "–"]);
   expect(possession.querySelector(".split-bar")).toBeNull();
   expect(
     screen.queryByRole("heading", { name: "Zones de possession" }),
@@ -299,6 +299,8 @@ it("données spécifiques : joueur sans bilan ni position", async () => {
     await screen.findByText("Aucune position sur cet intervalle."),
   ).toBeInTheDocument();
   expect(document.getElementById("traj-map")).toBeNull();
+  expect(document.getElementById("traj-info")).toHaveTextContent(/distance –\.$/);
+  expect(screen.getByText("Suivi 56,7 % du temps")).toBeInTheDocument();
   expect(document.body.textContent).not.toMatch(/NaN|null|undefined/);
 });
 
@@ -324,7 +326,7 @@ it("données spécifiques : une absence coupe la trajectoire", async () => {
   expect(carte.querySelector(".map-start")).toHaveAttribute("cx", "10.00");
   expect(carte.querySelector(".map-end")).toHaveAttribute("cx", "52.00");
   expect(document.getElementById("traj-info")).toHaveTextContent(
-    "Intervalle de 10 s · distance – ·",
+    "Intervalle de 10 s · distance – · point plein = première position connue, cercle = dernière.",
   );
 });
 
