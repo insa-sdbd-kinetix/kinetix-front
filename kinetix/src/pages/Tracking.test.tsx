@@ -52,9 +52,15 @@ it("ouvre le foot réel en 2D et isole la démo même avec le même identifiant"
   expect(parId("time-current")).toHaveTextContent("00:00:00");
   expect(screen.queryByRole("link", { name: "Exporter" })).toBeNull();
   expect(parId("mode")).toBeNull();
+  expect(screen.getByRole("link", { name: "SoccerTrack v2" })).toHaveAttribute(
+    "href",
+    "https://atomscott.github.io/SoccerTrack-v2/",
+  );
+  expect(screen.getByRole("link", { name: "CC BY 4.0" })).toBeInTheDocument();
   await router.navigate("/tracking?demo=1&analyse=a2");
   await screen.findByRole("heading", { name: analyse.titre });
   expect(screen.getByRole("link", { name: "Exporter" })).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "SoccerTrack v2" })).toBeNull();
   expect(fetchApi).toHaveBeenCalledTimes(4);
 });
 
