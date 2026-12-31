@@ -8,7 +8,9 @@ Les formes exactes des données sont les types TypeScript de [`src/api/types.ts`
 
 ## État actuel
 
-Le front utilise encore les données simulées de `src/api/simulation/`. Les appels à activer sont indiqués par `BACKEND` dans `src/api/*.ts`. Le client HTTP `requete<T>()` de `src/api/client.ts` est en commentaire.
+L’historique et le suivi 2D lisent l’API. Les six fonctions actives sont `listerAnalyses`, `lireAnalyse`, `lireAnalyseParDefaut`, `lireParticipants`, `lireEvenements` et `lireSegmentTracking`. Sans identifiant, `/tracking` ouvre la dernière analyse de foot terminée, à partir de la seconde zéro. Une erreur de l’API reste visible, sans basculement automatique sur la démo.
+
+La création, les statistiques, les trajectoires et les exports restent simulés. Le bandeau « Données de démonstration » signale ces écrans. Leurs liens vers le lecteur incluent `demo=1`. Les clés de cache de démonstration portent le préfixe `demo`, même si un identifiant est identique à celui du service. Le lecteur réel présente uniquement le terrain 2D, sans vidéo simulée, lien de statistiques ni export.
 
 Les écrans n'importent que `src/api/requetes.ts` (hooks TanStack Query), `src/api/types.ts` et `src/lib/`. Jamais `src/api/simulation/`, jamais `fetch`.
 
@@ -198,20 +200,20 @@ Fichiers de `src/api/simulation/` :
 Comportement :
 
 - **Délai** : 250 ms par réponse, 0 pendant les tests.
-- **Forcer une erreur** (états d'erreur des écrans) : paramètre d'URL `?erreur=…` ou clé `localStorage` `kinetix.simulerErreur`. Valeur `1` ou `tout` : toutes les opérations échouent (ErreurApi 500, code `erreur_simulee`) ; sinon liste de noms de fonctions séparés par des virgules, par exemple `?erreur=lireStatistiques` ou `localStorage.setItem("kinetix.simulerErreur", "creerExport,lireExport")`. Supprimer la clé pour revenir à la normale.
+- **Forcer une erreur** (états d'erreur des écrans) : paramètre d'URL `?erreur=…` ou clé `localStorage` `kinetix.simulerErreur`. Valeur `1` ou `tout` : toutes les opérations échouent (ErreurApi 500, code `erreur_simulee`) ; sinon liste de noms de fonctions séparés par des virgules, uniquement pour les opérations simulées, par exemple `?erreur=lireStatistiques`. Supprimer la clé pour revenir à la normale.
 - **Analyses par défaut** : sans `?analyse=`, chaque sport ouvre son jeu de démonstration (`a1` basket, `a2` foot, `a4` volley, `a5` tennis).
 - **Extraits plus courts** : une analyse dont l'extrait n'a pas la durée du jeu de démo de son sport (`a3`, `a6`, `a7`, `a8`, analyses créées) y est ramenée par le facteur `durée de l'extrait / durée du jeu` ; toutes les réponses sont exprimées dans le repère de l'extrait.
 - **Créations** : `creerAnalyse` ajoute une analyse datée du jour, adossée au jeu de démo du sport choisi, conservée dans `sessionStorage` (`kinetix.analysesCreees`) ; sa progression avance d'une étape toutes les 2,2 s. `creerExport` ajoute un export (`kinetix.exportsCrees`), prêt au bout de 2,4 s.
 - **Fidélité** : `src/api/simulation/jeux.test.ts` et `src/api/api.test.ts` comparent les données à la maquette. Les points des trajectoires sont inchangés. Au foot, la distance de la trajectoire utilise désormais les deux échelles au lieu de la seule échelle horizontale. Les autres simulations conservent leur échelle sur les deux axes.
 
-## Brancher le backend
+## Tester le suivi en local
 
-1. **`.env.local`** (dans `kinetix/`, non versionné) : `VITE_API_URL=https://…/v1` (sans barre finale). Sans valeur, le préfixe est `/api` sur la même origine (prévoir alors un proxy dans `vite.config.ts`, `server.proxy`). Déclarer la variable pour TypeScript dans `src/vite-env.d.ts` : `interface ImportMetaEnv { readonly VITE_API_URL?: string }`.
-2. **`src/api/client.ts`** : décommenter le bloc « Appel réel » (`URL_BASE`, `OptionsRequete`, `requete<T>()`). Garder `ErreurApi`. Supprimer ensuite `simuler()` et le forçage d'erreur quand plus aucune fonction ne les utilise.
-3. **`src/api/analyses.ts`, `tracking.ts`, `statistiques.ts`, `exports.ts`** : dans chaque fonction, décommenter les lignes `BACKEND` et supprimer la ligne `return simuler(…)` ; décommenter l'import de `requete` (et d'`ErreurApi` dans `analyses.ts`) en tête de fichier, supprimer les imports de `./simulation/…`. Une fonction peut être branchée seule, les autres restant simulées.
-4. **Annulation (facultatif)** : TanStack Query fournit un `signal` à chaque `queryFn`. Pour annuler les segments de tracking devenus inutiles, ajouter un paramètre `signal?: AbortSignal` aux fonctions concernées, le passer à `requete(…, { signal })`, et dans `requetes.ts` écrire `queryFn: ({ signal }) => lireSegmentTracking(id, debut, fin, signal)`.
-5. **`src/api/simulation/`** : le supprimer quand toutes les fonctions sont branchées, avec `src/api/simulation/jeux.test.ts` et les tests de `src/api/api.test.ts` propres à la simulation. Garder les tests de `src/lib/`.
-6. Vérifier que les écrans n'importent toujours que `requetes.ts`, `types.ts` et `src/lib/`, puis `npm run lint`, `npm run build`, `npm run test`.
+1. Démarrer l’API avec un dossier de résultats monté en lecture seule (voir `kinetix-backend/services/api/README.md`).
+2. Depuis `kinetix/`, lancer `npm run dev`. Le proxy Vite transmet `/api` à `http://127.0.0.1:8000`. Pour un conteneur publié sur le port 18000, définir `$env:KINETIX_API_PROXY = "http://127.0.0.1:18000"` dans PowerShell avant de lancer Vite.
+3. Ouvrir `/historique` puis sélectionner une analyse, ou ouvrir `/tracking?analyse=<id>&t=28` pour tester le passage entre deux fenêtres. Le temps `t` est relatif à l’extrait.
+4. Pour tester la démo indépendamment du backend, ouvrir `/tracking?demo=1&sport=foot`.
+
+En production, le client utilise `/api` sur la même origine. Une base différente peut être définie avec `VITE_API_URL` à la construction du front. Le proxy de développement ne s’applique pas au site construit.
 
 ## Questions ouvertes
 

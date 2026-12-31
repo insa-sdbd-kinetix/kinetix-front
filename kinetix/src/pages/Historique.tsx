@@ -54,7 +54,7 @@ function CarteAnalyse({ analyse }: { analyse: Analyse }) {
         <div className="thumb">
           <Terrain
             sport={analyse.sport}
-            seed={analyse.graineMiniature}
+            players={false}
             className="court-placeholder"
           />
           <span className="thumb-badge">{formatTimecode(analyse.duree)}</span>

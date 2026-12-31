@@ -1,6 +1,8 @@
 /* Hooks TanStack Query : seul point d'accès des écrans aux données.
    Les clés de requête sont centralisées dans `cles`. */
 
+import { useModeDemo } from "../lib/parametresUrl";
+import * as demo from "./simulation/lecture";
 import {
   keepPreviousData,
   useMutation,
@@ -63,15 +65,37 @@ const FIGE = { staleTime: Infinity } as const;
 
 /* ---- Analyses ------------------------------------------------------------ */
 
+const api = {
+  listerAnalyses,
+  lireAnalyse,
+  lireAnalyseParDefaut,
+  lireParticipants,
+  lireEvenements,
+  lireSegmentTracking,
+};
+
+function useLecture() {
+  const simulation = useModeDemo();
+  return {
+    source: simulation ? demo : api,
+    cle: (cle: readonly unknown[]) => (simulation ? ["demo", ...cle] : cle),
+  };
+}
+
 export function useAnalyses() {
-  return useQuery({ queryKey: cles.analyses, queryFn: listerAnalyses });
+  const { source, cle } = useLecture();
+  return useQuery({
+    queryKey: cle(cles.analyses),
+    queryFn: source.listerAnalyses,
+  });
 }
 
 /** Analyse par identifiant ; inactive tant que `id` est vide. */
 export function useAnalyse(id: string | null | undefined) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.analyse(id ?? ""),
-    queryFn: () => lireAnalyse(id ?? ""),
+    queryKey: cle(cles.analyse(id ?? "")),
+    queryFn: () => source.lireAnalyse(id ?? ""),
     enabled: Boolean(id),
   });
 }
@@ -84,9 +108,11 @@ export function useAnalyseOuDefaut(
   id: string | null | undefined,
   sport: Sport,
 ) {
+  const { source, cle } = useLecture();
   return useQuery<Analyse>({
-    queryKey: id ? cles.analyse(id) : cles.analyseParDefaut(sport),
-    queryFn: () => (id ? lireAnalyse(id) : lireAnalyseParDefaut(sport)),
+    queryKey: cle(id ? cles.analyse(id) : cles.analyseParDefaut(sport)),
+    queryFn: () =>
+      id ? source.lireAnalyse(id) : source.lireAnalyseParDefaut(sport),
   });
 }
 
@@ -115,8 +141,11 @@ export function useCreerAnalyse() {
   return useMutation({
     mutationFn: (demande: DemandeAnalyse) => creerAnalyse(demande),
     onSuccess: (analyse) => {
-      client.setQueryData(cles.analyse(analyse.id), analyse);
-      void client.invalidateQueries({ queryKey: cles.analyses, exact: true });
+      client.setQueryData(["demo", ...cles.analyse(analyse.id)], analyse);
+      void client.invalidateQueries({
+        queryKey: ["demo", ...cles.analyses],
+        exact: true,
+      });
     },
   });
 }
@@ -124,18 +153,20 @@ export function useCreerAnalyse() {
 /* ---- Tracking ------------------------------------------------------------ */
 
 export function useParticipants(analyseId: string | null | undefined) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.participants(analyseId ?? ""),
-    queryFn: () => lireParticipants(analyseId ?? ""),
+    queryKey: cle(cles.participants(analyseId ?? "")),
+    queryFn: () => source.lireParticipants(analyseId ?? ""),
     enabled: Boolean(analyseId),
     ...FIGE,
   });
 }
 
 export function useEvenements(analyseId: string | null | undefined) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.evenements(analyseId ?? ""),
-    queryFn: () => lireEvenements(analyseId ?? ""),
+    queryKey: cle(cles.evenements(analyseId ?? "")),
+    queryFn: () => source.lireEvenements(analyseId ?? ""),
     enabled: Boolean(analyseId),
     ...FIGE,
   });
@@ -153,9 +184,10 @@ export function useSegmentTracking(
   fin: number,
   actif = true,
 ) {
+  const { source, cle } = useLecture();
   return useQuery({
-    queryKey: cles.segmentTracking(analyseId ?? "", debut, fin),
-    queryFn: () => lireSegmentTracking(analyseId ?? "", debut, fin),
+    queryKey: cle(cles.segmentTracking(analyseId ?? "", debut, fin)),
+    queryFn: () => source.lireSegmentTracking(analyseId ?? "", debut, fin),
     enabled: Boolean(analyseId) && actif && fin > debut,
     placeholderData: keepPreviousData,
     ...FIGE,

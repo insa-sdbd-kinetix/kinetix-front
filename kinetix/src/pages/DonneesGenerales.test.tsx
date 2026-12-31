@@ -6,7 +6,7 @@
 
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { lireAnalyseParDefaut } from "../api/analyses";
+import { lireAnalyseParDefaut } from "../api/simulation/lecture";
 import styles from "../components/donnees/generales/DonneesGenerales.module.css";
 import { ORDRE_SPORTS, type Sport } from "../lib/sports";
 import { rendreAvecFournisseurs } from "../test/rendu";
@@ -180,7 +180,7 @@ describe.each(ORDRE_SPORTS)("sport %s", (sport) => {
     expect(screen.getByLabelText("Sport (démo)")).toHaveValue(sport);
     expect(
       screen.getByRole("link", { name: "Voir le tracking" }),
-    ).toHaveAttribute("href", `/tracking?analyse=${analyse.id}`);
+    ).toHaveAttribute("href", `/tracking?demo=1&analyse=${analyse.id}`);
 
     const { filtres, ...attendu } = ref;
     expect(extraire(analyse.id)).toEqual(corrigerReference(sport, attendu));

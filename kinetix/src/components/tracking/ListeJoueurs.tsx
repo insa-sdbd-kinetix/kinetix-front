@@ -58,11 +58,13 @@ export const ListeJoueurs = memo(function ListeJoueurs({
                       data-id={p.id}
                       // Nom accessible séparé (corrigé par rapport à la
                       // maquette : nom et poste collés, « Antoine RouxMeneur »).
-                      aria-label={`${p.id}, ${p.nom}, ${p.poste} · n°${p.numero ?? "–"}, suivi ${p.confiance} %`}
+                      aria-label={`${p.nom === p.id ? p.id : `${p.id}, ${p.nom}`}, ${p.poste} · n°${p.numero ?? "–"}, suivi ${p.confiance} %`}
                       onClick={() => onChoisir(p.id)}
                     >
                       <span className={`legend-swatch is-${equipe}`} />
-                      <span className={styles.num}>{p.id}</span>
+                      <span className={styles.num}>
+                        {p.nom === p.id ? "" : p.id}
+                      </span>
                       <span className={styles.who}>
                         {p.nom}
                         <span>

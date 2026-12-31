@@ -11,7 +11,7 @@ export function pct(a: number, b: number): string {
  * comme dans la maquette : link() et trackingUrl()).
  */
 export function urlTracking(analyseId: string, t: number): string {
-  return `/tracking?analyse=${encodeURIComponent(analyseId)}&t=${Math.round(t)}`;
+  return `/tracking?demo=1&analyse=${encodeURIComponent(analyseId)}&t=${Math.round(t)}`;
 }
 
 /**

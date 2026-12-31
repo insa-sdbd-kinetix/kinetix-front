@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet } from "react-router";
+import { useModeDemo } from "../lib/parametresUrl";
 import { ThemeControls } from "../theme/ThemeControls";
 
 function BrandLogo() {
@@ -77,6 +78,7 @@ const NAV: { id: string; title: string; items: NavItem[] }[] = [
 ];
 
 export function AppLayout() {
+  const demo = useModeDemo();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -163,6 +165,7 @@ export function AppLayout() {
       </aside>
 
       <main className="main" id="contenu">
+        {demo && <p className="demo-banner">Données de démonstration · Aucun résultat de match réel sur cet écran</p>}
         <Outlet />
       </main>
     </>

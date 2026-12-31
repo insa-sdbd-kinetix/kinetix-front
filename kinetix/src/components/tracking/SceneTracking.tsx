@@ -67,6 +67,8 @@ export interface SceneTrackingPoignee {
 
 interface SceneTrackingProps {
   sport: Sport;
+  /** Laisser visibles les détections au-delà des lignes sans déplacer les points. */
+  margeTerrain?: boolean;
   joueurs: readonly Joueur[];
   mode: ModeAffichage;
   selection: string | null;
@@ -90,6 +92,7 @@ function poser(
 
 export const SceneTracking = memo(function SceneTracking({
   sport,
+  margeTerrain = false,
   joueurs,
   mode,
   selection,
@@ -420,14 +423,14 @@ export const SceneTracking = memo(function SceneTracking({
 
       <svg
         id="view-top"
-        viewBox="0 0 160 90"
+        viewBox={margeTerrain ? "-8 -4.5 176 99" : "0 0 160 90"}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label="Vue de dessus schématique : joueurs et ballon en points, taille selon la hauteur"
         ref={vueDessus}
       >
         <g id="top-court">
-          <rect className="court-bg" x="0" y="0" width="160" height="90" />
+          <rect className="court-bg" x="-8" y="-4.5" width="176" height="99" />
           <LignesTerrain sport={sport} />
         </g>
         <g id="top-trails">

@@ -1,10 +1,4 @@
-/* ==========================================================================
-   Client HTTP de Kinetix.
-   Tant que les services d'analyse n'existent pas, chaque fonction d'API
-   renvoie des données simulées via simuler(). L'appel réel, requete<T>(),
-   est écrit ci-dessous mais laissé en commentaire : rien n'appelle le réseau.
-   Marche à suivre pour l'activer : docs/api.md, « Brancher le backend ».
-   ========================================================================== */
+/* Client HTTP et outils réservés aux opérations simulées. */
 
 /** Erreur renvoyée par l'API (ou par la simulation), à afficher par les écrans. */
 export class ErreurApi extends Error {
@@ -25,79 +19,91 @@ export function estErreurApi(e: unknown): e is ErreurApi {
   return e instanceof ErreurApi;
 }
 
-/* ---- Appel réel (à activer à l'intégration du backend) -------------------
-   Décommenter les lignes ci-dessous (retirer un seul « // » par ligne),
-   voir docs/api.md, « Brancher le backend ». */
+// URL de base des services, sans barre finale (ex. « https://api.kinetix.local/v1 »).
+// Renseigner VITE_API_URL dans kinetix/.env.local ; à défaut, même origine, préfixe /api.
+const URL_BASE: string = (import.meta.env.VITE_API_URL || "/api").replace(
+  /\/$/,
+  "",
+);
 
-// // URL de base des services, sans barre finale (ex. « https://api.kinetix.local/v1 »).
-// // Renseigner VITE_API_URL dans kinetix/.env.local ; à défaut, même origine, préfixe /api.
-// const URL_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
-//
-// export type Methode = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-//
-// export interface OptionsRequete {
-//   methode?: Methode;
-//   // Objet sérialisé en JSON, ou FormData pour l'envoi d'un fichier (vidéo).
-//   corps?: unknown;
-//   // Paramètres de requête, ajoutés à l'URL (valeurs undefined ignorées).
-//   parametres?: Record<string, string | number | boolean | undefined>;
-//   // Annulation (TanStack Query fournit un signal à chaque requête).
-//   signal?: AbortSignal;
-// }
-//
-// export async function requete<T>(chemin: string, options: OptionsRequete = {}): Promise<T> {
-//   const { methode = "GET", corps, parametres, signal } = options;
-//
-//   const url = new URL(URL_BASE + chemin, window.location.origin);
-//   for (const [cle, valeur] of Object.entries(parametres ?? {})) {
-//     if (valeur !== undefined) url.searchParams.set(cle, String(valeur));
-//   }
-//
-//   const entetes: Record<string, string> = { Accept: "application/json" };
-//   let body: BodyInit | undefined;
-//   if (corps instanceof FormData) {
-//     // Pas de Content-Type : le navigateur pose multipart/form-data avec sa frontière.
-//     body = corps;
-//   } else if (corps !== undefined) {
-//     entetes["Content-Type"] = "application/json";
-//     body = JSON.stringify(corps);
-//   }
-//
-//   let reponse: Response;
-//   try {
-//     reponse = await fetch(url, { method: methode, headers: entetes, body, signal });
-//   } catch (e) {
-//     if (signal?.aborted) throw e;
-//     throw new ErreurApi(0, "Le service d'analyse est injoignable.", "reseau");
-//   }
-//
-//   if (!reponse.ok) {
-//     // FastAPI renvoie { "detail": "message" } ou, pour une erreur de validation (422),
-//     // { "detail": [{ "loc": [...], "msg": "...", "type": "..." }] }.
-//     let message = `Erreur ${reponse.status}`;
-//     let code: string | null = null;
-//     try {
-//       const donnees: unknown = await reponse.json();
-//       if (donnees && typeof donnees === "object" && "detail" in donnees) {
-//         const detail = (donnees as { detail: unknown }).detail;
-//         if (typeof detail === "string") message = detail;
-//         else if (Array.isArray(detail) && detail.length) {
-//           message = detail.map((d) => (d && typeof d === "object" && "msg" in d ? String(d.msg) : String(d))).join(" ; ");
-//         }
-//       }
-//       if (donnees && typeof donnees === "object" && "code" in donnees) {
-//         code = String((donnees as { code: unknown }).code);
-//       }
-//     } catch {
-//       // Corps absent ou non JSON : on garde le message par défaut.
-//     }
-//     throw new ErreurApi(reponse.status, message, code);
-//   }
-//
-//   if (reponse.status === 204) return undefined as T;
-//   return (await reponse.json()) as T;
-// }
-//
+export type Methode = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+export interface OptionsRequete {
+  methode?: Methode;
+  // Objet sérialisé en JSON, ou FormData pour l'envoi d'un fichier (vidéo).
+  corps?: unknown;
+  // Paramètres de requête, ajoutés à l'URL (valeurs undefined ignorées).
+  parametres?: Record<string, string | number | boolean | undefined>;
+  // Annulation (TanStack Query fournit un signal à chaque requête).
+  signal?: AbortSignal;
+}
+
+export async function requete<T>(
+  chemin: string,
+  options: OptionsRequete = {},
+): Promise<T> {
+  const { methode = "GET", corps, parametres, signal } = options;
+
+  const url = new URL(URL_BASE + chemin, window.location.origin);
+  for (const [cle, valeur] of Object.entries(parametres ?? {})) {
+    if (valeur !== undefined) url.searchParams.set(cle, String(valeur));
+  }
+
+  const entetes: Record<string, string> = { Accept: "application/json" };
+  let body: BodyInit | undefined;
+  if (corps instanceof FormData) {
+    // Pas de Content-Type : le navigateur pose multipart/form-data avec sa frontière.
+    body = corps;
+  } else if (corps !== undefined) {
+    entetes["Content-Type"] = "application/json";
+    body = JSON.stringify(corps);
+  }
+
+  let reponse: Response;
+  try {
+    reponse = await fetch(url, {
+      method: methode,
+      headers: entetes,
+      body,
+      signal,
+    });
+  } catch (e) {
+    if (signal?.aborted) throw e;
+    throw new ErreurApi(0, "Le service d'analyse est injoignable.", "reseau");
+  }
+
+  if (!reponse.ok) {
+    // FastAPI renvoie { "detail": "message" } ou, pour une erreur de validation (422),
+    // { "detail": [{ "loc": [...], "msg": "...", "type": "..." }] }.
+    let message = `Erreur ${reponse.status}`;
+    let code: string | null = null;
+    try {
+      const donnees: unknown = await reponse.json();
+      if (donnees && typeof donnees === "object" && "detail" in donnees) {
+        const detail = (donnees as { detail: unknown }).detail;
+        if (typeof detail === "string") message = detail;
+        else if (Array.isArray(detail) && detail.length) {
+          message = detail
+            .map((d) =>
+              d && typeof d === "object" && "msg" in d
+                ? String(d.msg)
+                : String(d),
+            )
+            .join(" ; ");
+        }
+      }
+      if (donnees && typeof donnees === "object" && "code" in donnees) {
+        code = String((donnees as { code: unknown }).code);
+      }
+    } catch {
+      // Corps absent ou non JSON : on garde le message par défaut.
+    }
+    throw new ErreurApi(reponse.status, message, code);
+  }
+
+  if (reponse.status === 204) return undefined as T;
+  return (await reponse.json()) as T;
+}
 
 /* ---- Simulation ---------------------------------------------------------- */
 

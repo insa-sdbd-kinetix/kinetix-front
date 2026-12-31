@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import * as tracking from "../api/tracking";
-import { lireEvenements, lireParticipants } from "../api/tracking";
+import * as tracking from "../api/simulation/lecture";
+import { lireEvenements, lireParticipants } from "../api/simulation/lecture";
 import { formatTimecode } from "../lib/timecode";
 import { dernierIndiceAvant } from "../lib/tracking";
 import { rendreAvecFournisseurs } from "../test/rendu";
@@ -11,15 +11,52 @@ import { Tracking } from "./Tracking";
 const CLE_SIMULER_ERREUR = "kinetix.simulerErreur";
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.removeItem(CLE_SIMULER_ERREUR);
 });
 
 function rendre(url: string) {
-  return rendreAvecFournisseurs(<Tracking />, { url, chemin: "/tracking" });
+  return rendreAvecFournisseurs(<Tracking />, {
+    url: url + "&demo=1",
+    chemin: "/tracking",
+  });
 }
 
 const parId = (id: string) => document.getElementById(id);
+
+it("ouvre le foot réel en 2D et isole la démo même avec le même identifiant", async () => {
+  const analyse = await tracking.lireAnalyse("a2");
+  const participants = await lireParticipants("a2");
+  const journal = await lireEvenements("a2");
+  const segment = await tracking.lireSegmentTracking("a2", 0, 30);
+  const donnees: Record<string, unknown> = {
+    "/api/analyses?sport=foot&etat=terminee&limite=1": [
+      { ...analyse, titre: "Match API" },
+    ],
+    "/api/analyses/a2/participants": participants,
+    "/api/analyses/a2/evenements": { ...journal, evenements: [], types: [] },
+    "/api/analyses/a2/tracking?debut=0&fin=30": segment,
+  };
+  const fetchApi = vi.fn(async (url: URL) =>
+    Response.json(donnees[url.pathname + url.search]),
+  );
+  vi.stubGlobal("fetch", fetchApi);
+  const { router } = rendreAvecFournisseurs(<Tracking />, {
+    url: "/tracking",
+    chemin: "/tracking",
+  });
+  await screen.findByRole("heading", { name: "Match API" });
+  await waitFor(() => expect(parId("top-ball")).toHaveAttribute("cx"));
+  expect(parId("view-top")).not.toHaveAttribute("hidden");
+  expect(parId("time-current")).toHaveTextContent("00:00:00");
+  expect(screen.queryByRole("link", { name: "Exporter" })).toBeNull();
+  expect(parId("mode")).toBeNull();
+  await router.navigate("/tracking?demo=1&analyse=a2");
+  await screen.findByRole("heading", { name: analyse.titre });
+  expect(screen.getByRole("link", { name: "Exporter" })).toBeInTheDocument();
+  expect(fetchApi).toHaveBeenCalledTimes(4);
+});
 
 it("affiche l'analyse, ses joueurs, le fil rouge et le score au départ", async () => {
   const journal = await lireEvenements("a1");
@@ -82,36 +119,39 @@ it("affiche l'analyse, ses joueurs, le fil rouge et le score au départ", async 
 it.each([
   { cas: "joueur", equipe: "a" as const, joueurId: null },
   { cas: "équipe", equipe: null, joueurId: "J1" },
-])("conserve un événement sans $cas dans le fil et la barre", async ({ equipe, joueurId }) => {
-  const journal = await lireEvenements("a2");
-  const action = {
-    ...journal.evenements[0],
-    t: 12,
-    libelle: "Tir cadré",
-    majeur: true,
-    equipe,
-    joueurId,
-  };
-  vi.spyOn(tracking, "lireEvenements").mockResolvedValue({
-    ...journal,
-    evenements: [action],
-  });
-  rendre("/tracking?analyse=a2&t=0");
-  const fil = await screen.findByRole("list", { name: "Événements clés" });
-  const bouton = within(fil).getByRole("button", { name: /Tir cadré/ });
-  const pastille = bouton.querySelector(".team-dot");
-  const repere = parId("timeline-markers")?.querySelector("button");
-  expect(repere).toHaveAttribute("data-t", "12.00");
-  expect(repere?.title).toContain("Tir cadré");
-  if (equipe) {
-    expect(pastille).toHaveClass("is-a");
-  } else {
-    expect(pastille).toBeNull();
-    expect(repere?.className).not.toMatch(/is-(a|b|null)\b/);
-  }
-  fireEvent.click(bouton);
-  expect(bouton).toHaveAttribute("aria-current", "time");
-});
+])(
+  "conserve un événement sans $cas dans le fil et la barre",
+  async ({ equipe, joueurId }) => {
+    const journal = await lireEvenements("a2");
+    const action = {
+      ...journal.evenements[0],
+      t: 12,
+      libelle: "Tir cadré",
+      majeur: true,
+      equipe,
+      joueurId,
+    };
+    vi.spyOn(tracking, "lireEvenements").mockResolvedValue({
+      ...journal,
+      evenements: [action],
+    });
+    rendre("/tracking?analyse=a2&t=0");
+    const fil = await screen.findByRole("list", { name: "Événements clés" });
+    const bouton = within(fil).getByRole("button", { name: /Tir cadré/ });
+    const pastille = bouton.querySelector(".team-dot");
+    const repere = parId("timeline-markers")?.querySelector("button");
+    expect(repere).toHaveAttribute("data-t", "12.00");
+    expect(repere?.title).toContain("Tir cadré");
+    if (equipe) {
+      expect(pastille).toHaveClass("is-a");
+    } else {
+      expect(pastille).toBeNull();
+      expect(repere?.className).not.toMatch(/is-(a|b|null)\b/);
+    }
+    fireEvent.click(bouton);
+    expect(bouton).toHaveAttribute("aria-current", "time");
+  },
+);
 
 it("se positionne sur un événement : score, événement en cours, temps et URL", async () => {
   const journal = await lireEvenements("a1");
@@ -257,7 +297,7 @@ it("noms accessibles : joueurs lisibles, score dans une région annoncée", asyn
   fireEvent.click(screen.getByRole("tab", { name: "Joueurs suivis" }));
   // corrigé par rapport à la maquette : nom et poste étaient collés
   expect(
-    screen.getByRole("button", {
+    within(screen.getByRole("tabpanel", { name: "Joueurs suivis" })).getByRole("button", {
       name: `${p.id}, ${p.nom}, ${p.poste} · n°${p.numero}, suivi ${p.confiance} %`,
     }),
   ).toBeInTheDocument();

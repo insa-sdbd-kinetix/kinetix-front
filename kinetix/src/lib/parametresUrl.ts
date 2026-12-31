@@ -71,3 +71,12 @@ export function useSaisieUrl(
   );
   return [saisie, modifier];
 }
+
+/** Seuls l'historique et le tracking sans demo=1 lisent des résultats réels. */
+export function useModeDemo() {
+  const { pathname, search } = useLocation();
+  const page = pathname.replace(/\/+$/, "").toLowerCase();
+  if (page === "/historique") return false;
+  if (page === "/tracking") return new URLSearchParams(search).get("demo") === "1";
+  return true;
+}
