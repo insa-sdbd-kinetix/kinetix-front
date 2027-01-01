@@ -436,7 +436,8 @@ it.each([
   ["/donnees-specifiques?analyse=essai", false],
   ["/donnees-generales?demo=1", true],
   ["/donnees-specifiques?sport=tennis", true],
-  ["/export", true],
+  ["/export", false],
+  ["/export?demo=1", true],
 ])("bandeau de démonstration sur %s : %s", (url, visible) => {
   rendreAvecFournisseurs(<AppLayout />, { url });
   expect(screen.queryByText(/^Données de démonstration/) !== null).toBe(

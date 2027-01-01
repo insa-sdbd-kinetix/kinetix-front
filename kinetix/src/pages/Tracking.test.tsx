@@ -50,11 +50,11 @@ it("ouvre le foot réel en 2D et isole la démo même avec le même identifiant"
   await waitFor(() => expect(parId("top-ball")).toHaveAttribute("cx"));
   expect(parId("view-top")).not.toHaveAttribute("hidden");
   expect(parId("time-current")).toHaveTextContent("00:00:00");
-  expect(screen.queryByRole("link", { name: "Exporter" })).toBeNull();
   expect(parId("mode")).toBeNull();
   for (const [nom, chemin] of [
     ["Données générales", "/donnees-generales"],
     ["Données spécifiques", "/donnees-specifiques"],
+    ["Exporter", "/export"],
   ])
     expect(screen.getByRole("link", { name: nom })).toHaveAttribute(
       "href",
@@ -118,7 +118,7 @@ it("affiche l'analyse, ses joueurs, le fil rouge et le score au départ", async 
   ).toHaveAttribute("href", "/donnees-generales?demo=1&analyse=a1");
   expect(screen.getByRole("link", { name: "Exporter" })).toHaveAttribute(
     "href",
-    "/export?analyse=a1",
+    "/export?demo=1&analyse=a1",
   );
 
   // Positions dessinées une fois le segment chargé.

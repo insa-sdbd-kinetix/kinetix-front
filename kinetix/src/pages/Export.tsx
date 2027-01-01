@@ -1,13 +1,4 @@
-/* Exporter les données (archive/maquette/pages/export.html) : choix de
-   l'analyse, des données, du format et de la plage, préparation de l'export,
-   exports récents.
-   Écarts volontaires : analyse désignée par ?analyse=<id> (sans lui, analyse
-   par défaut de la maquette), écrit en replace quand on change d'analyse ;
-   liste des analyses lue par useAnalyses() ; export créé par useCreerExport(),
-   nom et taille du fichier renvoyés par l'API ; progression suivie par
-   useExport() ; exports récents lus par useExports() ; erreurs de création et
-   de suivi affichées (#export-error, vide dans la maquette) ; états de
-   chargement et d'erreur. Aucun fichier n'est produit en simulation. */
+/* Exports foot via l’API, simulation séparée avec demo=1. */
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -41,14 +32,11 @@ import {
   tailleExport,
 } from "../lib/export";
 import { formatDate, formatDateHeure } from "../lib/format";
-import { useParametreUrl } from "../lib/parametresUrl";
+import { useModeDemo, useParametreUrl } from "../lib/parametresUrl";
 import { SPORTS } from "../lib/sports";
 import { formatTimecode, parseTimecode } from "../lib/timecode";
 import { useTitrePage } from "../lib/useTitrePage";
 import styles from "./Export.module.css";
-
-/** Analyse présélectionnée sans ?analyse= : première option de la maquette (basket). */
-const SPORT_PAR_DEFAUT = "basket";
 
 type Plage = "all" | "custom";
 
@@ -68,8 +56,9 @@ export function Export() {
   useTitrePage("Exporter les données");
 
   const [idUrl, ecrireAnalyse] = useParametreUrl("analyse");
+  const demo = useModeDemo();
   const analyses = useAnalyses();
-  const parDefaut = useAnalyseOuDefaut(idUrl, SPORT_PAR_DEFAUT);
+  const parDefaut = useAnalyseOuDefaut(idUrl, demo ? "basket" : "foot");
   const idChoisi = idUrl ?? parDefaut.data?.id;
   const analyse =
     analyses.data?.find((a) => a.id === idChoisi) ??
@@ -79,10 +68,15 @@ export function Export() {
   if (analyses.data && analyse) {
     formulaire = (
       <Formulaire
+        key={demo ? "demo" : "foot"}
         analyses={analyses.data}
         analyse={analyse}
         onChoisirAnalyse={ecrireAnalyse}
       />
+    );
+  } else if (!demo && !idUrl && analyses.data?.length === 0) {
+    formulaire = (
+      <p className="empty card">Aucune analyse de foot à exporter.</p>
     );
   } else if (analyses.isError) {
     formulaire = (
@@ -112,8 +106,9 @@ export function Export() {
         <div className="page-header-text">
           <h1>Exporter les données</h1>
           <p className="page-subtitle">
-            Récupérez les résultats d'une analyse pour vos outils (tableur,
-            logiciel vidéo, scripts).
+            {demo
+              ? "Récupérez les résultats d'une analyse pour vos outils (tableur, logiciel vidéo, scripts)."
+              : "Téléchargez les données du match en CSV ou en JSON."}
           </p>
         </div>
       </header>
@@ -134,6 +129,7 @@ interface FormulaireProps {
 }
 
 function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
+  const demo = useModeDemo();
   const [coches, setCoches] = useState(COCHES_INITIALES);
   const [format, setFormat] = useState<FormatExport>("csv");
   const [plage, setPlage] = useState<Plage>("all");
@@ -155,7 +151,17 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
   const debut = personnalise ? saisieDebut : "00:00:00";
   const fin = personnalise ? saisieFin : complet;
   const erreur = personnalise ? erreurPlage(debut, fin, analyse.duree) : "";
-  const donnees = donneesRetenues(coches, format);
+  const debutS = parseTimecode(debut);
+  const finS = personnalise ? parseTimecode(fin) : analyse.duree;
+  const partiel = !demo && (debutS !== 0 || finS !== analyse.duree);
+  const statBloquee = (d: DonneeExport) => partiel && d.startsWith("stats-");
+  const donnees = donneesRetenues(coches, format).filter(
+    (d) => !statBloquee(d),
+  );
+  const choix = demo ? DONNEES : DONNEES.filter((d) => d.valeur !== "video");
+  const formats = demo
+    ? FORMATS
+    : FORMATS.filter((f) => f.valeur === "csv" || f.valeur === "json");
 
   const echecSuivi = suiviId !== null && suivi.isError;
   const echecExport = !echecSuivi && exp?.etat === "erreur";
@@ -165,12 +171,15 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
   const pret = !occupe && exp?.etat === "pret";
   const progression = occupe && exp ? Math.round(exp.progression * 100) : 0;
 
-  // BACKEND : quand l'API renverra une adresse de fichier, déclencher ici le
-  // téléchargement une fois l'export prêt (une seule fois par export), par
-  // exemple avec un lien <a href={exp.urlTelechargement} download={exp.nomFichier}>
-  // cliqué par programme dans un useEffect sur `pret`, puis retirer la phrase
-  // « Le téléchargement démarrerait ici… » du message ci-dessous.
-  // En simulation, urlTelechargement vaut null : rien n'est téléchargé.
+  const lien = useRef<HTMLAnchorElement>(null);
+  const telechargementLance = useRef(false);
+  useEffect(() => {
+    if (!pret) telechargementLance.current = false;
+    else if (lien.current && !telechargementLance.current) {
+      telechargementLance.current = true;
+      lien.current.click();
+    }
+  }, [pret, exp?.urlTelechargement]);
 
   /* Fin de la préparation : focus sur le message de fin (corrigé par
      rapport à la maquette, où le focus était perdu). */
@@ -208,10 +217,14 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
   function surEnvoi(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (occupe || !donnees.length || erreur) return;
-    const s = parseTimecode(debut);
-    const f = parseTimecode(fin);
-    if (s === null || f === null) return;
-    lancer({ analyseId: analyse.id, donnees, format, debut: s, fin: f });
+    if (debutS === null || finS === null) return;
+    lancer({
+      analyseId: analyse.id,
+      donnees,
+      format,
+      debut: debutS,
+      fin: finS,
+    });
     // Envoi par Entrée depuis un champ bientôt désactivé : le focus passe au
     // bouton Exporter, qui reste focalisable pendant la préparation.
     boutonExport.current?.focus();
@@ -272,16 +285,23 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
 
       <fieldset className={styles["form-section"]} disabled={occupe}>
         <legend>Données à inclure</legend>
+        {partiel && (
+          <p className="field-hint" role="status">
+            Pour inclure les statistiques, choisissez « Toute l’analyse ».
+          </p>
+        )}
         <div className={styles["check-grid"]} id="data-choices">
-          {DONNEES.map((d) => (
+          {choix.map((d) => (
             <label key={d.valeur} className="check">
               <input
                 type="checkbox"
                 name="data"
                 value={d.valeur}
                 id={d.valeur === "video" ? "data-video" : undefined}
-                checked={coches[d.valeur]}
-                disabled={donneeDesactivee(d.valeur, format)}
+                checked={!statBloquee(d.valeur) && coches[d.valeur]}
+                disabled={
+                  statBloquee(d.valeur) || donneeDesactivee(d.valeur, format)
+                }
                 onChange={() => basculer(d.valeur)}
               />
               <span className="check-text">
@@ -301,7 +321,7 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
       <fieldset className={styles["form-section"]} disabled={occupe}>
         <legend>Format</legend>
         <div className={styles["choice-grid"]}>
-          {FORMATS.map((f) => (
+          {formats.map((f) => (
             <label key={f.valeur} className={styles.choice}>
               <input
                 type="radio"
@@ -432,9 +452,22 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
             hidden={!pret}
             tabIndex={-1}
           >
-            {pret && exp
-              ? `Export prêt : ${exp.nomFichier} (${tailleExport(exp)}). Le téléchargement démarrerait ici dans l'application finale.`
-              : ""}
+            {pret && exp && (
+              <>
+                {`Export prêt : ${exp.nomFichier} (${tailleExport(exp)}). `}
+                {demo
+                  ? "Le téléchargement démarrerait ici dans l'application finale."
+                  : exp.urlTelechargement && (
+                      <a
+                        ref={lien}
+                        href={exp.urlTelechargement}
+                        download={exp.nomFichier}
+                      >
+                        Télécharger
+                      </a>
+                    )}
+              </>
+            )}
           </p>
           <p
             className="message message-error"
@@ -478,8 +511,7 @@ function Formulaire({ analyses, analyse, onChoisirAnalyse }: FormulaireProps) {
 /* ---- Exports récents ------------------------------------------------------ */
 
 /**
- * Exports récents. Comme dans la maquette, un export n'apparaît qu'une fois
- * prêt : les exports encore en préparation ne sont pas listés. L'état le plus
+ * En démo, seuls les exports terminés sont visibles. L'état le plus
  * récent d'un export suivi (cache de useExport) remplace celui de la liste.
  */
 function ExportsRecents() {
@@ -488,9 +520,18 @@ function ExportsRecents() {
     <section className="card panel" aria-labelledby="recent-title">
       <div className="panel-header">
         <h2 id="recent-title">Exports récents</h2>
-        <span className="text-sm muted">Conservés 30 jours</span>
+        <span className="text-sm muted">Conservés jusqu’à 30 jours</span>
       </div>
-      {exports.data ? (
+      {exports.isError ? (
+        <EtatErreur
+          titre="Impossible de charger les exports récents."
+          erreur={exports.error}
+          onReessayer={() => void exports.refetch()}
+          enCours={exports.isFetching}
+        />
+      ) : exports.data?.length === 0 ? (
+        <p className="muted">Aucun export récent.</p>
+      ) : exports.data ? (
         <div className="table-wrap">
           <table className="table">
             <thead>
@@ -512,13 +553,6 @@ function ExportsRecents() {
             </tbody>
           </table>
         </div>
-      ) : exports.isError ? (
-        <EtatErreur
-          titre="Impossible de charger les exports récents."
-          erreur={exports.error}
-          onReessayer={() => void exports.refetch()}
-          enCours={exports.isFetching}
-        />
       ) : (
         <EtatChargement message="Chargement des exports récents…" />
       )}
@@ -532,16 +566,31 @@ function LigneExport({ exportListe }: { exportListe: ExportApi }) {
     exportListe.etat === "en_cours" ? exportListe.id : null,
   );
   const e = suivi.data ?? exportListe;
-  if (e.etat === "en_cours") return null;
+  const demo = useModeDemo();
+  if (demo && e.etat === "en_cours") return null;
   return (
     <tr>
-      <td className={styles["file-cell"]}>{e.nomFichier}</td>
+      <td className={styles["file-cell"]}>
+        {e.etat === "pret" && e.urlTelechargement ? (
+          <a href={e.urlTelechargement} download={e.nomFichier}>
+            {e.nomFichier}
+          </a>
+        ) : (
+          e.nomFichier
+        )}
+      </td>
       <td>{e.titreAnalyse}</td>
       <td>{LIBELLES_FORMAT[e.format]}</td>
       <td className="num">{tailleExport(e)}</td>
       <td>{formatDateHeure(e.creeLe)}</td>
       <td>
-        {e.etat === "erreur" ? (
+        {e.etat === "en_cours" ? (
+          suivi.isError ? (
+            detailErreur(suivi.error)
+          ) : (
+            `En préparation · ${Math.round(e.progression * 100)} %`
+          )
+        ) : e.etat === "erreur" ? (
           <span className="chip chip-sm chip-danger">Échec</span>
         ) : e.expireBientot ? (
           <span className="chip chip-sm chip-warning">Expire bientôt</span>

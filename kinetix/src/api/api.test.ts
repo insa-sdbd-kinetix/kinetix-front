@@ -10,8 +10,10 @@ import {
   lireProgression,
 } from "./analyses";
 import { CLE_SIMULER_ERREUR, ErreurApi } from "./client";
-import { creerExport, lireExport, listerExports } from "./exports";
 import {
+  creerExport,
+  lireExport,
+  listerExports,
   lireAnalyse,
   lireAnalyseParDefaut,
   listerAnalyses,

@@ -21,7 +21,20 @@ import {
   analyseSimulee,
   analysesSimulees,
 } from "./catalogue";
-import type { Analyse, Sport } from "../types";
+import type { Analyse, DemandeExport, Export, Sport } from "../types";
+import { creerExportSimule, exportSimule, exportsSimules } from "./exports";
+
+export function listerExports(): Promise<Export[]> {
+  return simuler(() => exportsSimules(), "listerExports");
+}
+
+export function creerExport(demande: DemandeExport): Promise<Export> {
+  return simuler(() => creerExportSimule(demande), "creerExport");
+}
+
+export function lireExport(id: string): Promise<Export> {
+  return simuler(() => exportSimule(id), "lireExport");
+}
 
 /** Toutes les analyses, les plus récentes d'abord. */
 export async function listerAnalyses(): Promise<Analyse[]> {

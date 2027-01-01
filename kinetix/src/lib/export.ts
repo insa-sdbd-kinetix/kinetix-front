@@ -19,7 +19,8 @@ export const LIBELLES_FORMAT: Record<FormatExport, string> = {
 export const FORMATS: readonly { valeur: FormatExport; indice: string }[] = [
   {
     valeur: "csv",
-    indice: "Un fichier par type de données, séparateur point-virgule",
+    indice:
+      "Pour Excel, séparateur point-virgule. Plusieurs fichiers regroupés en ZIP.",
   },
   {
     valeur: "json",
@@ -41,12 +42,12 @@ export const DONNEES: readonly {
   {
     valeur: "positions",
     libelle: "Positions",
-    indice: "Coordonnées terrain de chaque joueur, 25 fois par seconde",
+    indice: "Joueurs et ballon, jusqu’à 25 positions par seconde",
   },
   {
     valeur: "trajectoires",
     libelle: "Trajectoires",
-    indice: "Déplacements lissés des joueurs et du ballon",
+    indice: "Positions des joueurs toutes les 0,2 s et distance cumulée",
   },
   {
     valeur: "stats-generales",

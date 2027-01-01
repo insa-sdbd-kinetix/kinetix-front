@@ -66,6 +66,9 @@ const FIGE = { staleTime: Infinity } as const;
 /* ---- Analyses ------------------------------------------------------------ */
 
 const api = {
+  creerExport,
+  lireExport,
+  listerExports,
   listerAnalyses,
   lireAnalyse,
   lireAnalyseParDefaut,
@@ -247,7 +250,12 @@ export function useTrajectoire(
 /* ---- Exports --------------------------------------------------------------- */
 
 export function useExports() {
-  return useQuery({ queryKey: cles.exports, queryFn: listerExports });
+  const { source, cle } = useLecture();
+  return useQuery({
+    queryKey: cle(cles.exports),
+    queryFn: source.listerExports,
+    retry: false,
+  });
 }
 
 /** Export suivi toutes les `intervalleMs` tant qu'il est en cours. */
@@ -255,10 +263,13 @@ export function useExport(
   id: string | null | undefined,
   intervalleMs = INTERVALLE_SUIVI_MS,
 ) {
+  const { source, cle } = useLecture();
   return useQuery<Export>({
-    queryKey: cles.export(id ?? ""),
-    queryFn: () => lireExport(id ?? ""),
-    enabled: Boolean(id),
+    queryKey: cle(cles.export(id ?? "")),
+    queryFn: () => source.lireExport(id ?? ""),
+    enabled: ({ state }) =>
+      Boolean(id) && (!state.data || state.data.etat === "en_cours"),
+    retry: false,
     refetchInterval: (query) => {
       if (query.state.status === "error") return false;
       const etat = query.state.data?.etat;
@@ -269,11 +280,15 @@ export function useExport(
 
 export function useCreerExport() {
   const client = useQueryClient();
+  const { source, cle } = useLecture();
   return useMutation({
-    mutationFn: (demande: DemandeExport) => creerExport(demande),
+    mutationFn: (demande: DemandeExport) => source.creerExport(demande),
     onSuccess: (exp) => {
-      client.setQueryData(cles.export(exp.id), exp);
-      void client.invalidateQueries({ queryKey: cles.exports, exact: true });
+      client.setQueryData(cle(cles.export(exp.id)), exp);
+      void client.invalidateQueries({
+        queryKey: cle(cles.exports),
+        exact: true,
+      });
     },
   });
 }

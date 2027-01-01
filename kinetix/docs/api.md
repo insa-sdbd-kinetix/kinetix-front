@@ -8,9 +8,9 @@ Les formes exactes des données sont les types TypeScript de [`src/api/types.ts`
 
 ## État actuel
 
-L’historique, le suivi 2D et les deux écrans de données lisent l’API. Les neuf fonctions actives sont `listerAnalyses`, `lireAnalyse`, `lireAnalyseParDefaut`, `lireParticipants`, `lireEvenements`, `lireSegmentTracking`, `lireStatistiques`, `lireStatistiquesJoueur` et `lireTrajectoire`. Sans identifiant, `/tracking`, `/donnees-generales` et `/donnees-specifiques` ouvrent la dernière analyse de foot terminée, à partir de la seconde zéro pour le suivi. Une erreur de l’API reste visible, sans basculement automatique sur la démo.
+L’historique, le suivi 2D, les deux écrans de données et les exports lisent l’API. Les douze fonctions actives sont `listerAnalyses`, `lireAnalyse`, `lireAnalyseParDefaut`, `lireParticipants`, `lireEvenements`, `lireSegmentTracking`, `lireStatistiques`, `lireStatistiquesJoueur`, `lireTrajectoire`, `listerExports`, `creerExport` et `lireExport`. Sans identifiant, `/tracking`, `/donnees-generales`, `/donnees-specifiques` et `/export` ouvrent la dernière analyse de foot terminée, à partir de la seconde zéro pour le suivi. Une erreur de l’API reste visible, sans basculement automatique sur la démo.
 
-La création, les exports et les sports autres que le foot restent simulés. Avec `demo=1`, le suivi et les écrans de données sont entièrement simulés. Sur les écrans de données, `?sport=` avec un autre sport que le foot, sans `?analyse=`, ouvre aussi la démonstration, comme le choix d’un sport dans la liste. Le bandeau « Données de démonstration » signale tous ces cas, et les liens vers le lecteur y incluent `demo=1`. Les clés de cache de démonstration portent le préfixe `demo`, même si un identifiant est identique à celui du service. Le lecteur réel présente uniquement le terrain 2D, sans vidéo simulée ni export, avec des liens vers les deux écrans de données.
+La création et les sports autres que le foot restent simulés. Pour le foot, `/export` utilise l’API. Avec `demo=1`, les exports, le suivi et les écrans de données sont simulés. Les liens depuis le lecteur conservent l’identifiant de l’analyse et le mode démo. Les clés de cache de démonstration portent le préfixe `demo`, même si un identifiant est identique à celui du service. Le bandeau « Données de démonstration » identifie ces écrans.
 
 Les écrans n'importent que `src/api/requetes.ts` (hooks TanStack Query), `src/api/types.ts` et `src/lib/`. Jamais `src/api/simulation/`, jamais `fetch`.
 
@@ -124,7 +124,7 @@ Choix de la fréquence et de la fenêtre :
 
 - Les mouvements les plus brefs du rendu sont les sauts (impulsion de 0,9 s) et les vols de ballon (0,4 à 1,4 s). À 10 i/s, un saut compte 9 images et un vol au moins 4 : après interpolation linéaire, l'animation reste fluide et la hauteur maximale n'est pas écrasée. Le rebond du dribble au basket (période 0,4 s, amplitude 0,08) est le seul détail un peu lissé, sans effet visible.
 - L'écran demande des fenêtres de **30 s alignées** (`fenetreTracking()` de `src/lib/tracking.ts`) : une requête par demi-minute de lecture, mises en cache par TanStack Query, et le segment précédent pour les traînées (2,2 s d'historique). Mesures sur la simulation : 30 s de foot (22 joueurs + ballon, 301 images) = 121 Ko de JSON, 38 Ko compressé ; 30 s de basket = 63 Ko, 19 Ko compressé. Un extrait de 1 h 48 (volley) représente 217 fenêtres, chargées seulement à la lecture.
-- 25 i/s (la cadence de la vidéo et de l'export « Positions ») multiplierait le volume par 2,5 sans gain visible ; le backend peut garder sa cadence interne et rééchantillonner.
+- L’export des positions retient les images source à 25 Hz au maximum, sans interpolation.
 
 L'interpolation est faite par `interpolerTracking()` / `interpolerSegment()` de `src/lib/tracking.ts`.
 
@@ -151,7 +151,7 @@ L'interpolation est faite par `interpolerTracking()` / `interpolerSegment()` de 
 
 ### Exports
 
-**`GET /exports`** : exports récents (conservés 30 jours), les plus récents d'abord. Type `Export[]`.
+**`GET /exports`** renvoie la liste publique des exports récents, du plus récent au plus ancien. Les fichiers sont conservés jusqu’à 30 jours et peuvent être supprimés plus tôt si le quota est atteint.
 
 **`POST /exports`** : corps JSON `DemandeExport` :
 
@@ -159,13 +159,13 @@ L'interpolation est faite par `interpolerTracking()` / `interpolerSegment()` de 
 { "analyseId": "a1", "donnees": ["positions", "trajectoires"], "format": "csv", "debut": 0, "fin": 2538 }
 ```
 
-- `donnees` : au moins un élément parmi `positions`, `trajectoires`, `stats-generales`, `stats-joueurs`, `video`. Le format `mp4` (vidéo annotée) n'accepte que `["video"]` ; les autres formats n'acceptent pas `video`.
-- `format` : `csv` (un fichier par type de données, séparateur point-virgule, archive zip s'il y a plusieurs types), `json`, `xlsx` (un onglet par type), `mp4`.
+- `donnees` contient au moins un type parmi `positions`, `trajectoires`, `stats-generales` et `stats-joueurs`. Les statistiques exigent la plage complète, y compris dans une demande mixte.
+- `format` accepte `csv` (UTF-8 avec BOM, point-virgule et virgule décimale, ZIP si plusieurs types) et `json` (un fichier). XLSX et vidéo MP4 sont réservés à la démo.
 - `debut`, `fin` : plage en secondes dans l'extrait, `0 ≤ debut < fin ≤ durée de l'analyse`.
 
-Réponse 202 `Export` avec `etat` = `en_cours`, le nom de fichier et la taille estimée. 404 si l'analyse est inconnue, 422 si la demande est invalide.
+Le serveur renvoie `202` pour une préparation nouvelle ou en cours et `200` pour un export identique déjà prêt. Il renvoie `404` pour une analyse inconnue, `422` pour une demande invalide, `429` quand cinq demandes attendent déjà et `503` si le service d’export est indisponible.
 
-**`GET /exports/{id}`** : état de l'export (`en_cours`, `pret`, `erreur`) et `progression` de 0 à 1, consulté toutes les 500 ms jusqu'à `pret`. Quand l'export est prêt, `urlTelechargement` donne l'adresse du fichier (réponse avec `Content-Disposition: attachment; filename="{nomFichier}"`) ; l'écran déclenche le téléchargement avec un lien `download`. En simulation, `urlTelechargement` reste `null` et l'écran affiche le message de la maquette.
+**`GET /exports/{id}`** renvoie l’état et la progression de 0 à 1. Le suivi toutes les 500 ms s’arrête à `pret` ou `erreur`. L’écran télécharge le fichier prêt via `urlTelechargement`, qui contient déjà le préfixe `/api/`. Le lien reste disponible dans les exports récents. En simulation, l’URL vaut `null` et aucun fichier n’est téléchargé.
 
 ## Hooks du frontend
 
@@ -233,9 +233,9 @@ La maquette ne tranche pas les points suivants ; la simulation fait un choix pro
 4. **Envoi de gros fichiers.** Jusqu'à 4 Go : un envoi `multipart` unique est fragile. Un envoi reprenable (tus, prévu dans le README) changerait `POST /analyses` en deux temps (téléversement, puis création avec l'identifiant du fichier).
 5. **Durée de la vidéo et métadonnées.** L'écran lit durée et résolution dans le navigateur. Le service doit-il les vérifier, et que faire si le codec n'est pas lisible par le navigateur (durée inconnue) ?
 6. **Étapes de traitement.** Les 10 libellés et leur nombre viennent de la maquette. Le service renverra-t-il ses propres étapes ? Faut-il un pourcentage plus fin que `etapesTerminees / totalEtapes` ?
-7. **Fréquence du tracking.** 10 i/s proposé (voir plus haut) ; l'export « Positions » annonce 25 fois par seconde. Confirmer la cadence de calcul et le volume acceptable.
+7. **Fréquence du tracking.** 10 i/s pour l’écran, au plus 25 i/s pour les positions exportées.
 8. **Valeurs sans source dans la vidéo.** Tranché pour le foot : le service renvoie `null` et l'écran affiche « – » (voir « Statistiques »). Reste ouvert pour les autres sports : passes totales et taux de réussite (basket), réceptions positives et hauteurs de saut en cm (volley).
 9. **Analyses d'entraînement.** Les analyses `a3`, `a6`, `a7`, `a8` (séances d'entraînement) affichent en simulation les équipes et joueurs du match de démonstration du sport (« Travail du service – Léa Marchand » montre Antoine Roux contre Karim Haddad). Comment le service identifie-t-il les joueurs d'une séance (effectif du club, saisie manuelle) ?
-10. **Expiration des exports.** `expireBientot` est fourni par le service : à partir de combien de jours avant la fin des 30 jours ? Faut-il plutôt une date `expireLe` ?
+10. **Expiration des exports.** `expireBientot` vaut vrai pendant les trois derniers jours de conservation.
 11. **Limites de requête.** Fenêtre de tracking de 60 s au plus, trajectoire de 120 s au plus : à ajuster selon les performances du service.
 12. **Erreur de traitement.** La maquette n'a pas d'écran pour une analyse en échec (`etat` = `erreur`). Texte de `messageErreur` et conduite à tenir (relancer, supprimer) à définir.
