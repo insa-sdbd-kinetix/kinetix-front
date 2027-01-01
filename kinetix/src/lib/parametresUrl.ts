@@ -74,7 +74,7 @@ export function useSaisieUrl(
 }
 
 /**
- * L'historique, le tracking et les deux écrans de données lisent des résultats
+ * L'historique, le tracking, les exports et les écrans de données lisent des résultats
  * réels, sauf avec demo=1. Seul le foot est servi par l'API : un autre sport
  * demandé sans analyse (?sport=volley) ouvre la démonstration.
  */
@@ -85,10 +85,16 @@ export function useModeDemo() {
   const parametres = new URLSearchParams(search);
   const demo = parametres.get("demo") === "1";
   if (page === "/tracking") return demo;
-  if (page === "/donnees-generales" || page === "/donnees-specifiques") {
+  if (
+    page === "/export" ||
+    page === "/donnees-generales" ||
+    page === "/donnees-specifiques"
+  ) {
     const sport = parametres.get("sport");
     const autreSport = estSport(sport) && sport !== "foot";
-    return demo || (autreSport && !parametres.get("analyse"));
+    return (
+      demo || (autreSport && (page === "/export" || !parametres.get("analyse")))
+    );
   }
   return true;
 }

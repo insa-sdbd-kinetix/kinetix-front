@@ -35,7 +35,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function rendre(url = "/export") {
+function rendre(url = "/export?demo=1") {
   return rendreAvecFournisseurs(<Export />, { url, chemin: "/export" });
 }
 
@@ -196,7 +196,7 @@ describe("formulaire comparé à la maquette", () => {
 
 describe("écarts volontaires", () => {
   it("?analyse= présélectionne l'analyse ; le choix est écrit dans l'URL", async () => {
-    const { router } = rendre("/export?analyse=a4");
+    const { router } = rendre("/export?demo=1&analyse=a4");
     await attendreFormulaire();
     const sel = $<HTMLSelectElement>("analysis");
     expect(txt(sel.options[sel.selectedIndex])).toBe(
@@ -206,14 +206,14 @@ describe("écarts volontaires", () => {
 
     fireEvent.change(sel, { target: { value: "a7" } });
     await waitFor(() =>
-      expect(router.state.location.search).toBe("?analyse=a7"),
+      expect(router.state.location.search).toBe("?demo=1&analyse=a7"),
     );
     expect(router.state.historyAction).toBe("REPLACE");
     expect(txt($("summary"))).toBe("2 éléments · CSV · 00:00:00 → 00:24:10");
   });
 
   it("analyse inconnue : état d'erreur", async () => {
-    rendre("/export?analyse=zzz");
+    rendre("/export?demo=1&analyse=zzz");
     expect(
       await screen.findByText("Impossible de charger l'analyse."),
     ).toBeInTheDocument();

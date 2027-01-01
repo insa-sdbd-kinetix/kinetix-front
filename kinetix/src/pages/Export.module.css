@@ -127,6 +127,7 @@
 }
 
 .file-cell {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--font-size-12);
 }

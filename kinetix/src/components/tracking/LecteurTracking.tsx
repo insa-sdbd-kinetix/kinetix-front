@@ -390,17 +390,7 @@ export function LecteurTracking({
           >
             Données générales
           </Link>
-          {demo ? (
-            <Link
-              className="btn btn-secondary"
-              to={`/export?analyse=${encodeURIComponent(analyse.id)}`}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
-              </svg>
-              Exporter
-            </Link>
-          ) : (
+          {!demo && (
             <Link
               className="btn btn-secondary"
               to={`/donnees-specifiques?analyse=${encodeURIComponent(analyse.id)}`}
@@ -408,6 +398,15 @@ export function LecteurTracking({
               Données spécifiques
             </Link>
           )}
+          <Link
+            className="btn btn-secondary"
+            to={`/export?${demo ? "demo=1&" : ""}analyse=${encodeURIComponent(analyse.id)}`}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14" />
+            </svg>
+            Exporter
+          </Link>
         </div>
       </header>
 
